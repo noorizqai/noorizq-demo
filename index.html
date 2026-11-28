@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b99-0169">
+</style></head><body data-build="b100-0170">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b99-0169';
+var BUILD='b100-0170';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b99-0169</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b100-0170</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b99-0169',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b100-0170',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -1164,6 +1164,19 @@ addEventListener('resize',function(){try{shRender()}catch(e){}});
  paint();m.parentNode.insertBefore(sw,m.nextSibling)})();
 (function(){var t=$('#typer');var mn=$('.b .main');if(mn&&window.ResizeObserver)new ResizeObserver(function(){document.documentElement.style.setProperty('--bh',mn.offsetHeight+'px')}).observe(mn);function gr(){if(!t)return;t.style.height='auto';t.style.height=Math.min(220,Math.max(52,t.scrollHeight))+'px'}if(t){t.addEventListener('input',gr);new MutationObserver(gr).observe(t,{attributes:true,attributeFilter:['value']});setInterval(function(){if(!t.value&&t.style.height!=='52px')t.style.height='52px'},800)}
 var _sr=shRender;shRender=function(){_sr();var w=$('.shsw');if(w)w.classList.toggle('on',TOUCH)}})();
+(function(){var _hh=homeHtml,_wh=wireHome;
+var IDEAS=['Baklava boxes for Eid','Modest fashion for professional women','Halal catering for offices','Quran classes for kids'];
+function cards(q){var h='',a=[];if(S&&S.read)a.push({id:'cur',name:cname(),lg:(S.logos&&S.logos[S.sel||0])||''});past().forEach(function(x){a.push({id:String(x.id),name:x.name,lg:(x.S&&x.S.logos&&x.S.logos[0])||''})});
+ a.filter(function(x){return !q||x.name.toLowerCase().indexOf(q.toLowerCase())>-1}).forEach(function(x){h+='<button class="shpc" data-id="'+esc(x.id)+'"><div class="th">'+(x.lg?'<img src="'+x.lg+'">':'<span>'+esc((x.name||'N')[0])+'</span>')+'</div><b>'+esc(x.name)+'</b><small>'+(x.id==='cur'?'Open now':'Saved on this device')+'</small></button>'});
+ return h||'<div style="margin-top:16px;color:#7c6aa6;font:500 14px Sora">No projects yet. Type your idea above to start one.</div>'}
+homeHtml=function(){return _hh()+'<div id="shbp"><div class="shbt"><input id="shsr" placeholder="Search"><button data-t="p" class="on">My projects</button><button data-t="t">Ideas</button><button data-t="o">What Noor did</button></div><div class="shpn on" data-n="p"><div class="shcards" id="shcards">'+cards('')+'</div></div><div class="shpn" data-n="t"><div class="shcards">'+IDEAS.map(function(x){return '<button class="shpc" data-idea="'+esc(x)+'"><div class="th"><span>\u2726</span></div><b>'+esc(x)+'</b><small>Tap to use this idea</small></button>'}).join('')+'</div></div><div class="shpn" data-n="o" id="shov"></div></div>'};
+function wireP(){var bp=$('#shbp');if(!bp)return;var on=$('#shon'),ov=$('#shov');if(on&&ov&&!ov.contains(on))ov.appendChild(on);
+ $$('.shbt button',bp).forEach(function(b){b.onclick=function(){$$('.shbt button',bp).forEach(function(x){x.classList.toggle('on',x===b)});$$('.shpn',bp).forEach(function(p){p.classList.toggle('on',p.dataset.n===b.dataset.t)})}});
+ function wc(){$$('.shpc[data-id]',bp).forEach(function(b){b.onclick=function(){var id=b.dataset.id;if(id==='cur'){VW='project';document.body.classList.remove('rv');sv(0);shRender()}else openPast(isNaN(+id)?id:+id)}})}wc();
+ $('#shsr').oninput=function(){$('#shcards').innerHTML=cards(this.value);wc()};
+ $$('.shpc[data-idea]',bp).forEach(function(b){b.onclick=function(){var t=$('#typer');t.value=b.dataset.idea;t.dispatchEvent(new Event('input'));t.focus()}})}
+wireHome=function(){_wh();wireP()};
+})();
 shRender();setTimeout(shRender,400);
 
 /* ---------- b90: approvals, touchless, onboarding ---------- */
@@ -1459,5 +1472,31 @@ html.shl.shh body>div[style*="hero-backdrop"]{display:block!important;left:0!imp
 html.shl.shh body>div[style*="hero-backdrop"]+div{display:block!important;opacity:1!important;left:0!important}
 html.shl.shh #sh{background:none!important}
 html.shl.shh #shs{background:#1a0d3a}
+</style>
+<style id="shellcss6">
+/* b100: Lovable home proportions */
+html.shl.shh #shh .shhw{padding-top:22vh}
+#shh h1{font-size:clamp(28px,2.6vw,36px)!important;font-weight:700;line-height:1.15}
+#shh h1 em{font-size:1em}
+html.shl.shh .b{top:calc(22vh + 100px)!important}
+html.shl.shh .b .main{width:min(708px,58vw)!important;min-height:104px}
+html.shl.shh .b .main #typer{font-size:16px!important}
+#shq{top:calc(22vh + 116px + var(--bh,104px))!important;gap:8px}
+#shq .shtt{display:none}
+#shq button{padding:8px 14px;font-size:13.5px}#shq button i{width:22px;height:22px;font-size:11px}
+#shon{display:none}
+#shbp #shon{display:block;position:static;transform:none;width:100%;max-width:640px;margin:0;background:#fff;border:1px solid #e3dbf5;color:#2a1650}
+#shbp #shon p{color:#3a2a63}#shbp #shon .lb{color:#5b2fc0}
+#shbp{position:absolute;left:28px;right:28px;bottom:0;height:27vh;min-height:230px;background:#faf8ff;border-radius:26px 26px 0 0;padding:16px 22px;color:#2a1650;box-shadow:0 -20px 60px -30px rgba(0,0,0,.5);overflow:auto;text-align:left}
+#shbp .shbt{display:flex;gap:6px;align-items:center;background:#fff;border:1px solid #e6def7;border-radius:99px;padding:4px;width:max-content;max-width:100%}
+#shbp .shbt button{all:unset;cursor:pointer;padding:7px 14px;border-radius:99px;font:600 13.5px Sora;color:#6b5a96}#shbp .shbt button.on{background:#eee8fb;color:#2a1650}
+#shbp .shbt input{border:0;outline:0;background:none;font:500 13.5px Sora;color:#2a1650;width:110px;padding:7px 10px}
+#shbp .shcards{display:flex;gap:16px;margin-top:14px;flex-wrap:wrap}
+#shbp .shpc{all:unset;cursor:pointer;display:block;width:230px}
+#shbp .shpc .th{height:130px;border-radius:14px;background:linear-gradient(135deg,#7a35e8,#2a1062);display:grid;place-items:center;overflow:hidden;border:1px solid #e3dbf5}
+#shbp .shpc .th img{width:100%;height:100%;object-fit:contain;background:#fff}
+#shbp .shpc .th span{font:700 34px Sora;color:#f2d795}
+#shbp .shpc b{display:block;margin-top:8px;font:600 14px Sora;color:#2a1650}#shbp .shpc small{color:#7c6aa6;font:500 12px Sora}
+#shbp .shpn{display:none}#shbp .shpn.on{display:block}
 </style>
 </body></html>
