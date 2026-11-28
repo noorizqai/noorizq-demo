@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b97-0167">
+</style></head><body data-build="b98-0168">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b97-0167';
+var BUILD='b98-0168';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b97-0167</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b98-0168</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b97-0167',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b98-0168',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -1162,7 +1162,7 @@ addEventListener('resize',function(){try{shRender()}catch(e){}});
   else window.nzToast('TOUCHLESS OFF<small>Your crew only makes drafts. Nothing is queued unless you add it in Approvals.</small>');
   try{shRender()}catch(x){}};
  paint();m.parentNode.insertBefore(sw,m.nextSibling)})();
-(function(){var t=$('#typer');function gr(){if(!t)return;t.style.height='auto';t.style.height=Math.min(220,Math.max(52,t.scrollHeight))+'px'}if(t){t.addEventListener('input',gr);new MutationObserver(gr).observe(t,{attributes:true,attributeFilter:['value']});setInterval(function(){if(!t.value&&t.style.height!=='52px')t.style.height='52px'},800)}
+(function(){var t=$('#typer');var mn=$('.b .main');if(mn&&window.ResizeObserver)new ResizeObserver(function(){document.documentElement.style.setProperty('--bh',mn.offsetHeight+'px')}).observe(mn);function gr(){if(!t)return;t.style.height='auto';t.style.height=Math.min(220,Math.max(52,t.scrollHeight))+'px'}if(t){t.addEventListener('input',gr);new MutationObserver(gr).observe(t,{attributes:true,attributeFilter:['value']});setInterval(function(){if(!t.value&&t.style.height!=='52px')t.style.height='52px'},800)}
 var _sr=shRender;shRender=function(){_sr();var w=$('.shsw');if(w)w.classList.toggle('on',TOUCH)}})();
 shRender();setTimeout(shRender,400);
 
@@ -1440,13 +1440,13 @@ html.shl.shh #shh{left:0}
 #shh h1{font-size:clamp(34px,4vw,54px)}
 html.shl.shh .b{left:calc(240px + (100vw - 240px)/2)!important;top:calc(17vh + 150px)!important;bottom:auto!important;transform:translateX(-50%)!important}
 html.shl.shh .b .main{width:min(760px,64vw)!important}
-#shq{top:calc(17vh + 330px)}
-#shon{top:calc(17vh + 420px)}
+#shq{top:calc(17vh + 170px + var(--bh,70px))!important}
+#shon{top:calc(17vh + 260px + var(--bh,70px))!important}
 html.shl .b .main{border-radius:26px!important;flex-wrap:wrap!important;align-items:flex-end!important}
-html.shl .b .main #typer{order:5!important;flex:1 1 100%!important;width:100%!important;white-space:normal!important;text-overflow:clip!important;font:500 16px/24px Sora!important;min-height:52px;height:52px;max-height:220px!important;overflow-y:auto!important;padding:6px 4px 2px!important}
+html.shl .b .main #typer{order:-5!important;flex:1 1 100%!important;width:100%!important;white-space:normal!important;text-overflow:clip!important;font:500 16px/24px Sora!important;min-height:52px;height:52px;max-height:220px!important;overflow-y:auto!important;padding:6px 4px 2px!important}
 html.shl.shp .b .main #typer{font-size:14.5px!important}
-html.shl .b .main .mrow{order:6;margin-left:auto}
-html.shl .b .main .shsw{order:6}
+html.shl .b .main .mrow{margin-left:auto}
+#shh .shsm{display:none}
 html.shl.shp .b{bottom:26px!important}
 /* approvals on light canvas */
 html.shl:not(.shh) .shcard2{background:#fff;border-color:#e3dbf5;color:#2a1650}
