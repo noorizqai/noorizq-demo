@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache">
+<title>Noorizq screen recorder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font-family:"Inter Tight",system-ui,sans-serif;color:#f5f0ff;background:radial-gradient(1200px 700px at 20% -10%,#7a35e8 0%,transparent 60%),radial-gradient(900px 600px at 100% 100%,#3a1a86 0%,transparent 60%),#1b0d3d;display:flex;flex-direction:column;align-items:center;padding:40px 20px}
+.logo{background:#fff;border-radius:14px;padding:8px 16px;font:700 20px "Inter Tight";color:#6d2fd0;margin-bottom:34px}
+h1{font-size:44px;font-weight:600;text-align:center;letter-spacing:-.5px;line-height:1.1}h1 em{font-family:"Instrument Serif",serif;color:#f2d795;font-weight:400}
+.sub{margin:14px 0 28px;color:#d8ccf2;text-align:center;max-width:520px;line-height:1.5}
+.card{width:min(720px,100%);background:rgba(255,255,255,.07);border:1px solid #f2d79555;border-radius:24px;padding:28px;backdrop-filter:blur(14px);text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px;text-align:left}
+.st{background:rgba(0,0,0,.22);border-radius:16px;padding:14px}.st b{display:block;color:#f2d795;font-size:12px;letter-spacing:1.5px;margin-bottom:6px}.st span{font-size:14px;line-height:1.4;color:#eee6ff}
+button{font:600 18px "Inter Tight";border:0;border-radius:99px;padding:18px 34px;cursor:pointer}
+#go{background:#f2d795;color:#2a1650;font-size:22px;padding:22px 46px;box-shadow:0 14px 36px -10px #f2d795aa}
+#stop{background:#e5484d;color:#fff;display:none;font-size:22px;padding:22px 46px}
+#dl{background:#f2d795;color:#2a1650;text-decoration:none;display:inline-block;font:600 18px "Inter Tight";border-radius:99px;padding:18px 34px}
+#again{background:rgba(255,255,255,.12);color:#fff;margin-left:10px}
+#msg{margin-top:16px;color:#d8ccf2;font-size:14px;min-height:20px}#tm{font:600 34px "Inter Tight";color:#fff;margin-bottom:14px;display:none}
+video{width:100%;border-radius:16px;margin:0 0 18px;background:#000;display:none}#res{display:none}
+.note{margin-top:22px;font-size:12.5px;color:#bfb2de;text-align:center;max-width:560px;line-height:1.5}
+@media(max-width:640px){.steps{grid-template-columns:1fr}h1{font-size:32px}}
+</style></head><body>
+<div class="logo">Noorizq</div>
+<h1>Record what you <em>see</em></h1>
+<p class="sub">Record any website or app on your screen, for example Lovable, and save it as a video file you can send to us.</p>
+<div class="card">
+<div id="home"><div class="steps">
+<div class="st"><b>STEP 1</b><span>Open the thing you want to record in another tab (for example Lovable). Come back here.</span></div>
+<div class="st"><b>STEP 2</b><span>Press Start recording and pick that tab (or window). Tick "Share tab audio" if you want sound.</span></div>
+<div class="st"><b>STEP 3</b><span>Use it normally. Come back here and press Stop. Then Download video.</span></div></div>
+<button id="go">Start recording</button></div>
+<div id="rec" style="display:none"><div id="tm">00:00</div><button id="stop">Stop recording</button></div>
+<div id="res"><video id="pv" controls playsinline></video><a id="dl" download="screen-recording.webm">Download video</a><button id="again">Record again</button></div>
+<div id="msg"></div></div>
+<p class="note">Everything stays in your browser. Nothing is uploaded, nothing is sent anywhere and there is no sign-up. Works best in Chrome or Edge on a computer. Please do not record private things like passwords or banking.</p>
+<script>
+var go=document.getElementById('go'),stop=document.getElementById('stop'),msg=document.getElementById('msg'),tm=document.getElementById('tm'),pv=document.getElementById('pv'),dl=document.getElementById('dl'),again=document.getElementById('again');
+var st=null,rec=null,ch=[],t0=0,iv=null,url=null;
+function say(t){msg.textContent=t}
+function show(id,on){document.getElementById(id).style.display=on?'block':'none'}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){go.disabled=true;go.style.opacity=.5;say('This browser cannot record the screen. Please open this page in Chrome or Edge on a computer.')}
+go.onclick=async function(){
+ try{st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true})}catch(e){say(e&&e.name==='NotAllowedError'?'No problem. Nothing was recorded. Press Start recording and choose a tab or window to share.':'Could not start: '+(e&&e.message||e));return}
+ ch=[];var mt=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t)})[0]||'';
+ try{rec=new MediaRecorder(st,mt?{mimeType:mt}:{})}catch(e){say('Recording is not supported here. Try Chrome or Edge.');st.getTracks().forEach(function(t){t.stop()});return}
+ rec.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+ rec.onstop=function(){clearInterval(iv);st.getTracks().forEach(function(t){t.stop()});var type=rec.mimeType||'video/webm';var b=new Blob(ch,{type:type});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);pv.src=url;dl.href=url;dl.download='screen-recording.'+(type.indexOf('mp4')>-1?'mp4':'webm');show('rec',0);show('home',0);show('res',1);pv.style.display='block';say('Done. Watch the preview, then press Download video. ('+Math.max(1,Math.round(b.size/1048576))+' MB, '+fmt(Math.round((Date.now()-t0)/1000))+')')};
+ st.getVideoTracks()[0].addEventListener('ended',function(){if(rec&&rec.state!=='inactive')rec.stop()});
+ rec.start(1000);t0=Date.now();show('home',0);show('rec',1);tm.style.display='block';stop.style.display='inline-block';tm.textContent='00:00';say('Recording. Switch to the tab you shared and use it. Come back here and press Stop when you are finished.');
+ iv=setInterval(function(){tm.textContent=fmt(Math.round((Date.now()-t0)/1000))},500)};
+stop.onclick=function(){if(rec&&rec.state!=='inactive')rec.stop()};
+again.onclick=function(){show('res',0);pv.style.display='none';pv.removeAttribute('src');show('home',1);say('')};
+</script></body></html>
