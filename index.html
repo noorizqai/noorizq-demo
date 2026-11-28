@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b81-0151">
+</style></head><body data-build="b82-0152">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b81-0151';
+var BUILD='b82-0152';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b81-0151</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b82-0152</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b81-0151',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b82-0152',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -906,7 +906,7 @@ function openAsset(key){if(!S)return;var b;
   b.appendChild(actions([['Save as PDF',function(){printDoc(notesDoc())}],['Download .html',function(){dlText(slug()+'-market-notes.html',notesDoc(),'text/html')}]]));}
  else if(key==='plan'){b=modal('90-day plan','<p class="nt">AI-written plan from your idea.</p><iframe id="lvf"></iframe>');$('#lvf').srcdoc=planDoc();
   b.appendChild(actions([['Save as PDF',function(){printDoc(planDoc())}],['Download .html',function(){dlText(slug()+'-90-day-plan.html',planDoc(),'text/html')}]]));}
- else if(key==='price'){var a=A1();if(!a)return;b=modal('Price list','<p class="nt">Prices are AI suggestions from general knowledge. Check them against your own costs.</p><table class="pt">'+(a.products||[]).map(function(p){return '<tr><td><b>'+esc(p.name)+'</b><br><small>'+esc(p.description)+'</small></td><td>'+esc(p.price)+'</td></tr>'}).join('')+'</table>');
+ else if(key==='price'){var a=A1();if(!a)return;b=modal('Price list','<p class="nt">Prices are AI suggestions from general knowledge. Check them against your own costs.</p><div class="pg">'+(a.products||[]).map(function(p,i){return '<div class="pcd"><div class="pk">'+(i===0?'POPULAR':i===1?'BEST VALUE':'OPTION')+'</div><b>'+esc(p.name)+'</b><span class="pr">'+esc(p.price)+'</span><small>'+esc(p.description)+'</small></div>'}).join('')+'</div><p class="nt" style="margin-top:10px">AI suggestions. Not live market prices.</p>');
   b.appendChild(actions([['Download CSV',function(){var rows=[['Product','Description','Price']].concat((a.products||[]).map(function(p){return [p.name,p.description,p.price]}));dlText(slug()+'-prices.csv',rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'),'text/csv')}],['Copy',function(bt){copy((a.products||[]).map(function(p){return p.name+' '+p.price}).join('\n'),bt)}]]));}
  else if(key==='posts'){var q=A2();if(!q)return;var all=[].concat((q.posts_facebook||[]).map(function(t){return['Facebook',t]}),(q.posts_instagram||[]).map(function(t){return['Instagram',t]}));
   var hd=function(t){var m=String(t).replace(/#\w+/g,'').trim().match(/^[^.!?\n]{8,}?[.!?]/);var x=(m?m[0]:String(t).slice(0,80));if(x.length>44){var c=x.indexOf(',');x=(c>14&&c<48)?x.slice(0,c):x.slice(0,44).replace(/\s+\S*$/,'')}return x.replace(/[,;:]$/,'').trim()};
@@ -917,7 +917,7 @@ function openAsset(key){if(!S)return;var b;
   b.appendChild(actions([['Download .txt',function(){dlText(slug()+'-posts.txt',all.map(function(p,i){return (i+1)+'. '+p[0]+'\n'+p[1]}).join('\n\n'))}]]));}
  else if(key==='ad'){var ad=(A2()||{}).ad;if(!ad)return;b=modal('Ad draft','<p class="nt">A draft ad image. Nothing is running and nothing has been spent.</p><div class="adp" style="background-image:'+(S.photo?'linear-gradient(rgba(10,6,25,.35),rgba(10,6,25,.85)),url('+S.photo+')':'linear-gradient(160deg,'+cols()[0]+',#1b1033)')+'"><small>'+esc(cname().toUpperCase())+'</small><b>'+esc(ad.headline)+'</b><span>'+esc(ad.body)+'</span><i>'+esc(ad.cta)+'</i></div>');
   b.appendChild(actions([['Download PNG',async function(){dl(slug()+'-ad.png',await adPng())}],['Copy text',function(bt){copy(ad.headline+'\n'+ad.body+'\n'+ad.cta,bt)}]]));}
- else if(key==='email'){var em=(A2()||{}).email;if(!em)return;b=modal('First email draft','<p class="nt">A draft to your first potential customer or stockist. Not sent.</p><div class="pc"><small>SUBJECT</small><p>'+esc(em.subject)+'</p></div><div class="pc"><small>MESSAGE</small><p>'+esc(em.body).replace(/\n/g,'<br>')+'</p></div>');
+ else if(key==='email'){var em=(A2()||{}).email;if(!em)return;b=modal('First email draft','<p class="nt">A draft to your first potential customer or stockist. Not sent.</p><div class="em"><div class="emh"><div class="av">'+'Y'+'</div><div><b>You</b><small>to: your first customer or stockist</small></div><i>DRAFT</i></div><div class="ems">'+esc(em.subject)+'</div><div class="emb">'+esc(em.body).replace(/\n/g,'<br>')+'</div></div>');
   b.appendChild(actions([['Copy email',function(bt){copy('Subject: '+em.subject+'\n\n'+em.body,bt)}]]));}
  else if(key==='ideas'&&S.ideas){b=modal('Ideas that could fit you','<p class="nt">Tap one and I will build it.</p>'+S.ideas.map(function(x,i){return '<div class="pc"><p><b>'+esc(x.idea)+'</b><br>'+esc(x.why_it_fits)+'</p><button data-i="'+i+'">Build this</button></div>'}).join(''));$$('button[data-i]',b).forEach(function(x){x.onclick=function(){M.classList.remove('o');window.go(S.ideas[+x.dataset.i].idea)}})}
 }
@@ -1094,5 +1094,7 @@ setInterval(function(){var live=document.body.classList.contains('lv')&&window._
 [data-said]+b{font-family:"Inter Tight",Sora,system-ui!important;font-weight:700!important;letter-spacing:-.03em!important;line-height:1.08!important}
 [data-said]+b em,.ac{font-family:"Instrument Serif",Georgia,serif!important;font-style:italic!important;font-weight:400!important;color:#cbb8ff!important;font-size:1.14em;letter-spacing:-.01em}
 .nlbl{letter-spacing:.14em!important;font-weight:600!important}
-#nzml{color:#f2d795}@media(max-width:520px){.pl2{display:none}#plus{font-size:20px;line-height:1;padding:0 4px}}.node{backdrop-filter:blur(14px)}
+#nzml{color:#f2d795}@media(max-width:520px){.pl2{display:none}#plus{font-size:20px;line-height:1;padding:0 4px}}#lvm .pg{display:grid;grid-template-columns:1fr;gap:10px}#lvm .pcd{position:relative;background:linear-gradient(160deg,#2a1560,#1b0d3d);border:1px solid #f2d79555;border-radius:16px;padding:16px;color:#fff}#lvm .pcd b{display:block;font:700 15px Sora;padding-right:90px}#lvm .pcd .pr{position:absolute;right:16px;top:12px;font:600 26px Instrument Serif,Fraunces,serif;color:#f2d795}#lvm .pcd small{display:block;margin-top:6px;color:#d8ccf2;font:400 12.5px/1.4 Sora}#lvm .pk{font:700 9px Sora;letter-spacing:1.6px;color:#f2d795;opacity:.8;margin-bottom:6px}
+#lvm .em{background:#fff;border-radius:16px;overflow:hidden;color:#241a3a;box-shadow:0 10px 30px -14px #000}#lvm .emh{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #eee8f7}#lvm .emh .av{width:34px;height:34px;border-radius:50%;background:#6d2fd0;color:#fff;display:grid;place-items:center;font:700 15px Sora}#lvm .emh b{display:block;font:700 13px Sora}#lvm .emh small{color:#7d7494;font:400 11.5px Sora}#lvm .emh i{margin-left:auto;font:700 9px Sora;letter-spacing:1.5px;background:#f2d795;color:#2a1650;padding:4px 8px;border-radius:99px;font-style:normal}#lvm .ems{padding:14px 14px 4px;font:700 17px/1.25 Inter Tight,Sora,sans-serif}#lvm .emb{padding:6px 14px 16px;font:400 14px/1.6 Sora;color:#3a3150}
+.node{backdrop-filter:blur(14px)}
 </style></body></html>
