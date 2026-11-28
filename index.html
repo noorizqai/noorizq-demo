@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b86-0156">
+</style></head><body data-build="b87-0157">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b86-0156';
+var BUILD='b87-0157';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b86-0156</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b87-0157</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b86-0156',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b87-0157',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -1083,86 +1083,6 @@ var _gm=window.go;window.go=function(t){t=(t||'').trim();if(t&&MODE!=='build'){a
 /* ---------- b86: app shell (sidebar, home, project, results) ---------- */
 var VW=(S&&S.read)?'project':'home',PV='d',lastSite='',lastR='';
 var shEl=document.createElement('div');shEl.id='sh';
-shEl.innerHTML='<aside id="shs"><div class="lg"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div><button id="shnew"><span style="font-size:18px;line-height:1">+</span> New project</button><button class="shi" id="shhome">Home</button><div class="shl">PROJECTS</div><div id="shpl"></div><div class="shd"><b>\u25CF Dry run is ON</b>Nothing is sent, posted or charged without your one tap.</div></aside><main id="shm"><div id="shh"></div><div id="shp"></div><div id="shr"></div></main>';
-document.body.appendChild(shEl);
-var shh=$('#shh'),shp=$('#shp'),shr=$('#shr'),root=document.documentElement;
-function shOn(){return innerWidth>=900}
-function curView(){if(document.body.classList.contains('rv'))return 'r';return VW==='project'&&(S&&(S.read||running))?'p':'h'}
-function past(){try{return JSON.parse(localStorage.getItem('nz_past')||'[]')}catch(e){return []}}
-function setPast(a){try{localStorage.setItem('nz_past',JSON.stringify(a))}catch(e){try{a.forEach(function(x){x.S.logos=(x.S.logos||[]).slice(0,1);delete x.S.photo});localStorage.setItem('nz_past',JSON.stringify(a))}catch(x){}}}
-function archive(){if(S&&S.read){var a=past().filter(function(x){return x.id!==S.at});a.unshift({id:S.at||Date.now(),name:cname(),S:S});setPast(a.slice(0,4))}}
-function freshStart(){if(running){window.nzToast('YOUR CREW IS STILL WORKING<small>Wait for them to finish, then start a new project.</small>');return}
- archive();S=null;try{localStorage.removeItem('nz_live')}catch(e){}selLogo=0;VW='home';document.body.classList.remove('rv');sv(0);renderBoard();renderRes();renderAct();shRender()}
-function openPast(id){if(running)return;var a=past(),p=a.filter(function(x){return x.id===id})[0];if(!p)return;a=a.filter(function(x){return x.id!==id});setPast(a);archive();S=p.S;selLogo=S.sel||0;save();VW='project';document.body.classList.remove('rv');sv(0);renderBoard();renderRes();renderAct();shRender()}
-function side(){var pl=$('#shpl'),a=past(),h='';
- if(S&&S.read)h+='<button class="shi'+(curView()!=='h'?' on':'')+'" data-p="cur"><span>\u25C6</span><span>'+esc(cname())+'</span></button>';
- a.forEach(function(x){h+='<button class="shi" data-p="'+esc(String(x.id))+'"><span>\u25C7</span><span>'+esc(x.name)+'</span></button>'});
- if(!h)h='<div style="padding:8px 12px;color:#cbbfe6;font:500 13px/1.45 Sora">No projects yet. Type your idea to start one.</div>';
- pl.innerHTML=h;$$('.shi[data-p]',pl).forEach(function(b){b.onclick=function(){var id=b.dataset.p;if(id==='cur'){VW='project';document.body.classList.remove('rv');sv(0);shRender()}else openPast(isNaN(+id)?id:+id)}});
- $('#shhome').className='shi'+(curView()==='h'?' on':'')}
-$('#shnew').onclick=freshStart;$('#shhome').onclick=function(){VW='home';document.body.classList.remove('rv');sv(0);shRender()};
-var IDEAS=['Baklava boxes for Eid','Modest fashion for sisters','Halal meal prep for busy families','Quran classes for kids'];
-var CREW=[['Noor','Plan my week','Make me a plan for the next 7 days'],['Sami','Write an email','Write a first email to a new customer'],['Mira','Draft posts','Write 3 new social posts'],['Farah','Check prices','Suggest prices for my products'],['Layla','New logo','Make a new logo option']];
-function homeHtml(){var h='<div class="hw"><h1>Assalamu alaikum, Zoya.<br><em>What shall we build?</em></h1><div class="sm">'+(S&&S.read?'Give your crew a job, or start something new.':'Tell me your idea in your own words.')+'</div></div><div id="shq">';
- if(S&&S.read){h+='<div class="tt">YOUR CREW</div>'+CREW.map(function(c,i){return '<button data-c="'+i+'"><i>'+c[0].charAt(0)+'</i>'+c[1]+'</button>'}).join('')}
- else{h+='<div class="tt">OR TRY AN IDEA</div>'+IDEAS.map(function(c,i){return '<button data-i="'+i+'"><i>\u2728</i>'+c+'</button>'}).join('')}
- h+='</div><div id="shon"><span class="lb">WHAT NOOR DID OVERNIGHT</span><span class="pv">PREVIEW</span>';
- var L=(S&&S.log||[]).slice(0,3);
- if(L.length)h+=L.map(function(l){return '<p><b>'+esc(l.who)+'</b> \u00b7 '+esc(l.x)+'</p>'}).join('')+'<p style="font-size:12.5px;color:#cbbfe6">These are your crew\'s real latest actions. Nothing runs by itself overnight yet.</p>';
- else h+='<p>Nothing yet. Once your crew has made your first set, their latest actions show here. Nothing runs by itself overnight yet.</p>';
- return h+'</div>'}
-function chatCol(){var h='<div class="chh">Your crew<small>'+(S&&S.read?esc(cname()):'Starting your business')+'</small></div><div class="cm" id="shcm">';
- if(S&&S.idea)h+='<div class="bu u">'+esc(S.idea)+'</div>';
- var L=(S&&S.log||[]).slice().reverse();L.forEach(function(l){h+='<div class="bu'+(l.bad?' bad':'')+'"><b>'+esc(String(l.who).toUpperCase())+' \u00b7 '+esc(l.t)+'</b>'+esc(l.x)+'</div>'});
- var J=(S&&S.jobs)||[];J.forEach(function(j,i){h+='<div class="bu"><b>JOB \u00b7 '+(j.st==='ready'?'DONE':j.st==='failed'?'DID NOT FINISH':'WORKING')+'</b>'+esc(j.title||j.brief||'Job')+(j.st==='ready'?'<br><button data-j="'+i+'">Open</button>':j.st==='failed'?'<br><button data-j="'+i+'">Try again</button>':'')+'</div>'});
- if(running)h+='<div class="bu"><b>NOW</b><span class="dots"></span>'+esc((S&&S.step)||'Your crew is working')+'</div>';
- else if(S&&S.read)h+='<div class="bu"><b>NOOR</b>All done for now. Type a job below, for example "write a post for Friday".</div>';
- h+='<div class="bu" style="background:none;color:#cbbfe6;font-size:12.5px;padding-left:0">Approvals: nothing is waiting. Nothing is sent, posted or charged without your tap.</div></div>';return h}
-var AK2=[['logo','Logo'],['site','Website'],['photo','Photo'],['price','Prices'],['posts','Posts'],['ad','Ad'],['email','Email'],['notes','Market notes'],['plan','90-day plan']];
-function assetState(k){var a=A1(),b=A2();return k==='logo'?!!(S&&S.logos&&S.logos.length):k==='site'?!!a:k==='photo'?!!(S&&S.photo):k==='price'?!!a:k==='plan'?!!a:!!b}
-function projHtml(){var url=cname().toLowerCase().replace(/[^a-z0-9]+/g,'')||'yourbusiness';
- var h='<div class="ch">'+chatCol()+'</div><div class="pv"><div class="pb"><div class="seg"><button data-v="d" class="'+(PV==='d'?'on':'')+'">Desktop</button><button data-v="p" class="'+(PV==='p'?'on':'')+'">Phone</button></div><div class="url">'+esc(url)+'.com \u00b7 draft preview, not online</div><button id="shsh">Share</button></div><div id="shpop"><button data-s="site">Download website file</button><button data-s="logo">Download logo picture</button><button data-s="copy">Copy business summary</button><small>Nothing is posted anywhere. Your website is a file, not on the internet yet.</small></div><div class="fr"><div class="fw'+(PV==='p'?' ph':'')+'" id="shfw"></div></div><div class="as">';
- AK2.forEach(function(x){var ok=assetState(x[0]);h+='<button class="ac2'+(ok?'':' no')+'" data-a="'+x[0]+'">'+(x[0]==='logo'&&ok?'<img src="'+S.logos[selLogo||0]+'">':x[0]==='photo'&&ok?'<img src="'+S.photo+'">':'')+'<b>'+x[1]+'</b><small>'+(ok?'Ready \u00b7 tap to open':'Making\u2026')+'</small></button>'});
- return h+'</div></div>'}
-function fillFrame(){var fw=$('#shfw');if(!fw)return;var ok=A1()&&S.read,src='';
- if(ok){try{src=siteHtml()}catch(e){src=''}}
- if(src){if(lastSite!==src||!fw.querySelector('iframe')){fw.innerHTML='<iframe></iframe>';fw.firstChild.srcdoc=src;lastSite=src}else{}}
- else{fw.innerHTML='<div class="ph0"><b style="font-size:20px">Your website appears here</b><br>Your crew is making it now. You can watch each step on the left.</div>';lastSite=''}}
-function wireProj(){$$('#shp .seg button').forEach(function(b){b.onclick=function(){PV=b.dataset.v;$$('#shp .seg button').forEach(function(x){x.classList.toggle('on',x===b)});$('#shfw').classList.toggle('ph',PV==='p')}});
- $$('#shp .ac2').forEach(function(b){b.onclick=function(){if(!b.classList.contains('no'))openAsset(b.dataset.a)}});
- $$('#shp .bu button[data-j]').forEach(function(b){b.onclick=function(){var i=+b.dataset.j,j=S.jobs[i];if(j.st==='ready')openJob(i);else if(j.st==='failed'){var br=j.brief;S.jobs.splice(i,1);save();runJob(br)}}});
- var sh=$('#shsh'),pop=$('#shpop');if(sh)sh.onclick=function(e){e.stopPropagation();pop.classList.toggle('o')};
- $$('#shpop button').forEach(function(b){b.onclick=function(){pop.classList.remove('o');var k=b.dataset.s;
-  if(k==='site'){try{dlText(slug()+'-website.html',siteHtml(),'text/html')}catch(e){window.nzToast('NOT READY YET<small>Your website is still being made.</small>')}}
-  else if(k==='logo'){if(S&&S.logos&&S.logos.length)openAsset('logo');else window.nzToast('NOT READY YET<small>Your logo is still being made.</small>')}
-  else{var r=(S&&S.read)||{};copy(cname()+'\n'+(r.offer||'')+'\nAudience: '+(r.audience||'')+'\n(Draft made by AI. Nothing is live.)',b)}}});
- var cm=$('#shcm');if(cm)cm.scrollTop=cm.scrollHeight}
-document.addEventListener('click',function(){var p=$('#shpop');if(p)p.classList.remove('o')});
-function wireHome(){$$('#shq button[data-c]').forEach(function(b){b.onclick=function(){VW='project';window.go(CREW[+b.dataset.c][2]);shRender()}});
- $$('#shq button[data-i]').forEach(function(b){b.onclick=function(){VW='project';window.go(IDEAS[+b.dataset.i]);shRender()}})}
-function shRender(){if(!shOn()){root.classList.remove('shl','shh','shp','shr');return}
- root.classList.add('shl');var v=curView();root.classList.toggle('shh',v==='h');root.classList.toggle('shp',v==='p');root.classList.toggle('shr',v==='r');
- shh.classList.toggle('on',v==='h');shp.classList.toggle('on',v==='p');shr.classList.toggle('on',v==='r');
- if(R.parentNode!==shr)shr.appendChild(R);
- side();
- if(v==='h'){var hh=homeHtml();if(hh!==lastR){shh.innerHTML=hh;lastR=hh;wireHome()}}
- else if(v==='p'){var cm=$('#shcm'),keep=cm?cm.scrollTop:0;var ph=projHtml();var sig=ph+(A1()?'1':'0');
-   var cur=shp.dataset.sig;if(cur!==sig){shp.dataset.sig=sig;var old=$('#shfw');shp.innerHTML=ph;lastSite='';fillFrame();wireProj()}else fillFrame()}}
-var _rb=renderBoard;renderBoard=function(){_rb.apply(this,arguments);try{shRender()}catch(e){}};
-var _ra=renderAct;renderAct=function(){_ra.apply(this,arguments);try{shRender()}catch(e){}};
-var _sv2=sv;sv=function(r){_sv2(r);try{shRender()}catch(e){}};
-var _go=window.go;window.go=function(t){var had=!!(S&&S.read);var r=_go(t);if(!had&&S){VW='project'}else if(S&&S.read&&curView()==='h'){VW='project'}try{shRender()}catch(e){}return r};
-addEventListener('resize',function(){try{shRender()}catch(e){}});
-/* touchless switch inside the bar */
-(function(){var m=$('#nzm');if(!m||!m.parentNode)return;var sw=document.createElement('button');sw.className='shsw';sw.type='button';sw.innerHTML='<i></i>Touchless <small>PREVIEW</small>';
- var on=false;try{on=localStorage.getItem('nz_touch')==='1'}catch(e){}sw.classList.toggle('on',on);
- sw.onclick=function(e){e.stopPropagation();on=!on;sw.classList.toggle('on',on);try{localStorage.setItem('nz_touch',on?'1':'0')}catch(x){}var b=document.querySelector('#tai button');if(on&&b&&!document.querySelector('#taip.o,#tai.o'))b.click();window.nzToast('TOUCHLESS '+(on?'ON':'OFF')+'<small>Preview only. Eye and silent-speech control is not live yet, so nothing changes in how you use this.</small>')};
- m.parentNode.insertBefore(sw,m.nextSibling)})();
-shRender();setTimeout(shRender,400);
-
-/* ---------- b86: app shell (sidebar, home, project, results) ---------- */
-var VW=(S&&S.read)?'project':'home',PV='d',lastSite='',lastR='';
-var shEl=document.createElement('div');shEl.id='sh';
 shEl.innerHTML='<aside id="shs"><div class="shlg"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div><button id="shnew"><span style="font-size:18px;line-height:1">+</span> New project</button><button class="shi" id="shhome">Home</button><div class="shl">PROJECTS</div><div id="shpl"></div><div class="shd"><b>\u25CF Dry run is ON</b>Nothing is sent, posted or charged without your one tap.</div></aside><main id="shm"><div id="shh"></div><div id="shp"></div><div id="shr"></div></main>';
 document.body.appendChild(shEl);
 var shh=$('#shh'),shp=$('#shp'),shr=$('#shr'),root=document.documentElement;
@@ -1260,73 +1180,6 @@ setInterval(function(){var live=document.body.classList.contains('lv')&&window._
 #lres{width:min(900px,94vw)!important;max-width:none!important;margin:0 auto!important}#lres .cd{padding:20px 22px!important;border-radius:20px!important;background:linear-gradient(160deg,rgba(42,21,96,.82),rgba(27,13,61,.86))!important;border:1px solid #f2d79544!important}#lres .lb{font:700 11px Inter Tight,Sora,sans-serif!important;letter-spacing:1.8px!important;color:#f2d795!important}#lres .big{font:600 34px/1.1 Inter Tight,Sora,sans-serif!important;display:block;margin:8px 0!important}#lres .cd small,#lres .cd p,#lres .gl li{font:400 15px/1.55 Sora,system-ui!important;color:#e6dcfa!important}#lres .ar{font:500 15px Sora,system-ui!important;padding:11px 4px!important;border-bottom:1px solid #ffffff14}#lres .ar small{font:400 13px Sora!important;color:#cbbfe6!important}#lres .ar i{color:#f2d795!important;font-style:normal}#lres .ar.ok{cursor:pointer}#lres .ar.ok:hover{background:rgba(242,215,149,.08);border-radius:10px}#lres .smp{font-size:10px!important;color:#cbbfe6!important;text-align:center;margin-top:14px}#lres .g{gap:14px!important}@media(max-width:700px){#lres .g{grid-template-columns:1fr!important}}
 .node{backdrop-filter:blur(14px)}
 </style><style id="shellcss">
-html.shl .stage,html.shl #hd,html.shl .logo,html.shl .badge,html.shl #res,html.shl .live,html.shl .goal,html.shl #nzmute,html.shl #trust{display:none!important}
-html.shl #act{left:256px!important;bottom:16px!important}
-html.shl .tg{top:14px!important;right:24px!important}
-#sh{display:none}
-html.shl #sh{display:flex;position:fixed;inset:0;z-index:5;color:#f5f0ff;font-family:Sora,system-ui,sans-serif}
-#shs{width:240px;flex:none;background:rgba(22,10,52,.78);backdrop-filter:blur(18px);border-right:1px solid #f2d79533;display:flex;flex-direction:column;padding:18px 14px}
-#shs .lg{background:#fff;border-radius:12px;padding:8px 12px;display:inline-block;align-self:flex-start;margin-bottom:18px}#shs .lg img{height:24px;display:block}
-#shs button{all:unset;cursor:pointer;box-sizing:border-box}
-#shnew{display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;border-radius:12px;background:#f2d795;color:#2a1650;font:700 14px Sora}
-.shi{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;margin-top:4px;border-radius:12px;color:#eee6ff;font:500 14px Sora}.shi:hover,.shi.on{background:rgba(242,215,149,.12)}
-.shl{font:700 10px Sora;letter-spacing:1.8px;color:#f2d795;margin:22px 12px 6px;opacity:.85}
-#shpl{flex:1;overflow:auto}
-.shd{margin:12px 4px 0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font:500 12px/1.45 Sora;color:#d8ccf2}.shd b{color:#9be3b0;display:block;margin-bottom:2px;font-size:12px}
-#shm{flex:1;position:relative;overflow:hidden}
-#shm>div{display:none;position:absolute;inset:0}
-#shh.on,#shp.on,#shr.on{display:block}
-/* home */
-#shh{text-align:center;overflow:auto}
-#shh .hw{padding-top:15vh}
-#shh h1{font:600 clamp(34px,4.4vw,54px)/1.08 "Inter Tight",Sora,sans-serif;letter-spacing:-.5px;text-shadow:0 2px 22px rgba(40,10,90,.7)}#shh h1 em{font:400 italic 1em "Instrument Serif",serif;color:#f2d795}
-#shh .sm{margin-top:8px;color:#e0d4fa;font:500 16px Sora}
-#shq{position:absolute;left:0;right:0;top:calc(15vh + 205px);display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 40px}
-#shq button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid #f2d79544;color:#fff;font:600 14px Sora}#shq button:hover{background:rgba(242,215,149,.18)}#shq button i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#f2d795;color:#2a1650;display:grid;place-items:center;font:700 12px Sora}#shq .tt{width:100%;text-align:center;color:#cbbfe6;font:600 12px Sora;letter-spacing:1px;margin-bottom:2px}
-#shon{position:absolute;left:50%;transform:translateX(-50%);top:calc(15vh + 285px);width:min(640px,86%);text-align:left;background:rgba(27,13,61,.8);border:1px solid #f2d79544;border-radius:20px;padding:18px 20px}#shon .lb{font:700 11px Sora;letter-spacing:1.8px;color:#f2d795}#shon p{margin:8px 0 0;font:400 15px/1.5 Sora;color:#e6dcfa}#shon .pv{display:inline-block;font:700 9px Sora;letter-spacing:1.4px;background:#f2d795;color:#2a1650;padding:3px 8px;border-radius:99px;margin-left:8px;vertical-align:1px}
-html.shl.shh .b{left:calc(50% + 120px)!important;bottom:auto!important;top:calc(15vh + 122px)!important}
-html.shl.shh .b .main{width:min(680px,80vw)!important;padding:12px 14px 12px 20px!important}
-html.shl.shh .b .main #typer{font-size:16px!important}
-html.shl.shh .b>*:not(.main){display:none!important}
-/* project */
-#shp .ch{position:absolute;left:0;top:0;bottom:0;width:400px;border-right:1px solid #ffffff1a;display:flex;flex-direction:column}
-#shp .chh{padding:18px 20px 10px;font:700 13px Sora;letter-spacing:.4px}#shp .chh small{display:block;color:#cbbfe6;font:500 12px Sora;margin-top:2px}
-#shp .cm{flex:1;overflow:auto;padding:4px 18px 120px}
-.bu{max-width:92%;margin:10px 0;padding:11px 14px;border-radius:16px;font:400 14px/1.5 Sora;background:rgba(255,255,255,.1);color:#f2ecff}.bu.u{margin-left:auto;background:#f2d795;color:#2a1650;font-weight:600}.bu b{display:block;font:700 11px Sora;letter-spacing:1px;color:#f2d795;margin-bottom:3px}.bu.bad{background:rgba(255,120,120,.16)}
-.bu button{all:unset;cursor:pointer;margin-top:6px;padding:6px 12px;border-radius:99px;background:#f2d795;color:#2a1650;font:700 12px Sora;display:inline-block}
-.bu .dots{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f2d795;margin-right:8px;animation:shp 1s infinite}@keyframes shp{50%{opacity:.25}}
-html.shl.shp .b{left:16px!important;transform:none!important;bottom:18px!important;width:368px!important}
-html.shl.shp .b .main{width:368px!important;padding:8px 8px 8px 12px!important;gap:6px!important}
-html.shl.shp .b .main .pl2,html.shl.shp .b .main #plus{display:none!important}
-html.shl.shp .b>*:not(.main){display:none!important}
-#shp .pv{position:absolute;left:400px;right:0;top:0;bottom:0;display:flex;flex-direction:column}
-#shp .pb{display:flex;align-items:center;gap:10px;padding:14px 250px 12px 18px}
-#shp .seg{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px}#shp .seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:99px;font:600 13px Sora;color:#e6dcfa}#shp .seg button.on{background:#f2d795;color:#2a1650}
-#shp .url{flex:1;min-width:0;background:rgba(0,0,0,.25);border-radius:99px;padding:8px 14px;font:500 12.5px Sora;color:#cbbfe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#shsh{all:unset;cursor:pointer;padding:9px 18px;border-radius:99px;background:#6d2fd0;color:#fff;font:700 13px Sora}
-#shpop{display:none;position:absolute;right:250px;top:56px;z-index:30;width:250px;background:rgba(28,18,52,.97);border:1px solid #f2d79566;border-radius:16px;padding:8px}#shpop.o{display:block}#shpop button{all:unset;cursor:pointer;display:block;width:calc(100% - 24px);padding:10px 12px;border-radius:10px;font:500 13.5px Sora;color:#fff}#shpop button:hover{background:rgba(242,215,149,.14)}#shpop small{display:block;padding:6px 12px;color:#cbbfe6;font:400 11.5px/1.4 Sora}
-#shp .fr{flex:1;min-height:0;display:flex;justify-content:center;padding:0 18px}
-#shp .fw{width:100%;background:#fff;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 20px 60px -20px #000;transition:width .3s;display:flex;flex-direction:column}#shp .fw.ph{width:390px;border-radius:30px 30px 0 0;border:8px solid #111}
-#shp iframe{border:0;width:100%;flex:1;background:#fff}
-#shp .ph0{margin:auto;color:#2a1650;text-align:center;font:500 16px/1.5 Sora;padding:30px}
-#shp .as{display:flex;gap:10px;padding:12px 18px 16px;overflow-x:auto}
-.ac2{all:unset;cursor:pointer;flex:none;width:132px;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid #ffffff1f;color:#fff}.ac2:hover{border-color:#f2d795}.ac2 b{display:block;font:700 13px Sora}.ac2 small{display:block;margin-top:3px;font:500 11.5px Sora;color:#cbbfe6}.ac2.no{opacity:.55;cursor:default}.ac2 img{width:100%;height:46px;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#14102a}
-/* results */
-#shr{overflow:auto;padding:84px 40px 120px}
-#shr #lres{width:100%!important;max-width:1040px!important;margin:0 auto!important;transform:none!important}
-#shr #lres .g{display:grid;grid-template-columns:1.2fr 1fr;gap:16px!important}
-#shr #lres .cd{margin-bottom:16px}
-#shr #lres .big{font-size:40px!important}
-#shr #lres .cd small,#shr #lres .cd p,#shr #lres .gl li{font-size:16.5px!important}
-#shr #lres .ar{font-size:17px!important;padding:14px 6px!important}#shr #lres .ar small{font-size:14.5px!important}
-#shr #lres .lb{font-size:12px!important}
-#shr #lres .jb{font-size:15px!important}
-html.shl.shr .b .main{width:min(680px,80vw)!important}
-html.shl.shr .b{left:calc(50% + 120px)!important}
-.shsw{order:-1;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:12px;border:1px solid #f2d79566;color:#f2d795;font:600 12px Sora;cursor:pointer;background:rgba(242,215,149,.08)}.shsw i{width:28px;height:16px;border-radius:99px;background:#ffffff33;position:relative;transition:.2s}.shsw i:after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:.2s}.shsw.on i{background:#f2d795}.shsw.on i:after{left:14px;background:#2a1650}.shsw small{font:700 8px Sora;letter-spacing:1px;opacity:.8}
-@media(max-width:899px){#sh{display:none!important}}
-</style>
-<style id="shellcss">
 html.shl .stage,html.shl #hd,html.shl .logo,html.shl .badge,html.shl #res,html.shl .live,html.shl .goal,html.shl #nzmute,html.shl #trust{display:none!important}
 html.shl #act{left:256px!important;bottom:16px!important}
 html.shl .tg{top:14px!important;right:24px!important}
