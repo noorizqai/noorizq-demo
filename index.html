@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b89-0159">
+</style></head><body data-build="b90-0160">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b89-0159';
+var BUILD='b90-0160';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b89-0159</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b90-0160</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b89-0159',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b90-0160',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -1154,12 +1154,101 @@ var _ra=renderAct;renderAct=function(){_ra.apply(this,arguments);try{shRender()}
 var _sv2=sv;sv=function(r){_sv2(r);try{shRender()}catch(e){}};
 var _go=window.go;window.go=function(t){var had=!!(S&&S.read);var r=_go(t);if(!had&&S){VW='project'}else if(S&&S.read&&curView()==='h'){VW='project'}try{shRender()}catch(e){}return r};
 addEventListener('resize',function(){try{shRender()}catch(e){}});
-/* touchless switch inside the bar */
-(function(){var m=$('#nzm');if(!m||!m.parentNode)return;var sw=document.createElement('button');sw.className='shsw';sw.type='button';sw.innerHTML='<i></i>Touchless <small>PREVIEW</small>';
- var on=false;try{on=localStorage.getItem('nz_touch')==='1'}catch(e){}sw.classList.toggle('on',on);
- sw.onclick=function(e){e.stopPropagation();on=!on;sw.classList.toggle('on',on);try{localStorage.setItem('nz_touch',on?'1':'0')}catch(x){}var b=document.querySelector('#tai button');if(on&&b&&!document.querySelector('#taip.o,#tai.o'))b.click();window.nzToast('TOUCHLESS '+(on?'ON':'OFF')+'<small>Preview only. Eye and silent-speech control is not live yet, so nothing changes in how you use this.</small>')};
- m.parentNode.insertBefore(sw,m.nextSibling)})();
+/* touchless switch inside the bar (b90: real queue behaviour) */
+(function(){var m=$('#nzm');if(!m||!m.parentNode)return;var sw=document.createElement('button');sw.className='shsw';sw.type='button';sw.innerHTML='<i></i>Touchless';
+ function paint(){sw.classList.toggle('on',TOUCH)}
+ sw.onclick=function(e){e.stopPropagation();TOUCH=!TOUCH;try{localStorage.setItem('nz_touch',TOUCH?'1':'0')}catch(x){}paint();
+  if(TOUCH){window.nzToast('TOUCHLESS ON<small>Your crew now adds every send, post and spend step to Approvals by itself. Dry run is on: nothing really goes out.</small>');try{autoQueue()}catch(x){}}
+  else window.nzToast('TOUCHLESS OFF<small>Your crew only makes drafts. Nothing is queued unless you add it in Approvals.</small>');
+  try{shRender()}catch(x){}};
+ paint();m.parentNode.insertBefore(sw,m.nextSibling)})();
 shRender();setTimeout(shRender,400);
+
+/* ---------- b90: approvals, touchless, onboarding ---------- */
+var TOUCH=false;try{TOUCH=localStorage.getItem('nz_touch')==='1'}catch(e){}
+var _st0=window.__nzst;window.__nzst=function(){var r=_st0();if(S&&S.read&&!S.first&&running)return {done:0,total:1,now:(S.step||'Your crew is working')};return r};
+var APK={email:['Send the first email','An email to your first customer. It would go out from your own email address.','email'],posts:['Post the 6 drafts','Facebook and Instagram posts would go live.','posts'],price:['Use the suggested prices','The prices on your website draft would change.','price'],ad:['Start the ad','A paid ad would start. It costs money, so you would choose the budget first.','ad']};
+function apList(){return (S&&S.ap)||[]}
+function apWait(){return apList().filter(function(x){return x.st==='wait'}).length}
+function queueAp(k){if(!S)return false;S.ap=S.ap||[];if(S.ap.some(function(x){return x.k===k&&x.st==='wait'}))return false;var d=APK[k];S.ap.unshift({id:String(Date.now())+k,k:k,title:d[0],detail:d[1],asset:d[2],st:'wait',t:nowT()});save();log('Noor','Waiting for your OK: '+d[0]+'.');return true}
+function autoQueue(){if(!TOUCH||!S||!S.read||S.first&&running)return;S.apq=S.apq||{};var b=A2(),a=A1(),add=[];
+ if(b&&b.email&&!S.apq.email)add.push('email');if(b&&(b.posts_facebook||b.posts_instagram)&&!S.apq.posts)add.push('posts');if(b&&b.ad&&!S.apq.ad)add.push('ad');if(a&&a.products&&!S.apq.price)add.push('price');
+ add.forEach(function(k){S.apq[k]=1});if(add.length){save();add.forEach(queueAp)}}
+function apAct(id,ok){var x=apList().filter(function(y){return y.id===id})[0];if(!x||x.st!=='wait')return;x.st=ok?'ok':'no';x.t2=nowT();save();
+ log('Noor',ok?'You approved: '+x.title+'. Dry run is on, so nothing was really sent, posted or charged.':'Not now: '+x.title+'. Nothing was done.');shRender()}
+function curView(){if(document.body.classList.contains('rv'))return 'r';if(VW==='approvals')return 'a';if(S&&S.first){if(running||S.read)return 'o';S.first=0}return VW==='project'&&(S&&(S.read||running))?'p':'h'}
+var shoE=document.createElement('div');shoE.id='sho';var shaE=document.createElement('div');shaE.id='sha';$('#shm').appendChild(shoE);$('#shm').appendChild(shaE);
+function side(){var pl=$('#shpl'),a=past(),h='',v=curView(),n=apWait();
+ if(S&&S.read)h+='<button class="shi'+(v==='p'||v==='o'?' on':'')+'" data-p="cur"><span>\u25C6</span><span>'+esc(cname())+'</span></button>';
+ a.forEach(function(x){h+='<button class="shi" data-p="'+esc(String(x.id))+'"><span>\u25C7</span><span>'+esc(x.name)+'</span></button>'});
+ if(!h)h='<div style="padding:8px 12px;color:#cbbfe6;font:500 13px/1.45 Sora">No projects yet. Type your idea to start one.</div>';
+ pl.innerHTML=h;$$('.shi[data-p]',pl).forEach(function(b){b.onclick=function(){var id=b.dataset.p;if(id==='cur'){VW='project';if(S)S.first=0;document.body.classList.remove('rv');sv(0);shRender()}else openPast(isNaN(+id)?id:+id)}});
+ $('#shhome').className='shi'+(v==='h'?' on':'');var ap=$('#shapb');if(ap){ap.className='shi'+(v==='a'?' on':'');ap.innerHTML='<span>\u2713</span><span>Approvals</span>'+(n?'<em class="shbd">'+n+'</em>':'')}}
+(function(){var b=document.createElement('button');b.id='shapb';b.className='shi';$('#shhome').insertAdjacentElement('afterend',b);b.onclick=function(){VW='approvals';document.body.classList.remove('rv');sv(0);shRender()}})();
+function chatCol(){var n=apWait();var h='<div class="shchh">Your crew<small>'+(S&&S.read?esc(cname()):'Starting your business')+'</small></div><div class="shcm" id="shcm">';
+ if(S&&S.idea)h+='<div class="shbu u">'+esc(S.idea)+'</div>';
+ var L=(S&&S.log||[]).slice().reverse();L.forEach(function(l){h+='<div class="shbu'+(l.bad?' bad':'')+'"><b>'+esc(String(l.who).toUpperCase())+' \u00b7 '+esc(l.t)+'</b>'+esc(cl(l.x))+'</div>'});
+ var J=(S&&S.jobs)||[];J.forEach(function(j,i){h+='<div class="shbu"><b>JOB \u00b7 '+(j.st==='ready'?'DONE':j.st==='failed'?'DID NOT FINISH':'WORKING')+'</b>'+esc(j.title||j.brief||'Job')+(j.st==='ready'?'<br><button data-j="'+i+'">Open</button>':j.st==='failed'?'<br><button data-j="'+i+'">Try again</button>':'')+'</div>'});
+ if(running)h+='<div class="shbu"><b>NOW</b><span class="shdots"></span>'+esc((S&&S.step)||'Your crew is working')+'</div>';
+ else if(S&&S.read)h+='<div class="shbu"><b>NOOR</b>All done for now. Type a job below, for example "write a post for Friday".</div>';
+ h+='<div class="shbu" style="background:none;color:#cbbfe6;font-size:13px;padding-left:0">'+(n?'<b style="color:#f2d795">'+n+' waiting for your OK</b><button data-ap="1">Review</button>':'Nothing is waiting for your OK. Nothing is sent, posted or charged without your tap.')+'</div></div>';return h}
+var _wp=wireProj;wireProj=function(){_wp();$$('#shp button[data-ap]').forEach(function(b){b.onclick=function(){VW='approvals';shRender()}})};
+function homeHtml(){var n=apWait(),h='<div class="shhw"><h1>Assalamu alaikum, Zoya.<br><em>What shall we build?</em></h1><div class="shsm">'+(S&&S.read?'Give your crew a job, or start something new.':'Tell me your idea in your own words.')+'</div></div><div id="shq">';
+ if(S&&S.read){h+='<div class="shtt">YOUR CREW</div>'+CREW.map(function(c,i){return '<button data-c="'+i+'"><i>'+c[0].charAt(0)+'</i>'+c[1]+'</button>'}).join('')}
+ else{h+='<div class="shtt">OR TRY AN IDEA</div>'+IDEAS.map(function(c,i){return '<button data-i="'+i+'"><i>\u2728</i>'+c+'</button>'}).join('')}
+ h+='</div><div id="shon"><span class="lb">WHAT NOOR DID OVERNIGHT</span><span class="shpv2">PREVIEW</span>';
+ var L=(S&&S.log||[]).slice(0,3);
+ if(n)h+='<p><b>'+n+' waiting for your OK.</b> <button class="shlk" data-ap="1">Review</button></p>';
+ if(L.length)h+=L.map(function(l){return '<p><b>'+esc(l.who)+'</b> \u00b7 '+esc(l.t)+' \u00b7 '+esc(cl(l.x))+'</p>'}).join('')+'<p style="font-size:12.5px;color:#cbbfe6">These are your crew\'s real latest actions, with the time each happened. The crew only works while this page is open, so nothing runs by itself overnight yet.</p>';
+ else h+='<p>Nothing yet. Once your crew has made your first set, their latest actions show here, with the time. The crew only works while this page is open, so nothing runs overnight yet.</p>';
+ return h+'</div>'}
+var _wh=wireHome;wireHome=function(){_wh();$$('#shon button[data-ap]').forEach(function(b){b.onclick=function(){VW='approvals';shRender()}})};
+IDEAS=['Baklava boxes for Eid','Modest fashion for sisters','Halal catering for offices','Quran classes for kids'];
+/* approvals view */
+function apHtml(){var L=apList(),w=L.filter(function(x){return x.st==='wait'}),d=L.filter(function(x){return x.st!=='wait'});
+ var h='<div class="shwrap"><h1 class="shh1">Approvals</h1><p class="shlead">Anything that would send, post or charge waits here for your one tap. <b>Dry run is ON:</b> tapping Approve only records your OK. Nothing really goes out yet.</p>';
+ h+='<div class="shmode '+(TOUCH?'on':'')+'"><b>Touchless is '+(TOUCH?'ON':'OFF')+'.</b> '+(TOUCH?'When a draft is ready, your crew adds its send or post step here by itself.':'Your crew only makes drafts. Add a step yourself with the buttons below, or turn Touchless on in the bar.')+'</div>';
+ if(!TOUCH&&S&&S.read){h+='<div class="shadd">'+Object.keys(APK).map(function(k){return '<button data-add="'+k+'">+ '+APK[k][0]+'</button>'}).join('')+'</div>'}
+ h+='<div class="shlb">WAITING FOR YOU ('+w.length+')</div>';
+ if(!w.length)h+='<div class="shcard2 none">Nothing is waiting.</div>';
+ w.forEach(function(x){h+='<div class="shcard2"><div class="shct"><b>'+esc(x.title)+'</b><small>'+esc(x.detail)+'</small><small>Added '+esc(x.t)+' \u00b7 Dry run: nothing is really sent</small></div><div class="shcb"><button data-look="'+esc(x.asset)+'">Look first</button><button class="go" data-ok="'+esc(x.id)+'">Approve</button><button data-no="'+esc(x.id)+'">Not now</button></div></div>'});
+ if(d.length){h+='<div class="shlb" style="margin-top:22px">DONE</div>';d.forEach(function(x){h+='<div class="shcard2 dn"><div class="shct"><b>'+(x.st==='ok'?'\u2713 Approved: ':'\u2717 Not now: ')+esc(x.title)+'</b><small>'+(x.st==='ok'?'Recorded at '+esc(x.t2||'')+'. Dry run: nothing was really sent, posted or charged.':'Declined at '+esc(x.t2||'')+'. Nothing was done.')+'</small></div></div>'})}
+ return h+'</div>'}
+function wireAp(){$$('#sha button[data-ok]').forEach(function(b){b.onclick=function(){apAct(b.dataset.ok,true)}});$$('#sha button[data-no]').forEach(function(b){b.onclick=function(){apAct(b.dataset.no,false)}});
+ $$('#sha button[data-look]').forEach(function(b){b.onclick=function(){openAsset(b.dataset.look)}});$$('#sha button[data-add]').forEach(function(b){b.onclick=function(){queueAp(b.dataset.add);shRender()}})}
+/* onboarding view */
+var CS=[['Noor','Reads your idea'],['Layla','Draws your logo'],['Farah','Prices and plan'],['Mira','Posts, ad and email'],['Layla','Photo']];
+function onbState(){var f=(S&&S.fl)||{};function st(ok,fl){return ok?'ok':fl?'bad':(running?'work':'wait')}
+ return [S&&S.read?'ok':(running?'work':'wait'),st(S&&S.logos&&S.logos.length,f.logo),st(A1(),f.a1),st(A2(),f.a2),st(S&&S.photo,f.photo)]}
+function onbHtml(){var s=onbState(),done=s.filter(function(x){return x==='ok'||x==='bad'}).length,a=A1()||{},b=A2()||{},rd=(S&&S.read)||{};
+ var title=S&&S.read?cname():'Reading your idea\u2026',sub=S&&S.read?(a.tagline||rd.offer||''):'This takes about 30 seconds. Watch it come together.';
+ var h='<div class="shwrap wide"><div class="shlb">'+(running?'YOUR CREW IS BUILDING':'YOUR FIRST SET IS READY')+'</div><h1 class="shh1">'+esc(title)+'</h1><p class="shlead">'+esc(sub)+'</p><div class="shsteps">'+CS.map(function(c,i){return '<div class="shs1 '+s[i]+'"><i>'+(s[i]==='ok'?'\u2713':s[i]==='bad'?'!':(s[i]==='work'?'<u></u>':'\u00b7'))+'</i><b>'+c[0]+'</b><small>'+(s[i]==='bad'?'Could not finish':c[1])+'</small></div>'}).join('')+'</div>';
+ h+='<div class="shtiles">';
+ var lg=(S&&S.logos)||[];
+ h+='<div class="shtile big'+(lg.length?'':' sk')+'"><span>LOGO OPTIONS (AI)</span>'+(lg.length?'<div class="shlgs">'+lg.slice(0,3).map(function(l){return '<img src="'+l+'">'}).join('')+'</div>':'<em>Layla is drawing\u2026</em>')+'</div>';
+ h+='<div class="shtile wide2'+(A1()?'':' sk')+'"><span>YOUR WEBSITE (DRAFT)</span>'+(A1()?'<div class="shmini"><iframe id="shmf"></iframe></div>':'<em>Waiting for prices and the plan\u2026</em>')+'</div>';
+ var pr=(a.products||[]).slice(0,3);
+ h+='<div class="shtile'+(pr.length?'':' sk')+'"><span>PRICES (AI SUGGESTIONS)</span>'+(pr.length?pr.map(function(p){return '<p><b>'+esc(p.name)+'</b> <i>'+esc(p.price)+'</i></p>'}).join(''):'<em>Farah is thinking\u2026</em>')+'</div>';
+ var p1=(b.posts_instagram||b.posts_facebook||[])[0];
+ h+='<div class="shtile'+(p1?'':' sk')+'"><span>FIRST POST (DRAFT)</span>'+(p1?'<p>'+esc(String(p1).replace(/#\w+/g,'').slice(0,150))+'</p>':'<em>Mira is writing\u2026</em>')+'</div>';
+ h+='<div class="shtile'+(b.email?'':' sk')+'"><span>FIRST EMAIL (DRAFT)</span>'+(b.email?'<p><b>'+esc(b.email.subject)+'</b></p><p>'+esc(String(b.email.body).slice(0,110))+'\u2026</p>':'<em>Sami is writing\u2026</em>')+'</div>';
+ h+='<div class="shtile'+(S&&S.photo?'':' sk')+'"><span>PHOTO (AI)</span>'+(S&&S.photo?'<img class="shph1" src="'+S.photo+'">':(S&&S.fl&&S.fl.photo?'<em>The photo maker is resting until 00:00 GMT. Try again tomorrow.</em>':'<em>Layla is making a photo\u2026</em>'))+'</div></div>';
+ if(!running)h+='<div class="shopen"><button id="shopen">Open my project</button><small>Everything here is an AI draft. Nothing has been sent, posted or paid.</small></div>';
+ else h+='<div class="shopen"><small>'+done+' of 5 steps finished. Nothing is sent, posted or paid.</small></div>';
+ return h+'</div>'}
+function fillMini(){var f=$('#shmf');if(!f||!A1())return;try{var h=siteHtml();if(f.dataset.l!==String(h.length)){f.srcdoc=h;f.dataset.l=String(h.length)}}catch(e){}}
+function wireOnb(){var o=$('#shopen');if(o)o.onclick=function(){S.first=0;save();VW='project';shRender()}}
+function shRender(){if(!shOn()){root.classList.remove('shl','shh','shp','shr','sho','sha');return}
+ root.classList.add('shl');autoQueue();var v=curView();['h','p','r','o','a'].forEach(function(k){root.classList.toggle('sh'+k,v===k)});
+ shh.classList.toggle('on',v==='h');shp.classList.toggle('on',v==='p');shr.classList.toggle('on',v==='r');shoE.classList.toggle('on',v==='o');shaE.classList.toggle('on',v==='a');
+ if(R.parentNode!==shr)shr.appendChild(R);
+ var ty2=$('#typer');if(ty2)ty2.setAttribute('placeholder',v==='p'?'Give your crew a job\u2026':v==='o'?'':ty2.getAttribute('placeholder'));
+ side();
+ if(v==='h'){var hh=homeHtml();if(hh!==lastR){shh.innerHTML=hh;lastR=hh;wireHome()}}
+ else if(v==='p'){var ph=projHtml();var sig=ph+(A1()?'1':'0');if(shp.dataset.sig!==sig){shp.dataset.sig=sig;shp.innerHTML=ph;lastSite='';fillFrame();wireProj()}else fillFrame()}
+ else if(v==='o'){var oh=onbHtml();if(shoE.dataset.sig!==oh){shoE.dataset.sig=oh;shoE.innerHTML=oh;fillMini();wireOnb()}}
+ else if(v==='a'){var ah=apHtml();if(shaE.dataset.sig!==ah){shaE.dataset.sig=ah;shaE.innerHTML=ah;wireAp()}}}
+var _go2=window.go;window.go=function(t){var had=!!(S&&S.read);var r=_go2(t);if(!had&&S&&running){S.first=1;save();VW='project'}else if(S&&S.read&&curView()!=='p'&&curView()!=='o'){VW='project'}try{shRender()}catch(e){}return r};
 
 })();
 </script><style>
@@ -1245,5 +1334,36 @@ html.shl.shr .b .main{width:min(680px,80vw)!important}
 html.shl.shr .b{left:calc(50% + 120px)!important}
 html.shl.shp .shsw small{display:none}.shsw{order:-1;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:12px;border:1px solid #f2d79566;color:#f2d795;font:600 12px Sora;cursor:pointer;background:rgba(242,215,149,.08)}.shsw i{width:28px;height:16px;border-radius:99px;background:#ffffff33;position:relative;transition:.2s}.shsw i:after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:.2s}.shsw.on i{background:#f2d795}.shsw.on i:after{left:14px;background:#2a1650}.shsw small{font:700 8px Sora;letter-spacing:1px;opacity:.8}
 @media(max-width:899px){#sh{display:none!important}}
+</style>
+<style id="shellcss2">
+#shon .shpv2{display:inline-block;font:700 9px Sora;letter-spacing:1.4px;background:#f2d795;color:#2a1650;padding:3px 8px;border-radius:99px;margin-left:8px;vertical-align:1px}
+.shlk{all:unset;cursor:pointer;color:#f2d795;text-decoration:underline;font:700 14px Sora}
+#sho.on,#sha.on{display:block;overflow:auto}
+html.shl #tai{display:none!important}
+html.shl #act{left:14px!important;right:auto!important;bottom:128px!important}
+html.shl.sho .b{display:none!important}
+html.shl.sha .b{left:calc(50% + 120px)!important}
+.shbd{font-style:normal;margin-left:auto;background:#f2d795;color:#2a1650;border-radius:99px;font:700 12px Sora;padding:2px 8px}
+.shwrap{max-width:760px;margin:0 auto;padding:78px 30px 140px}.shwrap.wide{max-width:1040px;padding-top:70px}
+.shh1{font:600 clamp(30px,3.6vw,46px)/1.1 "Inter Tight",Sora,sans-serif;margin:6px 0 8px;text-shadow:0 2px 20px rgba(40,10,90,.6)}
+.shlead{font:500 16.5px/1.55 Sora;color:#e6dcfa;margin-bottom:18px;max-width:720px}
+.shlb{font:700 12px Sora;letter-spacing:1.8px;color:#f2d795;margin:10px 0 8px}
+.shmode{border:1px solid #f2d79544;background:rgba(27,13,61,.7);border-radius:16px;padding:13px 16px;font:500 15px/1.5 Sora;color:#e6dcfa;margin-bottom:14px}.shmode.on{border-color:#9be3b0aa}.shmode b{color:#f2d795}
+.shadd{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.shadd button{all:unset;cursor:pointer;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid #f2d79555;color:#fff;font:600 13.5px Sora}
+.shcard2{display:flex;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(160deg,rgba(42,21,96,.85),rgba(27,13,61,.88));border:1px solid #f2d79544;border-radius:18px;padding:16px 18px;margin-bottom:10px}.shcard2.none{color:#cbbfe6;font:500 15px Sora}.shcard2.dn{opacity:.75}
+.shct b{display:block;font:700 17px Sora}.shct small{display:block;margin-top:4px;font:400 13.5px/1.45 Sora;color:#cbbfe6}
+.shcb{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}.shcb button{all:unset;cursor:pointer;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font:700 14px Sora}.shcb button.go{background:#f2d795;color:#2a1650}
+.shsteps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 18px}
+.shs1{background:rgba(27,13,61,.72);border:1px solid #ffffff22;border-radius:16px;padding:12px 14px;position:relative}.shs1 i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff22;color:#fff;font:700 13px Sora;margin-bottom:8px}.shs1 b{display:block;font:700 15px Sora}.shs1 small{display:block;color:#cbbfe6;font:500 12.5px/1.35 Sora;margin-top:2px}
+.shs1.ok{border-color:#f2d795aa}.shs1.ok i{background:#f2d795;color:#2a1650}.shs1.bad i{background:#ff9a9a;color:#4a0d0d}.shs1.work{border-color:#f2d79566}.shs1.work i u{display:block;width:12px;height:12px;border:2px solid #f2d795;border-top-color:transparent;border-radius:50%;animation:lvs .8s linear infinite}
+.shtiles{display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:14px}
+.shtile{background:linear-gradient(160deg,rgba(42,21,96,.85),rgba(27,13,61,.88));border:1px solid #f2d79544;border-radius:20px;padding:16px 18px;min-height:150px;animation:rise .5s both}.shtile>span{display:block;font:700 11px Sora;letter-spacing:1.6px;color:#f2d795;margin-bottom:10px}.shtile p{margin:5px 0;font:400 14.5px/1.45 Sora;color:#eee6ff}.shtile p i{font-style:normal;float:right;color:#f2d795;font-weight:700}.shtile em{font:italic 15px Sora;color:#cbbfe6}.shtile.sk{background:linear-gradient(110deg,rgba(255,255,255,.06) 30%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.06) 70%);background-size:200% 100%;animation:shim 1.6s linear infinite}@keyframes shim{to{background-position:-200% 0}}
+.shtile.big{grid-row:span 2}.shtile.wide2{grid-column:span 1;grid-row:span 2}
+.shlgs{display:grid;grid-template-columns:1fr;gap:10px}.shlgs img{width:100%;height:110px;object-fit:cover;border-radius:12px;background:#14102a}
+.shmini{height:300px;overflow:hidden;border-radius:12px;background:#fff;position:relative}.shmini iframe{width:1000px;height:790px;border:0;transform:scale(.37);transform-origin:0 0;pointer-events:none}
+.shph1{width:100%;border-radius:12px}
+.shopen{text-align:center;margin-top:24px}.shopen button{all:unset;cursor:pointer;padding:20px 44px;border-radius:99px;background:#f2d795;color:#2a1650;font:700 20px Sora;box-shadow:0 14px 36px -10px #f2d795aa}.shopen small{display:block;margin-top:12px;color:#cbbfe6;font:500 13.5px Sora}
+#shr #lres .g>.cd:first-child{grid-row:span 2}
+html.shl.shp .b .main #typer{min-width:60px}
 </style>
 </body></html>
