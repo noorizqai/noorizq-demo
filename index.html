@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b87-0157">
+</style></head><body data-build="b88-0158">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b87-0157';
+var BUILD='b88-0158';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b87-0157</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b88-0158</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b87-0157',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b88-0158',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -978,7 +978,7 @@ var AB=$('#apb'),AL=document.createElement('div');AL.id='lact';AB.parentNode.ins
 function renderAct(){var sm=$('.smp2');if(sm)sm.textContent=S?'REAL ACTIVITY FROM YOUR IDEA':'NOTHING HAS HAPPENED YET';
  var n=$('#actn');if(n)n.style.display='none';
  if(!S||!(S.log||[]).length){AL.innerHTML='<div class="it2 me"><div class="t2">now</div>Nothing yet. Type an idea in the bar and your crew starts.</div>';return}
- AL.innerHTML=S.log.map(function(l){return '<div class="it2'+(l.bad?' nd':'')+'"><div class="t2">'+esc(l.t)+' · '+esc(l.who)+'</div>'+esc(l.x)+'</div>'}).join('')}
+ AL.innerHTML=S.log.map(function(l){return '<div class="it2'+(l.bad?' nd':'')+'"><div class="t2">'+esc(l.t)+' · '+esc(l.who)+'</div>'+esc(cl(l.x))+'</div>'}).join('')}
 /* ---------- the run ---------- */
 async function step(name,fn,who,okMsg,failKey){try{var r=await fn();log(who,okMsg(r));return r}catch(e){S.fl=S.fl||{};S.fl[failKey]=1;log(who,'Could not finish: '+name+' ('+String(e.message||e).slice(0,70)+'). Tap the card to try again.',1);return null}}
 function photoPrompt(){var r=S.read||{};return (r.hero_subject||r.offer||S.idea)+', premium product photography, no people'}
@@ -1108,7 +1108,7 @@ function homeHtml(){var h='<div class="shhw"><h1>Assalamu alaikum, Zoya.<br><em>
  else{h+='<div class="shtt">OR TRY AN IDEA</div>'+IDEAS.map(function(c,i){return '<button data-i="'+i+'"><i>\u2728</i>'+c+'</button>'}).join('')}
  h+='</div><div id="shon"><span class="lb">WHAT NOOR DID OVERNIGHT</span><span class="shpv">PREVIEW</span>';
  var L=(S&&S.log||[]).slice(0,3);
- if(L.length)h+=L.map(function(l){return '<p><b>'+esc(l.who)+'</b> \u00b7 '+esc(l.x)+'</p>'}).join('')+'<p style="font-size:12.5px;color:#cbbfe6">These are your crew\'s real latest actions. Nothing runs by itself overnight yet.</p>';
+ if(L.length)h+=L.map(function(l){return '<p><b>'+esc(l.who)+'</b> \u00b7 '+esc(cl(l.x))+'</p>'}).join('')+'<p style="font-size:12.5px;color:#cbbfe6">These are your crew\'s real latest actions. Nothing runs by itself overnight yet.</p>';
  else h+='<p>Nothing yet. Once your crew has made your first set, their latest actions show here. Nothing runs by itself overnight yet.</p>';
  return h+'</div>'}
 function cl(t){return String(t||'').replace(/The photo maker is resting for today. Try again tomorrow./,'The photo maker is resting for today. Try again tomorrow.').replace(/The logo maker is busy. Try again in a minute/,'The logo maker is busy. Try again in a minute').replace(/ with Gemini AI \(typeset name\)/,' with AI').replace(/vector logo/,'logo')}
@@ -1184,7 +1184,7 @@ html.shl .stage,html.shl #hd,html.shl .logo,html.shl .badge,html.shl #res,html.s
 html.shl #act{left:256px!important;bottom:16px!important}
 html.shl .tg{top:14px!important;right:24px!important}
 #sh{display:none}
-html.shl #sh *{letter-spacing:0!important}html.shl #sh,html.shl #sh button{font-family:"Inter Tight",Sora,system-ui,sans-serif!important}html.shl .crew{display:none!important}html.shl #act{left:auto!important;right:200px!important;bottom:16px!important}html.shl #sh{display:flex;position:fixed;inset:0;z-index:5;color:#f5f0ff;font-family:Sora,system-ui,sans-serif}
+html.shl #sh *{letter-spacing:0!important}html.shl #sh,html.shl #sh button{font-family:"Inter Tight",Sora,system-ui,sans-serif!important}html.shl .crew{display:none!important}html.shl #act{left:auto!important;right:16px!important;bottom:62px!important}html.shl #sh{display:flex;position:fixed;inset:0;z-index:5;color:#f5f0ff;font-family:Sora,system-ui,sans-serif}
 #shs{width:240px;flex:none;background:rgba(22,10,52,.78);backdrop-filter:blur(18px);border-right:1px solid #f2d79533;display:flex;flex-direction:column;padding:18px 14px}
 #shs .shlg{background:#fff;border-radius:12px;padding:8px 12px;display:inline-block;align-self:flex-start;margin-bottom:18px}#shs .shlg img{height:24px;display:block}
 :where(#shs) button{all:unset;cursor:pointer;box-sizing:border-box}
@@ -1215,7 +1215,7 @@ html.shl.shh .b>*:not(.main){display:none!important}
 .shbu{max-width:92%;margin:10px 0;padding:11px 14px;border-radius:16px;font:400 14px/1.5 Sora;background:rgba(255,255,255,.1);color:#f2ecff}.shbu.u{margin-left:auto;background:#f2d795;color:#2a1650;font-weight:600}.shbu b{display:block;font:700 11px Sora;letter-spacing:1px;color:#f2d795;margin-bottom:3px}.shbu.bad{background:rgba(255,120,120,.16)}
 .shbu button{all:unset;cursor:pointer;margin-top:6px;padding:6px 12px;border-radius:99px;background:#f2d795;color:#2a1650;font:700 12px Sora;display:inline-block}
 .shbu .shdots{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f2d795;margin-right:8px;animation:shp 1s infinite}@keyframes shp{50%{opacity:.25}}
-html.shl.shp .b{left:16px!important;transform:none!important;bottom:18px!important;width:408px!important}
+html.shl.shp .b{left:254px!important;transform:none!important;bottom:18px!important;width:408px!important}
 html.shl.shp .b .main{width:408px!important;padding:8px 8px 8px 12px!important;gap:6px!important}
 html.shl.shp .b .main .pl2,html.shl.shp .b .main #plus{display:none!important}
 html.shl.shp .b>*:not(.main){display:none!important}
