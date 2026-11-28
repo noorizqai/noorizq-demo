@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b82-0152">
+</style></head><body data-build="b83-0153">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b82-0152';
+var BUILD='b83-0153';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b82-0152</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b83-0153</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b82-0152',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b83-0153',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -917,7 +917,7 @@ function openAsset(key){if(!S)return;var b;
   b.appendChild(actions([['Download .txt',function(){dlText(slug()+'-posts.txt',all.map(function(p,i){return (i+1)+'. '+p[0]+'\n'+p[1]}).join('\n\n'))}]]));}
  else if(key==='ad'){var ad=(A2()||{}).ad;if(!ad)return;b=modal('Ad draft','<p class="nt">A draft ad image. Nothing is running and nothing has been spent.</p><div class="adp" style="background-image:'+(S.photo?'linear-gradient(rgba(10,6,25,.35),rgba(10,6,25,.85)),url('+S.photo+')':'linear-gradient(160deg,'+cols()[0]+',#1b1033)')+'"><small>'+esc(cname().toUpperCase())+'</small><b>'+esc(ad.headline)+'</b><span>'+esc(ad.body)+'</span><i>'+esc(ad.cta)+'</i></div>');
   b.appendChild(actions([['Download PNG',async function(){dl(slug()+'-ad.png',await adPng())}],['Copy text',function(bt){copy(ad.headline+'\n'+ad.body+'\n'+ad.cta,bt)}]]));}
- else if(key==='email'){var em=(A2()||{}).email;if(!em)return;b=modal('First email draft','<p class="nt">A draft to your first potential customer or stockist. Not sent.</p><div class="em"><div class="emh"><div class="av">'+'Y'+'</div><div><b>You</b><small>to: your first customer or stockist</small></div><i>DRAFT</i></div><div class="ems">'+esc(em.subject)+'</div><div class="emb">'+esc(em.body).replace(/\n/g,'<br>')+'</div></div>');
+ else if(key==='email'){var em=(A2()||{}).email;if(!em)return;b=modal('First email draft','<p class="nt">A draft to your first potential customer or stockist. Not sent.</p><div class="em"><div class="emh"><div class="av">'+'Y'+'</div><div><b>You</b><small>to: your first customer or stockist</small></div><i>DRAFT</i></div><div class="ems">'+esc(em.subject)+'</div><div class="emb">'+(function(t){t=String(t||'');if(t.indexOf('\n\n')<0){var m=t.match(/^(Assalamu Alaikum[^,.]*[,.]|Dear [^,]*,|Hi [^,]*,|Hello[^,]*,)\s*/i),g='';if(m){g=m[1];t=t.slice(m[0].length)}var so=t.search(/\s(Warm regards|Kind regards|Best regards|Regards|Jazakallah)/i),sg='';if(so>0){sg=t.slice(so).trim();t=t.slice(0,so)}var ss=t.match(/[^.!?]+[.!?]+/g)||[t],ps=[];for(var i=0;i<ss.length;i+=2)ps.push(ss.slice(i,i+2).join('').trim());t=(g?g+'\n\n':'')+ps.join('\n\n')+(sg?'\n\n'+sg.replace(/^([A-Za-z ]+,)\s*/,'$1\n'):'')}return esc(t).replace(/\n/g,'<br>')})(em.body)+'</div></div>');
   b.appendChild(actions([['Copy email',function(bt){copy('Subject: '+em.subject+'\n\n'+em.body,bt)}]]));}
  else if(key==='ideas'&&S.ideas){b=modal('Ideas that could fit you','<p class="nt">Tap one and I will build it.</p>'+S.ideas.map(function(x,i){return '<div class="pc"><p><b>'+esc(x.idea)+'</b><br>'+esc(x.why_it_fits)+'</p><button data-i="'+i+'">Build this</button></div>'}).join(''));$$('button[data-i]',b).forEach(function(x){x.onclick=function(){M.classList.remove('o');window.go(S.ideas[+x.dataset.i].idea)}})}
 }
