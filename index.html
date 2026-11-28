@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b101-0171">
+</style></head><body data-build="b102-0172">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b101-0171';
+var BUILD='b102-0172';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b101-0171</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b102-0172</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b101-0171',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b102-0172',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -1177,6 +1177,15 @@ function wireP(){var bp=$('#shbp');if(!bp)return;var on=$('#shon'),ov=$('#shov')
  $$('.shpc[data-idea]',bp).forEach(function(b){b.onclick=function(){var t=$('#typer');t.value=b.dataset.idea;t.dispatchEvent(new Event('input'));t.focus()}})}
 wireHome=function(){_wh();wireP()};
 })();
+(function(){var _oh=onbHtml,_wo=wireOnb,lastDone=-1,snd=1;
+function beep(){if(!snd)return;try{var c=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.28);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.3)}catch(e){}}
+onbHtml=function(){var h=_oh(),s=onbState(),d=s.filter(function(x){return x==='ok'||x==='bad'}).length,pct=Math.round(d/5*100);
+ var cur=-1;s.forEach(function(x,i){if(x==='work'&&cur<0)cur=i});var msg=running?(cur>=0?CS[cur][0]+': '+CS[cur][1].toLowerCase()+'\u2026':'Your crew is working\u2026'):(d===5?'All five steps finished.':d+' of 5 steps finished.');
+ var bar='<div class="shbb'+(running?' run':'')+'"><div class="tr"><div class="fl" style="width:'+Math.max(pct,running?6:0)+'%"></div></div><div class="lt"><span>'+esc(msg)+'</span><span>'+pct+'% <button class="snd" id="shsnd">Sound '+(snd?'on':'off')+'</button></span></div></div>';
+ if(d!==lastDone){if(lastDone>=0&&d>lastDone)beep();lastDone=d}
+ return h.replace('</p><div class="shsteps">','</p>'+bar+'<div class="shsteps">')};
+wireOnb=function(){_wo();var b=$('#shsnd');if(b)b.onclick=function(){snd=!snd;b.textContent='Sound '+(snd?'on':'off');if(snd)beep()}};
+})();
 shRender();setTimeout(shRender,400);
 
 /* ---------- b90: approvals, touchless, onboarding ---------- */
@@ -1498,5 +1507,17 @@ html.shl.shh .b .main #typer{font-size:16px!important}
 #shbp .shpc .th span{font:700 34px Sora;color:#f2d795}
 #shbp .shpc b{display:block;margin-top:8px;font:600 14px Sora;color:#2a1650}#shbp .shpc small{color:#7c6aa6;font:500 12px Sora}
 #shbp .shpn{display:none}#shbp .shpn.on{display:block}
+</style>
+<style id="shellcss7">
+html.shl.sho #sh{}
+.shbb{margin:6px 0 20px}.shbb .tr{height:12px;border-radius:99px;background:#e3dbf5;overflow:hidden;position:relative}
+.shbb .fl{height:100%;border-radius:99px;background:linear-gradient(90deg,#6d2fd0,#f2d795);transition:width .8s ease;position:relative;overflow:hidden}
+.shbb.run .fl:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:200% 100%;animation:shim 1.4s linear infinite}
+.shbb .lt{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:600 14px Sora;color:#3a2a63}
+.shbb .snd{all:unset;cursor:pointer;padding:5px 12px;border-radius:99px;background:#fff;border:1px solid #d8cdf2;font:600 12.5px Sora;color:#5b2fc0}
+html.shl:not(.shh) .shtile{background:#fff;border-color:#e3dbf5;box-shadow:0 14px 40px -26px rgba(60,30,120,.45)}
+html.shl:not(.shh) .shtile>span{color:#5b2fc0}html.shl:not(.shh) .shtile p{color:#2a1650}html.shl:not(.shh) .shtile p i{color:#6d2fd0}html.shl:not(.shh) .shtile em{color:#7c6aa6}
+html.shl:not(.shh) .shtile.sk{background:linear-gradient(110deg,#fff 30%,#eee8fb 50%,#fff 70%);background-size:200% 100%}
+html.shl.sho #shs .shlg{}
 </style>
 </body></html>
