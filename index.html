@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b91-0161">
+</style></head><body data-build="b92-0162">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b91-0161';
+var BUILD='b92-0162';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b91-0161</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b92-0162</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b91-0161',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b92-0162',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -1365,5 +1365,54 @@ html.shl.sha .b{left:calc(50% + 120px)!important}
 .shopen{text-align:center;margin-top:24px}.shopen button{all:unset;cursor:pointer;padding:20px 44px;border-radius:99px;background:#f2d795;color:#2a1650;font:700 20px Sora;box-shadow:0 14px 36px -10px #f2d795aa}.shopen small{display:block;margin-top:12px;color:#cbbfe6;font:500 13.5px Sora}
 #shr #lres .g>.cd:first-child{grid-row:span 2}
 html.shl.shp .b .main #typer{min-width:60px}
+</style>
+<style id="shellcss3">
+/* Midnight Rail: light Sky canvas, deep violet rail, white logo plate, gold CTA */
+html.shl{background:#efe9ff}
+html.shl:not(.shh) body>div[style*="hero-backdrop"],html.shl:not(.shh) body>div[style*="hero-backdrop"]+div{display:none!important}
+html.shl:not(.shh) #sh{background:radial-gradient(1200px 700px at 70% -10%,#fff 0,#f4efff 45%,#e7defc 100%);color:#2a1650}
+html.shl.shh body>div[style*="hero-backdrop"]{left:-20vw!important;right:20vw!important;background:url(assets/hero-backdrop.webp) 50% 50%/cover!important;-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 92%);mask-image:linear-gradient(90deg,#000 50%,transparent 92%)}
+html.shl.shh body{background:#2a1062}
+html.shl #shs{background:#1a0d3a;backdrop-filter:none;border-right:0;padding:20px 16px;box-shadow:6px 0 30px -12px rgba(26,13,58,.5)}
+#shs .shlg{padding:11px 16px;border-radius:16px;margin-bottom:18px;align-self:stretch;display:block}#shs .shlg img{height:40px;width:auto;margin:0 auto}
+#shs #shnew{justify-content:center;border-radius:14px;font-size:15px}
+#shs .shi{color:#e9e0ff}#shs .shi.on{background:rgba(255,255,255,.1)}
+.shl{color:#b9a7e4}
+/* home: photo left, prompt + crew right */
+html.shl.shh #shh{left:36%}
+html.shl.shh .b{left:calc(240px + (100vw - 240px)*.68)!important}
+html.shl.shh .b .main{width:min(540px,50vw)!important}
+#shh h1{font-size:clamp(30px,3.4vw,46px)}
+#shh .shhw{padding-top:13vh}#shq{top:calc(13vh + 190px)}#shon{top:calc(13vh + 270px);width:min(560px,92%)}
+html.shl.shh .b{top:calc(13vh + 120px)!important}
+/* top toggle left */
+html.shl:not(.shh) .tg{left:272px!important;right:auto!important;top:18px!important;background:#fff;box-shadow:0 6px 20px -8px rgba(60,30,120,.35)}
+html.shl.shh .tg{display:none!important}
+/* project */
+#shp .shch{left:20px;top:74px;bottom:20px;width:392px;background:#fff;border:0;border-radius:22px;box-shadow:0 18px 50px -22px rgba(60,30,120,.4);color:#2a1650}
+#shp .shchh{color:#5b2fc0;letter-spacing:1.4px;font-size:12px}#shp .shchh small{color:#7c6aa6}
+.shbu{background:#f1eef8;color:#2a1650}.shbu.u{background:#2a1650;color:#fff}.shbu b{color:#5b2fc0}.shbu.bad{background:#ffe9e9}
+.shbu button{background:#2a1650;color:#f2d795}.shbu .shdots{background:#6d2fd0}
+#shp .shcm{padding-bottom:90px}
+html.shl.shp .b{left:278px!important;bottom:34px!important;width:368px!important}
+html.shl.shp .b .main{width:368px!important}
+#shp .shpv{left:432px}
+#shp .shpb{padding:18px 24px 12px 0;justify-content:flex-end}
+#shp .shseg{background:#fff;box-shadow:0 6px 20px -10px rgba(60,30,120,.35)}#shp .shseg button{color:#5b2fc0}#shp .shseg button.on{background:#2a1650;color:#fff}
+#shp .shurl{background:#fff;color:#7c6aa6;box-shadow:0 6px 20px -10px rgba(60,30,120,.35)}
+#shsh{background:#2a1650}
+#shp .shfr{padding:0 24px 20px 0}
+#shp .shfw{border-radius:18px;box-shadow:0 18px 50px -22px rgba(60,30,120,.5);border:1px solid #e3dbf5}#shp .shfw.shph{border-radius:34px;border:8px solid #1a0d3a}
+#shp .shph0{color:#5b2fc0}
+#shpop{right:24px}
+#shp .shas{display:none}
+/* light-canvas text */
+html.shl:not(.shh) .shh1{color:#2a1650;text-shadow:none}.shlead{color:#5a4a80}.shlb{color:#5b2fc0}
+html.shl:not(.shh) .shmode{background:#fff;border-color:#e3dbf5;color:#3a2a63}.shmode.on{border-color:#2f9e5a}.shmode b{color:#5b2fc0}
+html.shl:not(.shh) .shadd button{background:#fff;color:#2a1650;border-color:#d8cdf2}
+html.shl:not(.shh) .shlk{color:#5b2fc0}
+html.shl:not(.shh) .shs1{background:#fff;border-color:#e3dbf5;color:#2a1650}.shs1 small{color:#7c6aa6}.shs1 i{background:#eee8fb;color:#5b2fc0}.shs1.ok i{background:#2a1650;color:#f2d795}.shs1.ok{border-color:#2a1650}.shs1.work{border-color:#6d2fd0}
+html.shl:not(.shh) .shopen small{color:#7c6aa6}.shopen button{background:#2a1650;color:#f2d795;box-shadow:0 14px 36px -12px #2a1650}
+html.shl:not(.shh) #sh .shd{background:rgba(255,255,255,.08)}
 </style>
 </body></html>
