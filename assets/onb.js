@@ -1,0 +1,173 @@
+/* Noorizq onboarding in chat. PREVIEW: nothing is sent, published or charged. Assets are made in the browser. */
+(function(){
+if(window.__nzob)return;window.__nzob=1;
+var L=localStorage,BASE=location.origin+location.pathname.replace(/[^\/]*$/,'');
+var CATS={
+food:{re:/bak|cake|sweet|baklava|dessert|catering|kitchen|food|cook|meal|date|coffee|qahwa|snack|chocolate|biryani|samosa|restaurant|box/i,word:'Bakes',tag:'Fresh, homemade and halal. Made to order.',
+ photos:['cater1','cater2','cater3','cater4','th-baklava','th-dates-co','th-halal-kitchen','th-qahwa'],
+ items:[['Classic box (12 pieces)',12],['Duo box (2 x 12 pieces)',20],['Gift box with card',35],['Office tray (30 pieces)',45]],
+ who:'Families, gift-givers and community groups, mostly around Eid and Ramadan.',gap:'Supermarket boxes are cheap but not fresh. Shop bakeries cost more and rarely deliver. Fresh, homemade, delivered, with a personal note is the gap.',
+ cta:'Order your box',ad:'Fresh, homemade and halal. Order for Eid before slots fill.'},
+fashion:{re:/abaya|modest|fashion|cloth|dress|hijab|scarf|jilbab|wear|boutique|thread|sew/i,word:'Modest',tag:'Modest, well made, easy to wear.',
+ photos:['fash3','th-abaya-studio','th-sisters-fit','th-noor-thread'],
+ items:[['Everyday abaya',55],['Occasion abaya',95],['Hijab and underscarf set',18],['Custom fitting',25]],
+ who:'Working women and students who want modest clothes that look smart and last.',gap:'High street ranges are limited and fit badly. Premium labels are expensive. Good fabric at a fair price with proper fit is the gap.',
+ cta:'Shop the collection',ad:'Modest clothes with a proper fit. New collection now open.'},
+kids:{re:/kid|child|children|nursery|toy|baby|school|story|play/i,word:'Little Stars',tag:'Safe, kind and made for little ones.',
+ photos:['kids1','kids2','kids3'],
+ items:[['Single session',25],['Four-session pack',90],['Holiday day camp',45],['Gift pack',30]],
+ who:'Parents who want trusted, faith-friendly activities for their children.',gap:'Many options are far away or not faith-friendly. Local, trusted and well run is the gap.',
+ cta:'Book a place',ad:'Trusted, faith-friendly activities for your child. Places are limited.'},
+quran:{re:/quran|tajweed|tutor|teach|lesson|academy|class|course|arabic|learn|madrasa|islamic/i,word:'Academy',tag:'Gentle, patient teaching, one step at a time.',
+ photos:['quran1','quran2','quran3','quran4','th-huda-academy'],
+ items:[['One-to-one lesson (30 min)',12],['Monthly plan (8 lessons)',85],['Family group (up to 4)',140],['Free first lesson',0]],
+ who:'Parents and adults who want a patient, qualified teacher at home times that fit.',gap:'Big platforms feel impersonal and teachers change often. One named teacher and a clear progress plan is the gap.',
+ cta:'Book a free lesson',ad:'Learn with a patient, qualified teacher. First lesson is free.'},
+gift:{re:/gift|hamper|oud|perfume|fragrance|attar|henna|candle|hamper|eid/i,word:'Gifts',tag:'Thoughtful gifts for the people you love.',
+ photos:['th-eid-gifts','th-oud-house','th-henna','th-dates-co'],
+ items:[['Small gift box',25],['Eid hamper',45],['Premium hamper',70],['Corporate gift (per box)',60]],
+ who:'Families and workplaces who want a thoughtful, halal gift without the stress.',gap:'Generic gift sets feel impersonal. Personal notes, good packaging and local delivery is the gap.',
+ cta:'Order a gift',ad:'Thoughtful halal gifts, beautifully boxed. Order early for Eid.'},
+other:{re:/./,word:'Co.',tag:'Honest work, done well, for our community.',
+ photos:['th-masjid-hub','th-d-logo','th-d-social','th-halal-kitchen'],
+ items:[['Starter package',30],['Standard package',60],['Premium package',120],['Free consultation',0]],
+ who:'Muslim families and professionals who prefer a business they can trust.',gap:'Many providers are impersonal and slow to reply. Fast, friendly and clear pricing is the gap.',
+ cta:'Get in touch',ad:'Trusted, friendly and clear pricing. Message us today.'}};
+var ORDER=['quran','kids','fashion','food','gift','other'];
+function cat(t){for(var i=0;i<ORDER.length;i++)if(CATS[ORDER[i]].re.test(t))return CATS[ORDER[i]];return CATS.other}
+function cap(s){return s.replace(/\b\w/g,function(c){return c.toUpperCase()})}
+function bname(idea,c){var m=idea.match(/(?:called|named)\s+([A-Za-z][\w'& -]{2,28}?)(?:[.,;]|$|\s+(?:and|for|that|in)\b)/i);if(m)return cap(m[1].trim());
+ if(/^https?:\/\//i.test(idea.trim())){try{var h=new URL(idea.trim()).hostname.replace(/^www\./,'').split('.')[0];return cap(h.replace(/[-_]/g,' '))}catch(e){}}
+ var stop=/^(sell|selling|open|opening|start|starting|make|making|build|run|running|launch|a|an|the|my|our|for|to|and|of|in|on|with|eid|ramadan|new|small|home|halal|business|online|i|want|would|like|service|shop|store|from)$/i;
+ var w=idea.replace(/[^A-Za-z ]/g,' ').split(/\s+/).filter(function(x){return x.length>2&&!stop.test(x)}).slice(0,1);
+ var core=w.length?cap(w[0]):'';var nm=core?'Barakah '+core:'Barakah';return core&&c.word&&!new RegExp(core,'i').test(c.word)&&c.word!=='Co.'?nm:(nm+' '+c.word).replace(/\s+/g,' ')}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function img(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
+function dl(blob,name){var a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+function cv(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function cover(g,im,x,y,w,h){if(!im){g.fillStyle='#3a2470';g.fillRect(x,y,w,h);return}var r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h)}
+function wrap(g,t,x,y,mw,lh,max){var ws=t.split(' '),ln='',n=0;for(var i=0;i<ws.length;i++){var tt=ln?ln+' '+ws[i]:ws[i];if(g.measureText(tt).width>mw&&ln){g.fillText(ln,x,y);y+=lh;ln=ws[i];n++;if(max&&n>=max)return y}else ln=tt}g.fillText(ln,x,y);return y+lh}
+function toBlob(c,t){return new Promise(function(r){c.toBlob(r,t||'image/png')})}
+
+/* ---------- PDF (plain, text only) ---------- */
+function pdf(title,sub,sections,brand){
+ var W=595,H=842,pages=[],cur=[],y=0;
+ function np(){cur=[];pages.push(cur);y=H-60}
+ function esc2(s){return s.replace(/[\\()]/g,'\\$&').replace(/[^\x20-\x7e\xa3]/g,function(c){return c==='\u2019'?"'":c==='\u2013'||c==='\u2014'?'-':'?'})}
+ function T(s,x,yy,sz,f,col){cur.push((col||'0.1 0.07 0.2')+' rg BT /'+(f||'F1')+' '+sz+' Tf '+x+' '+yy+' Td ('+esc2(s)+') Tj ET')}
+ function wl(s,sz,mw){var ws=s.split(' '),o=[],l='';ws.forEach(function(w){var t=l?l+' '+w:w;if(t.length*sz*0.5>mw&&l){o.push(l);l=w}else l=t});if(l)o.push(l);return o}
+ np();
+ cur.push('0.16 0.09 0.33 rg 0 '+(H-150)+' '+W+' 150 re f');
+ cur.push('0.85 0.69 0.35 rg 48 '+(H-62)+' 40 3 re f');
+ T(brand,48,H-50,11,'F2','1 1 1');T(title,48,H-95,28,'F2','1 1 1');T(sub,48,H-125,12,'F1','0.85 0.8 0.95');
+ y=H-190;
+ sections.forEach(function(s){
+  if(y<140)np();
+  T(s[0],48,y,14,'F2','0.16 0.09 0.33');cur.push('0.85 0.69 0.35 rg 48 '+(y-6)+' 30 2 re f');y-=26;
+  s[1].forEach(function(line){wl(line,11,490).forEach(function(l,i){if(y<80)np();T((i?'   ':'- ')+l,52,y,11,'F1');y-=16});y-=3});y-=14});
+ pages.forEach(function(p,i){p.push('0.55 0.5 0.65 rg BT /F1 8 Tf 48 30 Td ('+esc2(brand+'  |  Made by Noorizq. AI estimate. Check before you rely on it.  |  Page '+(i+1)+')')+' Tj ET')});
+ var objs=[],off=[];function add(s){objs.push(s);return objs.length}
+ var cat0=add('<< /Type /Catalog /Pages 2 0 R >>');add('');var f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ var kids=[];pages.forEach(function(p){var c=p.join('\n');var ci=add('<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream');var pi=add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 '+f1+' 0 R /F2 '+f2+' 0 R >> >> /Contents '+ci+' 0 R >>');kids.push(pi+' 0 R')});
+ objs[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';
+ var out='%PDF-1.4\n';objs.forEach(function(o,i){off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ var xr=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';off.forEach(function(o){out+=('0000000000'+o).slice(-10)+' 00000 n \n'});
+ out+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+ var b=new Uint8Array(out.length);for(var i=0;i<out.length;i++)b[i]=out.charCodeAt(i)&255;return new Blob([b],{type:'application/pdf'})}
+
+/* ---------- asset makers ---------- */
+function P(n){return 'assets/tpl/'+n+'.jpg'}
+async function mkLogo(B){var c=cv(1200,1200),g=c.getContext('2d');var gr=g.createLinearGradient(0,0,1200,1200);gr.addColorStop(0,'#2a1655');gr.addColorStop(1,'#4a2a8a');g.fillStyle=gr;g.fillRect(0,0,1200,1200);
+ g.strokeStyle='#d9b05a';g.lineWidth=6;g.beginPath();g.arc(600,470,200,0,7);g.stroke();g.lineWidth=2;g.beginPath();g.arc(600,470,216,0,7);g.stroke();
+ g.fillStyle='#d9b05a';g.font='700 230px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(B.name.replace(/^Barakah\s+/,'B').charAt(0)+(B.name.split(' ')[1]?B.name.split(' ')[1].charAt(0).toLowerCase():''),600,480);
+ g.fillStyle='#fff';g.font='600 96px Georgia,serif';g.textBaseline='alphabetic';var nm=B.name.toUpperCase(),sz=96;while(g.measureText(nm).width>1000&&sz>40){sz-=4;g.font='600 '+sz+'px Georgia,serif'}g.fillText(nm,600,850);
+ g.fillStyle='#d9b05a';g.fillRect(540,885,120,3);g.font='400 40px Arial,sans-serif';g.fillStyle='#e8dcf8';wrap(g,B.c.tag,600,960,980,50,2);return c}
+async function mkAd(B,im){var c=cv(1080,1080),g=c.getContext('2d');cover(g,im,0,0,1080,1080);var gr=g.createLinearGradient(0,380,0,1080);gr.addColorStop(0,'rgba(20,8,50,0)');gr.addColorStop(1,'rgba(20,8,50,.92)');g.fillStyle=gr;g.fillRect(0,380,1080,700);
+ g.textAlign='left';g.fillStyle='#d9b05a';g.font='600 34px Arial,sans-serif';g.fillText(B.name.toUpperCase(),70,700);g.fillStyle='#fff';g.font='700 74px Georgia,serif';var y=wrap(g,B.c.ad.split('.')[0]+'.',70,790,940,86,3);
+ g.fillStyle='#d9b05a';var bw=g.measureText(B.c.cta).width;g.font='700 36px Arial,sans-serif';bw=g.measureText(B.c.cta).width+80;g.beginPath();g.roundRect?g.roundRect(70,y+10,bw,76,38):g.rect(70,y+10,bw,76);g.fill();g.fillStyle='#1a0e38';g.fillText(B.c.cta,110,y+60);return c}
+async function mkPost(B,im,i){var c=cv(1080,1080),g=c.getContext('2d');cover(g,im,0,0,1080,1080);g.fillStyle=i===1?'rgba(26,14,56,.55)':'rgba(26,14,56,.0)';g.fillRect(0,0,1080,1080);
+ var gr=g.createLinearGradient(0,700,0,1080);gr.addColorStop(0,'rgba(20,8,50,0)');gr.addColorStop(1,'rgba(20,8,50,.85)');g.fillStyle=gr;g.fillRect(0,700,1080,380);
+ g.fillStyle='#fff';g.font='700 64px Georgia,serif';wrap(g,B.posts[i].h,60,930,960,74,2);g.fillStyle='#d9b05a';g.font='600 30px Arial,sans-serif';g.fillText(B.name.toUpperCase(),60,1030);return c}
+function site(B){var u=BASE+P(B.photos[0]);return '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>'+esc(B.name)+'</title><style>body{margin:0;font:16px/1.6 Arial,sans-serif;color:#1a0e38}.h{min-height:70vh;background:linear-gradient(rgba(26,14,56,.55),rgba(26,14,56,.8)),url('+u+') center/cover;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:8vw}h1{font:700 clamp(36px,7vw,72px)/1.1 Georgia,serif;margin:0 0 12px}.b{display:inline-block;background:#d9b05a;color:#1a0e38;padding:14px 26px;border-radius:30px;font-weight:700;text-decoration:none;margin-top:20px;width:max-content}section{padding:48px 8vw;max-width:900px}li{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0;list-style:none}ul{padding:0}footer{background:#2a1655;color:#cbb;padding:24px 8vw;font-size:13px}</style><div class=h><h1>'+esc(B.name)+'</h1><p>'+esc(B.c.tag)+'</p><a class=b href="#order">'+esc(B.c.cta)+'</a></div><section><h2>Prices</h2><ul>'+B.items.map(function(i){return '<li><span>'+esc(i[0])+'</span><b>'+(i[1]?'\u00a3'+i[1]:'Free')+'</b></li>'}).join('')+'</ul></section><section id=order><h2>Order or ask a question</h2><p>Message us and we will reply within a day. 100% halal.</p></section><footer>Preview made by Noorizq. Prices are an AI estimate. Edit before you publish.</footer>'}
+
+function build(idea){var c=cat(idea),nm=bname(idea,c);var B={idea:idea,c:c,name:nm,items:c.items,photos:c.photos};
+ B.posts=[{h:'Meet '+nm+'. '+c.tag.replace(/\.$/,'')+'.',cap:'Assalamu alaikum! Say hello to '+nm+'. '+c.tag+' '+c.cta+' - link in bio. #halal #muslimowned #smallbusiness'},
+ {h:c.items[0][0]+' from \u00a3'+c.items[0][1],cap:'Our most popular: '+c.items[0][0]+' at \u00a3'+c.items[0][1]+'. Message us to order. #halal #muslimowned'},
+ {h:'Why people choose '+nm,cap:'Honest prices, careful work and a personal touch. That is how we run '+nm+'. Tell us what you need. #halal #muslimowned #community'}];
+ B.plan=[['Days 1-30: Launch',['Week 1: finish logo, photos and price list. Set up WhatsApp Business and an Instagram page.','Week 2: soft launch to 20 people you know. Ask each for one honest review.','Week 3: post 3 times a week using the post designs. Offer a launch price to the first 10 customers.','Week 4: collect reviews, note questions people ask, fix your prices if needed.']],
+ ['Days 31-60: Get regular',[ 'Add one new offer based on what customers asked for.','Ask every customer for a photo and a short review. Share the best ones.','Join 2 community groups and share your offer once a week, politely.','Track orders in a simple list: who, what, price, repeat or new.']],
+ ['Days 61-90: Grow with care',['Offer a repeat-customer deal.','Try one event, stall or partnership with a local business.','Review the 90 days: keep what worked, drop what did not.','Plan the next season (Ramadan, Eid, back to school) 6 weeks ahead.']]];
+ B.research=[['Who buys',[c.who,'Many buy by recommendation. Reviews and photos matter more than a fancy website.']],['Who else sells',[c.gap]],['Price check (AI estimate)',B.items.map(function(i){return i[0]+': \u00a3'+i[1]+' to start. Compare with 3 local sellers before you fix it.'})],['What to do first',['Ask 5 likely customers what they would pay.','Look up 3 local competitors and write down price, photos and reviews.','Start with one clear offer, not a long menu.']],['Limits of this report',['Made from your idea and general knowledge, not live market data. Use it as a starting point.']]];
+ return B}
+
+/* ---------- UI ---------- */
+var css='#nzob{position:fixed;inset:0;z-index:100000;background:#faf7f2;display:flex;flex-direction:column;font:15px/1.5 Inter,system-ui,sans-serif;color:#1a0e38}#nzob *{box-sizing:border-box}#nzob .bar{display:flex;align-items:center;gap:10px;padding:12px 18px;background:#fff;border-bottom:1px solid #eadff5}#nzob .bar b{font-weight:600}#nzob .bar .pv{margin-left:auto;font-size:12px;background:#f3ecff;color:#5b3aa8;border-radius:20px;padding:4px 10px}#nzob .bar button{all:unset;cursor:pointer;color:#5b3aa8;font-size:14px}#nzob .sc{flex:1;overflow:auto;padding:22px 14px 30px}#nzob .col{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}#nzob .m{display:flex;gap:10px;align-items:flex-start;animation:nzin .35s ease both}#nzob .av{flex:none;width:30px;height:30px;border-radius:50%;background:#2a1655;color:#d9b05a;display:grid;place-items:center;font-weight:700;font-size:13px}#nzob .bb{background:#fff;border:1px solid #eadff5;border-radius:16px;padding:10px 14px;max-width:calc(100% - 40px)}#nzob .u{justify-content:flex-end}#nzob .u .bb{background:#2a1655;color:#fff;border-color:#2a1655}#nzob .st{color:#6f6490;font-size:14px}#nzob .st i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid #cbb8f0;border-top-color:#5b3aa8;border-radius:50%;animation:nzsp .8s linear infinite}#nzob .st.ok i{border:0;animation:none;background:none;color:#2e8b57;font-style:normal;width:auto;height:auto}#nzob .cd{margin-left:40px;background:#fff;border:1px solid #eadff5;border-radius:18px;overflow:hidden;animation:nzin .5s ease both;box-shadow:0 6px 24px rgba(42,22,85,.06)}#nzob .cd .th{background:#2a1655;display:flex;justify-content:center}#nzob .cd .th img,#nzob .cd .th canvas{display:block;width:100%;max-height:300px;object-fit:cover}#nzob .cd .bd{padding:12px 14px}#nzob .cd h4{margin:0 0 2px;font-size:16px}#nzob .cd .mt{font-size:12.5px;color:#7a6e96}#nzob .tg{display:inline-block;font-size:11px;background:#fff4d9;color:#8a6200;border-radius:10px;padding:2px 8px;margin-left:6px}#nzob .ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#nzob .bt{all:unset;cursor:pointer;background:#2a1655;color:#fff;border-radius:22px;padding:8px 16px;font-size:14px}#nzob .bt.s{background:#f3ecff;color:#2a1655}#nzob .paper{padding:16px 18px;background:linear-gradient(#fff,#fbf8ff)}#nzob .paper .pt{font:700 20px Georgia,serif;color:#2a1655}#nzob .paper p{margin:6px 0;font-size:13px;color:#4c4270}#nzob .pr li{display:flex;justify-content:space-between;list-style:none;border-bottom:1px solid #f0e8fa;padding:6px 0;font-size:14px}#nzob .pr{padding:0;margin:8px 0 0}#nzob .in{display:flex;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid #eadff5}#nzob .in textarea{flex:1;border:1px solid #d9cdee;border-radius:14px;padding:10px 12px;font:inherit;resize:none;height:44px;max-width:720px;margin:0 auto}#nzob .in .bt{align-self:center}#nzob .ch{display:flex;gap:8px;flex-wrap:wrap}@keyframes nzin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes nzsp{to{transform:rotate(360deg)}}@media(max-width:600px){#nzob .cd{margin-left:0}}';
+var root,col,sc,inp,state={},B=null,done=false;
+function scr(){setTimeout(function(){sc.scrollTop=sc.scrollHeight},60)}
+function noor(h){var m=el('div',{class:'m'},'<div class="av">N</div><div class="bb">'+h+'</div>');col.appendChild(m);scr();return m}
+function you(t){col.appendChild(el('div',{class:'m u'},'<div class="bb">'+esc(t)+'</div>'));scr()}
+function stat(t){var m=el('div',{class:'m'},'<div class="av">N</div><div class="bb st"><i></i>'+esc(t)+'</div>');col.appendChild(m);scr();return{ok:function(t2){var b=m.querySelector('.bb');b.classList.add('ok');b.innerHTML='<i>\u2713</i>'+esc(t2||t)}}}
+function card(o){var d=el('div',{class:'cd'});var th=o.th?'<div class="th"></div>':'';d.innerHTML=th+'<div class="bd"><h4>'+esc(o.t)+(o.tag?'<span class="tg">'+esc(o.tag)+'</span>':'')+'</h4><div class="mt">'+esc(o.m||'')+'</div>'+(o.h||'')+'<div class="ac"></div></div>';if(o.th)d.querySelector('.th').appendChild(o.th);var ac=d.querySelector('.ac');(o.b||[]).forEach(function(b){var x=el('button',{class:'bt'+(b[2]?' s':'')},esc(b[0]));x.onclick=b[1];ac.appendChild(x)});col.appendChild(d);scr();return d}
+function chips(list,fn){var w=el('div',{class:'cd'},'<div class="bd"><div class="ch"></div></div>');list.forEach(function(l){var b=el('button',{class:'bt s'},esc(l));b.onclick=function(){w.remove();fn(l)};w.querySelector('.ch').appendChild(b)});col.appendChild(w);scr()}
+function open(blob){window.open(URL.createObjectURL(blob),'_blank')}
+function slug(){return B.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+
+async function run(idea){
+ state={};B=build(idea);you(idea);await sleep(500);
+ var link=/^https?:\/\//i.test(idea.trim());
+ noor(link?'Got your link. In this preview I can\'t read live websites yet, so I am using the name in the link. I am building your starter kit now.':'Got it. I am building your starter kit now. It takes about a minute. You can download everything.');
+ var s=stat('Reading your idea');await sleep(1100);s.ok('Read your idea: '+cap(B.c===CATS.other?'general business':ORDER.filter(function(k){return CATS[k]===B.c})[0]));
+ s=stat('Choosing a working name');await sleep(900);s.ok('Working name: '+B.name+' (you can change it)');
+ var A={};
+ // 1 logo
+ s=stat('Designing your logo');var lc=await mkLogo(B);await sleep(500);s.ok('Logo ready');
+ card({t:'Logo',m:'PNG, 1200 x 1200. A first version to start with.',th:(function(){var c=cv(600,600);c.getContext('2d').drawImage(lc,0,0,600,600);return c})(),b:[['Download PNG',async function(){dl(await toBlob(lc),slug()+'-logo.png')}],['Open',async function(){open(await toBlob(lc))}, 1]]});await sleep(700);
+ // 2 price list
+ s=stat('Writing your price list');await sleep(800);s.ok('Price list ready');
+ var pl=pdf('Price list',B.name,[['Our prices',B.items.map(function(i){return i[0]+':  '+(i[1]?'\u00a3'+i[1]:'Free')})],['Notes',['Prices are an AI estimate. Check against your costs before you share them.','Add delivery or postage if it applies.']]],B.name);
+ card({t:'Price list',tag:'AI estimate',m:'PDF, 1 page. Ready to send to customers once you check the prices.',h:'<ul class="pr">'+B.items.map(function(i){return '<li><span>'+esc(i[0])+'</span><b>'+(i[1]?'\u00a3'+i[1]:'Free')+'</b></li>'}).join('')+'</ul>',b:[['Download PDF',function(){dl(pl,slug()+'-price-list.pdf')}],['Open',function(){open(pl)},1]]});await sleep(700);
+ // 3 website
+ s=stat('Building your website');await sleep(1000);s.ok('Website preview ready');
+ var sh=new Blob([site(B)],{type:'text/html'}),pim=await img(P(B.photos[0]));
+ var wc=cv(900,520),wg=wc.getContext('2d');cover(wg,pim,0,0,900,520);wg.fillStyle='rgba(26,14,56,.6)';wg.fillRect(0,0,900,520);wg.fillStyle='#fff';wg.font='700 64px Georgia,serif';wg.textAlign='left';wrap(wg,B.name,50,240,800,72,2);wg.font='24px Arial';wg.fillStyle='#e8dcf8';wg.fillText(B.c.tag,50,360);wg.fillStyle='#d9b05a';wg.beginPath();wg.rect(50,390,230,52);wg.fill();wg.fillStyle='#1a0e38';wg.font='700 20px Arial';wg.fillText(B.c.cta,70,424);
+ card({t:'Website',tag:'PREVIEW',m:'One page. Opens in a new tab. Not published.',th:wc,b:[['Open preview',function(){open(sh)}],['Download HTML',function(){dl(sh,slug()+'-website.html')},1]]});await sleep(700);
+ // 4 posts
+ s=stat('Designing 3 social posts');var pc=[];for(var i=0;i<3;i++)pc.push(await mkPost(B,await img(P(B.photos[(i+1)%B.photos.length])),i));await sleep(400);s.ok('3 posts ready');
+ var strip=cv(900,300),sg=strip.getContext('2d');pc.forEach(function(c,i){sg.drawImage(c,i*300,0,300,300)});
+ card({t:'Social posts (3)',m:'PNG, 1080 x 1080. Captions below. Nothing is posted.',th:strip,h:B.posts.map(function(p,i){return '<p style="font-size:13px;margin:8px 0 0"><b>Post '+(i+1)+':</b> '+esc(p.cap)+'</p>'}).join(''),b:[['Download all 3',async function(){for(var i=0;i<3;i++){dl(await toBlob(pc[i]),slug()+'-post-'+(i+1)+'.png');await sleep(400)}}]]});await sleep(700);
+ // 5 plan
+ s=stat('Writing your 90-day plan');await sleep(900);s.ok('90-day plan ready');
+ var pp=pdf('90-Day Plan',B.name+': from idea to first customers',B.plan,B.name);
+ card({t:'90-Day Plan',m:'PDF, 1 to 2 pages. Weekly steps you can follow.',h:'<div class="paper"><div class="pt">90-Day Plan</div><p><b>Days 1-30:</b> Launch</p><p><b>Days 31-60:</b> Get regular customers</p><p><b>Days 61-90:</b> Grow with care</p></div>',b:[['Download PDF',function(){dl(pp,slug()+'-90-day-plan.pdf')}],['Open',function(){open(pp)},1]]});await sleep(700);
+ // 6 research
+ s=stat('Researching your market');await sleep(1100);s.ok('Market research ready');
+ var mr=pdf('Market Research',B.name+': who buys and who else sells',B.research,B.name);
+ card({t:'Market Research',tag:'AI estimate',m:'PDF. Made from your idea and general knowledge, not live data.',h:'<div class="paper"><div class="pt">Market Research</div><p><b>Who buys:</b> '+esc(B.c.who)+'</p></div>',b:[['Download PDF',function(){dl(mr,slug()+'-market-research.pdf')}],['Open',function(){open(mr)},1]]});await sleep(700);
+ // 7 ad
+ s=stat('Designing a Meta ad');var ac=await mkAd(B,await img(P(B.photos[0])));await sleep(500);s.ok('Meta ad ready');
+ card({t:'Meta ad (Facebook and Instagram)',tag:'PREVIEW',m:'PNG, 1080 x 1080. Not published. No money is spent.',th:(function(){var c=cv(600,600);c.getContext('2d').drawImage(ac,0,0,600,600);return c})(),h:'<p style="font-size:13px;margin:8px 0 0"><b>Ad text:</b> '+esc(B.c.ad)+'</p>',b:[['Download PNG',async function(){dl(await toBlob(ac),slug()+'-meta-ad.png')}],['Open',async function(){open(await toBlob(ac))},1]]});await sleep(900);
+ // touchless
+ noor('Your starter kit is ready. One last step: the <b>Touchless check</b>. You approve with a nod and skip with a shake of the head, no typing. The camera is off in this preview, so tap instead.');
+ card({t:'Touchless check',tag:'PREVIEW',m:'Camera is off. Tap to try it. Nothing is recorded.',b:[['Nod (approve)',function(){goal(true)}],['Shake (not now)',function(){goal(false)},1]]});
+ function goal(ok){noor(ok?'Approved. Everything above is saved in your <b>Onboarding</b> folder.':'No problem. Everything is still saved in your <b>Onboarding</b> folder.');
+  save();setTimeout(function(){noor('What is your main goal for the next 90 days?');chips(['Get my first 10 customers','Get more orders each week','Build a name people trust'],function(g){you(g);state.goal=g;setTimeout(opts,600)})},700)}
+ function opts(){noor('Here are 3 ways your team can start. Pick one.');chips(['Launch offer to my first customers','Post 3 times a week for a month','Collect reviews and referrals'],function(o){you(o);state.opt=o;setTimeout(fin,600)})}
+ function fin(){noor('Done. Your AI Employee team is ready: <b>Noor</b> (lead), <b>Mira</b> (writing), <b>Layla</b> (design), <b>Farah</b> (prices and money), <b>Sami</b> (customers).<br>Type any job below. Nothing is sent or posted without your yes.');job(state.opt,true);done=true;inp.parentNode.style.display='flex';inp.focus()}
+}
+function who(t){return /price|cost|invoice|money|zakat|budget/i.test(t)?['Farah','prices and numbers']:/logo|design|photo|poster|image|ad\b/i.test(t)?['Layla','the design']:/post|write|caption|email|message|reply|offer|review/i.test(t)?['Mira','the writing']:/customer|order|lead|follow|booking|sale/i.test(t)?['Sami','the customers']:['Noor','the plan']}
+function job(t,first){var w=who(t);noor('<b>'+w[0]+'</b> is on it: '+esc(t)+'.');var s=stat(w[0]+' is working on '+w[1]);setTimeout(function(){s.ok(w[0]+' has a draft ready');card({t:'Draft from '+w[0],tag:'PREVIEW',m:'Ready for your yes. Nothing was sent, posted or paid.',h:'<p style="font-size:13px;margin:8px 0 0">Job: '+esc(t)+'. In this preview the draft is a placeholder, so the real text is not written yet.</p>',b:[['Approve (preview)',function(){noor('Approved. In the live version this is where it would go out. In this preview nothing is sent.')}],['Change it',function(){noor('Tell me what to change and I will redo it.')},1]]})},1400)}
+function save(){try{L.setItem('nz_onb',JSON.stringify({name:B.name,at:Date.now(),goal:state.goal||'',folder:'Onboarding',assets:['Logo','Price list','Website','Social posts','90-Day Plan','Market Research','Meta ad']}))}catch(e){}}
+function start(idea){if(root)return;var st=el('style',{id:'nzobcss'},css);document.head.appendChild(st);
+ root=el('div',{id:'nzob'},'<div class="bar"><div class="av" style="width:28px;height:28px;border-radius:50%;background:#2a1655;color:#d9b05a;display:grid;place-items:center;font-weight:700">N</div><b>Noor</b><span class="pv">PREVIEW: nothing is sent, published or charged</span><button id="nzobx">Close</button></div><div class="sc"><div class="col"></div></div><div class="in" style="display:none"><textarea placeholder="Give your team a job..."></textarea><button class="bt">Send</button></div>');
+ document.body.appendChild(root);col=root.querySelector('.col');sc=root.querySelector('.sc');inp=root.querySelector('textarea');
+ root.querySelector('#nzobx').onclick=function(){root.remove();root=null;st.remove()};
+ function send(){var v=inp.value.trim();if(!v)return;inp.value='';you(v);setTimeout(function(){job(v)},500)}
+ root.querySelector('.in .bt').onclick=send;inp.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+ run(idea)}
+window.nzobStart=start;
+function eligible(){var t=document.getElementById('typer');if(!t||!t.offsetWidth)return null;if(L.getItem('nz_live'))return null;var v=t.value.trim();return v.length>=3?v:null}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sendb');if(!b)return;var v=eligible();if(!v)return;e.stopImmediatePropagation();e.preventDefault();var t=document.getElementById('typer');t.value='';start(v)},true);
+document.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.shiftKey||!e.target||e.target.id!=='typer')return;var v=eligible();if(!v)return;e.stopImmediatePropagation();e.preventDefault();e.target.value='';start(v)},true);
+})();
