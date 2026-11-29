@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){va
 #shp .shcm .shbu.nzfx span{display:block;font-size:13px;line-height:19px;color:#6b4a22}
 #shp .shcm .shbu.nzfx button{all:unset;cursor:pointer;margin-top:10px;display:inline-block;height:30px;line-height:30px;padding:0 14px;border-radius:99px;background:#2a1650;color:#fff;font:500 13px/30px Inter,system-ui}
 #shp .shth .shts{max-height:none!important;overflow:visible!important;margin:6px 0 4px!important;padding:2px 0 2px 14px!important;border-left:2px solid #e4dcf5!important;display:block}
-#shp .shth .shts h4{font:500 13px/20px Inter,system-ui!important;margin:6px 0 0!important;color:#2a1650!important;display:flex;gap:8px;align-items:center}
+#shp .shth .shts h4{position:relative;left:0;font:500 13px/20px Inter,system-ui!important;margin:6px 0 0!important;color:#2a1650!important;display:flex;gap:8px;align-items:center}
 #shp .shth .shts h4:before{content:"\2713";display:inline-flex;width:16px;height:16px;border-radius:50%;background:#e9f7ee;color:#1f8a4c;font-size:10px;align-items:center;justify-content:center;flex:none}
 #shp .shth .shts p{display:none!important}
 #shp .shth button{white-space:nowrap}
@@ -260,8 +260,8 @@ cm.querySelectorAll('.shbu:not(.u) > b+*,.shbu').forEach(function(b){if(/^All do
 var rx=cm.querySelectorAll('.nzrx');rx.forEach(function(r,i){r.classList.toggle('nzhide',i<rx.length-1)})}
 var pend=0,mo=new MutationObserver(function(){if(pend)return;pend=1;setTimeout(function(){pend=0;mo.disconnect();try{fix()}catch(e){}go()},120)});
 function go(){var sp=document.getElementById('shp');if(sp)mo.observe(sp,{childList:true,subtree:true})}
-go();
-setInterval(function(){var sp=document.getElementById('shp'),ty=document.getElementById('typer');if(!sp||!ty||!sp.classList.contains('on'))return;var n=proj();if(!n)return;var want='Ask Noor about '+n+', or give a job\u2026';if(ty.placeholder!==want)ty.placeholder=want},900);
+go();setInterval(function(){try{fix()}catch(e){}},900);
+setInterval(function(){var sp=document.getElementById('shp'),ty=document.getElementById('typer');if(!sp||!ty||!sp.classList.contains('on'))return;var n=proj();if(!n)return;var want='Ask Noor about '+n+'\u2026';if(ty.placeholder!==want)ty.placeholder=want},900);
 })();</script></head><body data-build="b307-1722">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
