@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b214-1120">
+</style></head><body data-build="b215-1130">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b214-1120';
+var BUILD='b215-1130';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b214-1120</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b215-1130</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b214-1120',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b215-1130',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -2274,7 +2274,7 @@ shell('Workspace settings','<div class="ws"><div class="wn">'+N.map(function(n){
 el.querySelector('.wn').onclick=function(e){var b=e.target.closest('button');if(b)T['Workspace settings'](b.dataset.n)};
 var s=$('#p2s');if(s)s.onclick=function(){var v=$('#p2w').value.trim()||'My workspace';try{localStorage.setItem('nz_ws',v)}catch(e){}$('#p2ok').textContent='Saved on this device.'};
 var i=$('#p2i');if(i)i.onclick=function(){prev('Inviting is not built yet. Nobody was invited.')};var p=$('#p2p');if(p)p.onclick=function(){T.Plans();mark('Plans')}};
-T['Project settings']=function(){var ab=document.querySelector('#shpl button.on');var pn=ab?ab.textContent.replace(/^[^A-Za-z0-9]+/,'').trim():'My project';var dom=pn.toLowerCase().replace(/[^a-z0-9]/g,'')+'.com';
+T['Project settings']=function(){var ab=[].find.call(document.querySelectorAll('#shpl button'),function(b){return /\u25c6/.test(b.textContent)})||document.querySelector('#shpl button.on');var pn=ab?ab.textContent.replace(/^[^A-Za-z0-9]+/,'').trim():'My project';var dom=pn.toLowerCase().replace(/[^a-z0-9]/g,'')+'.com';
 shell('Project settings','<h1>Project settings</h1><p class="sub">Settings for '+esc(pn)+'.</p><div class="cardx"><div class="rx"><div><b>Project name</b><span>Shown in your list of projects.</span></div><input class="t" value="'+esc(pn)+'" disabled></div><div class="rx"><div><b>Website address</b><span>Not online yet.</span></div><span>'+esc(dom)+'</span></div><div class="rx"><div><b>Status</b><span>Draft. Nobody can visit it.</span></div><span>Not online</span></div><div class="rx"><div><b>Where it is saved</b><span>On this device and browser only.</span></div><span>This device</span></div></div><div class="pvn">PREVIEW. Renaming and web address changes are not built yet. Nothing here can change or delete your project.</div>')};
 function open(k){if(!T[k])return;closeDrawer();var m=$('#acm');if(m)m.classList.remove('on');T[k]();mark(k)}
 document.addEventListener('click',function(e){
@@ -2531,4 +2531,7 @@ new MutationObserver(fix).observe(el,{childList:true,subtree:true});fix()})()</s
 <script id='pg38js'>window.addEventListener('click',function(e){var h=document.documentElement;if(!h.classList.contains('shopen')||!h.classList.contains('shp'))return;var t=e.target;if(t.closest&&t.closest('#tpsb')){h.classList.remove('shopen');e.stopImmediatePropagation();e.preventDefault();return}if(t.closest&&(t.closest('#shs')||t.closest('.nzov')||t.closest('#nzp2')||t.closest('.nztoast')))return;if(window.innerWidth>=1100||true){h.classList.remove('shopen');e.stopImmediatePropagation();e.preventDefault()}},true)</script>
 <style id='pg39'>@media(min-width:1100px){html.shp #shp .nzch{position:fixed!important;left:0;width:416px;box-sizing:border-box;bottom:142px;padding:8px 20px 6px!important;background:#fff!important;z-index:6;border-top:1px solid #f0ebf8}html.shl.shp #shcm{padding-bottom:200px!important}}</style>
 <style id='pg40'>@media(max-width:1099px){html.shp #shp .nzch{position:static!important;background:none!important;padding:0!important;margin:4px 0 16px!important}}</style>
+<style id='pg41'>html.shp #nzp2.on .tb{display:flex!important;position:sticky;top:0;z-index:70;background:#f6f3fb}#nzp2 .tb .nzbk{all:unset;cursor:pointer;margin-left:auto;height:30px;padding:0 14px;border-radius:99px;border:1px solid #d9cff0;background:#fff;color:#2a1650;font:500 13px/28px Inter;box-sizing:border-box;width:auto!important}#nzp2 .tb .nzbk:hover{background:#efe9fb}</style>
+<script id='pg41js'>(function(){var el=document.getElementById('nzp2');if(!el)return;function fix(){var tb=el.querySelector('.tb');if(!tb||tb.querySelector('.nzbk'))return;var m=tb.querySelector('#p2m');if(m)m.onclick=function(){var t=document.querySelector('#tpsb');var h=document.documentElement;if(h.classList.contains('shp')&&t)t.click();else{var b=document.querySelector('#shhb');if(b)b.click()}};var h=document.documentElement;var b=document.createElement('button');b.className='nzbk';b.textContent='\u2190 Back to project';b.onclick=function(){el.classList.remove('on')};tb.appendChild(b)}
+new MutationObserver(fix).observe(el,{childList:true});fix()})()</script>
 </body></html>
