@@ -136,9 +136,9 @@ async function aiRead(B,idea){try{var rd=await genesis({action:'read',input:idea
 async function aiS1(B,nov){try{var a=await genesis({action:'assets',stage:1});if(!a||!a.products)return false;
  if(!nov){var nm=(B.rd&&B.rd.company?clean(B.rd.company):(a.name_options||[])[0]);if(nm&&nm.length>1&&nm.length<40)B.name=nm}
  if(a.tagline)B.tag=clean(a.tagline);var it=(a.products||[]).map(function(p){var pr=price(p.price);return pr===null?null:[clean(p.name),pr]}).filter(Boolean).slice(0,5);if(it.length>=2)B.items=it;
- if(a.plan_phases&&a.plan_phases.length)B.s1plan=a.plan_phases.map(function(p){return[clean(p.title),[clean(p.detail)]]});B.pitch=clean(a.idea_pitch);B.s1=true;return true}catch(e){AIERR=String(e&&e.message||e);return false}}
+ if(a.plan_phases&&a.plan_phases.length)B.s1plan=a.plan_phases.map(function(p){return[clean(p.title),[clean(p.detail)]]});B.pitch=clean(a.idea_pitch);B.a1=a;B.s1=true;return true}catch(e){AIERR=String(e&&e.message||e);return false}}
 async function aiS2(B){try{var b=await genesis({action:'assets',stage:2});if(!b||!b.posts_instagram)return false;
- var ps=(b.posts_instagram||[]).slice(0,3);if(ps.length>=3)B.posts=ps.map(function(t){return{h:shortH(t),cap:clean(t)}});
+ var ps=(b.posts_instagram||[]).slice(0,3);if(ps.length>=3)B.posts=ps.map(function(t){return{h:shortH(t),cap:clean(t)}});B.a2=b;
  if(b.ad&&b.ad.headline){B.adH=clean(b.ad.headline);B.adT=(function(){var h=clean(b.ad.headline||'').replace(/[.!?]*$/,''),bd=clean(b.ad.body||'');var hw=h.toLowerCase().match(/[a-z']{4,}/g)||[];var m=h.match(/\bin ([A-Z][\w' -]+)$/);if(m)bd=bd.replace(new RegExp(',?\\s+(in|to|across) '+m[1].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=[ .,!]|$)','g'),'');var sn=bd.split(/(?<=[.!?])\s+/);if(sn.length>1){var f=(sn[0].toLowerCase().match(/[a-z']{4,}/g)||[]);var sh=f.filter(function(w){return hw.indexOf(w)>=0}).length;if(f.length&&sh/f.length>=.5)sn.shift()}return(h+'. '+sn.join(' ')).replace(/\s+/g,' ').replace(/\.\./g,'.').trim()})();if(b.ad.cta)B.cta=clean(b.ad.cta).slice(0,24)}
  var rs=[];if(B.pitch)rs.push(['Your idea in one line',[B.pitch]]);if(b.audience_profile)rs.push(['Who buys',[clean(b.audience_profile)]]);if(b.competitor_analysis)rs.push(['Who else sells',[clean(b.competitor_analysis)]]);
  rs.push(['Price check (AI estimate)',B.items.map(function(i){return i[0]+': \u00a3'+i[1]+'. Compare with 3 local sellers before you fix it.'})]);rs.push(['Limits of this report',['Written by AI from your idea, not from live market data. Check the facts and prices yourself.']]);B.research=rs;
@@ -190,6 +190,8 @@ async function run(idea,nov){
  s=stat('Designing a Meta ad');var ac=await mkAd(B,await img(P(B.photos[0])));await sleep(500);s.ok('Meta ad ready');
  addF(slug()+'-meta-ad.png',await toBlob(ac));card({t:'Meta ad (Facebook and Instagram)',tag:'PREVIEW',m:'PNG, 1080 x 1080. Not published. No money is spent.',th:(function(){var c=cv(600,600);c.getContext('2d').drawImage(ac,0,0,600,600);return c})(),h:'<p style="font-size:13px;margin:8px 0 0"><b>Ad text:</b> '+esc(B.adT)+'</p>',b:[['Download PNG',async function(){dl(await toBlob(ac),slug()+'-meta-ad.png')}],['Open',async function(){open(await toBlob(ac))},1]]});await sleep(900);
  folderCard();await sleep(700);
+ var saved=makeProject(lc,pim);
+ if(saved){card({t:'Saved to your workspace',tag:'PREVIEW',m:'Your project is now in Projects and in the sidebar, with the logo, prices, posts, ad and plan. The 9 downloads stay in the folder above.',b:[['Open my project',function(){location.href=location.pathname+'?open=1'}]]});await sleep(500)}
  // touchless
  noor('Your starter kit is ready. One last step: the <b>Touchless check</b>. You approve with a nod and skip with a shake of the head, no typing. The camera is off in this preview, so tap instead.');
  card({t:'Touchless check',tag:'PREVIEW',m:'Camera is off. Tap to try it. Nothing is recorded.',b:[['Nod (approve)',function(){goal(true)}],['Shake (not now)',function(){goal(false)},1]]});
@@ -205,6 +207,17 @@ async function zip(files){var parts=[],cd=[],off=0;function u16(v){return[v&255,
   cd.push(new Uint8Array([0x50,0x4b,1,2].concat(u16(20),u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(cr),u32(d.length),u32(d.length),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),nm);off+=h.length+nm.length+d.length}
  var cl=0;cd.forEach(function(x){cl+=x.length});var e=new Uint8Array([0x50,0x4b,5,6].concat(u16(0),u16(0),u16(files.length),u16(files.length),u32(cl),u32(off),u16(0)));return new Blob(parts.concat(cd,[e]),{type:'application/zip'})}
 function kb(b){return b.size>1048576?(b.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b.size/1024))+' KB'}
+function makeProject(lc,pim){try{var rd=B.rd||{};var sm=cv(600,600);sm.getContext('2d').drawImage(lc,0,0,600,600);var logo=sm.toDataURL('image/png');
+ var a1=B.a1||{idea_pitch:B.pitch||B.tag,name_options:[B.name],tagline:B.tag,products:(B.items||[]).map(function(i){return{name:i[0],description:'',price:i[1]?'\u00a3'+i[1]:'Free'}}),plan_summary:'',plan_phases:(B.plan||[]).map(function(p){return{title:p[0],detail:[].concat(p[1]||[]).join(' ')}})};
+ var caps=(B.posts||[]).map(function(p){return p.cap||p.h});var a2=B.a2||{posts_instagram:caps,posts_facebook:caps,email:{subject:'Hello from '+B.name,body:''},weekly_plan:[],ad:{headline:B.adH,body:B.adT,cta:B.cta},competitor_analysis:(B.research&&B.research[0]&&[].concat(B.research[0][1]||[]).join(' '))||'',audience_profile:B.who||''};
+ var rdd={company:B.name,offer:rd.offer||B.pitch||B.tag||'',audience:B.who||rd.audience||'',tone:rd.tone||'',reflection:rd.reflection||'',colours:rd.colours||[],facts:rd.facts||[]};
+ var S={idea:B.idea,at:Date.now(),log:[{w:'Noor',t:'Starter kit built in onboarding.'}],fl:{},step:'',read:rdd,a1:a1,a2:a2,logos:[logo],sel:0,lv:false,lk:false,fromOnb:1};
+ var ph=null;try{if(pim){var pc=cv(640,640);cover(pc.getContext('2d'),pim,0,0,640,640);ph=pc.toDataURL('image/jpeg',.8)}}catch(e){}
+ if(ph)S.photo=ph;else S.fl.photo=1;
+ var prev=null;try{prev=JSON.parse(L.getItem('nz_live')||'null')}catch(e){}
+ if(prev&&prev.at&&!prev.fromOnb){var pa=[];try{pa=JSON.parse(L.getItem('nz_past')||'[]')||[]}catch(e){}pa.push({id:prev.at,name:(prev.read&&prev.read.company)||'Earlier project',S:prev});L.setItem('nz_past',JSON.stringify(pa))}
+ L.setItem('nz_live',JSON.stringify(S));
+ var C=[];try{C=JSON.parse(L.getItem('nz_chats')||'[]')||[]}catch(e){}C=C.filter(function(c){return !c.fromOnb});C.push({t:String(B.idea).slice(0,40),fromOnb:1,m:[['u',B.idea],['n','root = Stack([t1])\nt1 = Text("Your starter kit for '+String(B.name).replace(/["\\\n]/g,' ')+' is ready. Open Projects to see the project and its files. Everything is a preview.")',0,'ui']]});L.setItem('nz_chats',JSON.stringify(C));return true}catch(e){return false}}
 function folderCard(){var d=card({t:'Onboarding folder',m:F.length+' files from your starter kit. This list lives in this preview; your files are the downloads.',h:'<ul class="pr">'+F.map(function(f,i){return '<li><span>'+esc(f[0])+'</span><a data-i="'+i+'" href="#" style="color:#5b3aa8;font-size:13px">'+kb(f[1])+' \u00b7 Download</a></li>'}).join('')+'</ul>',b:[['Download everything (ZIP)',async function(){dl(await zip(F),slug()+'-starter-kit.zip')}]]});
  d.querySelectorAll('a[data-i]').forEach(function(a){a.onclick=function(e){e.preventDefault();var f=F[+a.getAttribute('data-i')];dl(f[1],f[0])}})}
 function who(t){return /price|cost|invoice|money|zakat|budget/i.test(t)?['Farah','prices and numbers']:/logo|design|photo|poster|image|ad\b/i.test(t)?['Layla','the design']:/post|write|caption|email|message|reply|offer|review/i.test(t)?['Mira','the writing']:/customer|order|lead|follow|booking|sale/i.test(t)?['Sami','the customers']:['Noor','the plan']}
