@@ -83,16 +83,16 @@ async function mkLogo(B){var c=cv(1200,1200),g=c.getContext('2d');var gr=g.creat
  g.strokeStyle='#d9b05a';g.lineWidth=6;g.beginPath();g.arc(600,470,200,0,7);g.stroke();g.lineWidth=2;g.beginPath();g.arc(600,470,216,0,7);g.stroke();
  g.fillStyle='#d9b05a';g.font='700 230px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(B.name.replace(/^Barakah\s+/,'B').charAt(0)+(B.name.split(' ')[1]?B.name.split(' ')[1].charAt(0).toLowerCase():''),600,480);
  g.fillStyle='#fff';g.font='600 96px Georgia,serif';g.textBaseline='alphabetic';var nm=B.name.toUpperCase(),sz=96;while(g.measureText(nm).width>1000&&sz>40){sz-=4;g.font='600 '+sz+'px Georgia,serif'}g.fillText(nm,600,850);
- g.fillStyle='#d9b05a';g.fillRect(540,885,120,3);g.font='400 40px Arial,sans-serif';g.fillStyle='#e8dcf8';wrap(g,B.c.tag,600,960,980,50,2);return c}
+ g.fillStyle='#d9b05a';g.fillRect(540,885,120,3);g.font='400 40px Arial,sans-serif';g.fillStyle='#e8dcf8';wrap(g,B.tag,600,960,980,50,2);return c}
 async function mkAd(B,im){var c=cv(1080,1080),g=c.getContext('2d');cover(g,im,0,0,1080,1080);var gr=g.createLinearGradient(0,380,0,1080);gr.addColorStop(0,'rgba(20,8,50,0)');gr.addColorStop(1,'rgba(20,8,50,.92)');g.fillStyle=gr;g.fillRect(0,380,1080,700);
- g.textAlign='left';g.fillStyle='#d9b05a';g.font='600 34px Arial,sans-serif';g.fillText(B.name.toUpperCase(),70,700);g.fillStyle='#fff';g.font='700 74px Georgia,serif';var y=wrap(g,B.c.ad.split('.')[0]+'.',70,790,940,86,3);
- g.fillStyle='#d9b05a';var bw=g.measureText(B.c.cta).width;g.font='700 36px Arial,sans-serif';bw=g.measureText(B.c.cta).width+80;g.beginPath();g.roundRect?g.roundRect(70,y+10,bw,76,38):g.rect(70,y+10,bw,76);g.fill();g.fillStyle='#1a0e38';g.fillText(B.c.cta,110,y+60);return c}
+ g.textAlign='left';g.fillStyle='#d9b05a';g.font='600 34px Arial,sans-serif';g.fillText(B.name.toUpperCase(),70,700);g.fillStyle='#fff';g.font='700 74px Georgia,serif';var y=wrap(g,B.adH,70,790,940,86,3);
+ g.fillStyle='#d9b05a';var bw=g.measureText(B.cta).width;g.font='700 36px Arial,sans-serif';bw=g.measureText(B.cta).width+80;g.beginPath();g.roundRect?g.roundRect(70,y+10,bw,76,38):g.rect(70,y+10,bw,76);g.fill();g.fillStyle='#1a0e38';g.fillText(B.cta,110,y+60);return c}
 async function mkPost(B,im,i){var c=cv(1080,1080),g=c.getContext('2d');cover(g,im,0,0,1080,1080);g.fillStyle=i===1?'rgba(26,14,56,.55)':'rgba(26,14,56,.0)';g.fillRect(0,0,1080,1080);
  var gr=g.createLinearGradient(0,700,0,1080);gr.addColorStop(0,'rgba(20,8,50,0)');gr.addColorStop(1,'rgba(20,8,50,.85)');g.fillStyle=gr;g.fillRect(0,700,1080,380);
  g.fillStyle='#fff';g.font='700 64px Georgia,serif';wrap(g,B.posts[i].h,60,930,960,74,2);g.fillStyle='#d9b05a';g.font='600 30px Arial,sans-serif';g.fillText(B.name.toUpperCase(),60,1030);return c}
-function site(B){var u=BASE+P(B.photos[0]);return '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>'+esc(B.name)+'</title><style>body{margin:0;font:16px/1.6 Arial,sans-serif;color:#1a0e38}.h{min-height:70vh;background:linear-gradient(rgba(26,14,56,.55),rgba(26,14,56,.8)),url('+u+') center/cover;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:8vw}h1{font:700 clamp(36px,7vw,72px)/1.1 Georgia,serif;margin:0 0 12px}.b{display:inline-block;background:#d9b05a;color:#1a0e38;padding:14px 26px;border-radius:30px;font-weight:700;text-decoration:none;margin-top:20px;width:max-content}section{padding:48px 8vw;max-width:900px}li{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0;list-style:none}ul{padding:0}footer{background:#2a1655;color:#cbb;padding:24px 8vw;font-size:13px}</style><div class=h><h1>'+esc(B.name)+'</h1><p>'+esc(B.c.tag)+'</p><a class=b href="#order">'+esc(B.c.cta)+'</a></div><section><h2>Prices</h2><ul>'+B.items.map(function(i){return '<li><span>'+esc(i[0])+'</span><b>'+(i[1]?'\u00a3'+i[1]:'Free')+'</b></li>'}).join('')+'</ul></section><section id=order><h2>Order or ask a question</h2><p>Message us and we will reply within a day. 100% halal.</p></section><footer>Preview made by Noorizq. Prices are an AI estimate. Edit before you publish.</footer>'}
+function site(B){var u=BASE+P(B.photos[0]);return '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>'+esc(B.name)+'</title><style>body{margin:0;font:16px/1.6 Arial,sans-serif;color:#1a0e38}.h{min-height:70vh;background:linear-gradient(rgba(26,14,56,.55),rgba(26,14,56,.8)),url('+u+') center/cover;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:8vw}h1{font:700 clamp(36px,7vw,72px)/1.1 Georgia,serif;margin:0 0 12px}.b{display:inline-block;background:#d9b05a;color:#1a0e38;padding:14px 26px;border-radius:30px;font-weight:700;text-decoration:none;margin-top:20px;width:max-content}section{padding:48px 8vw;max-width:900px}li{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0;list-style:none}ul{padding:0}footer{background:#2a1655;color:#cbb;padding:24px 8vw;font-size:13px}</style><div class=h><h1>'+esc(B.name)+'</h1><p>'+esc(B.tag)+'</p><a class=b href="#order">'+esc(B.cta)+'</a></div><section><h2>Prices</h2><ul>'+B.items.map(function(i){return '<li><span>'+esc(i[0])+'</span><b>'+(i[1]?'\u00a3'+i[1]:'Free')+'</b></li>'}).join('')+'</ul></section><section id=order><h2>Order or ask a question</h2><p>Message us and we will reply within a day. 100% halal.</p></section><footer>Preview made by Noorizq. Prices are an AI estimate. Edit before you publish.</footer>'}
 
-function build(idea,nov){var c=cat(idea),nm=nov||bname(idea,c);var B={idea:idea,c:c,name:nm,items:c.items,photos:c.photos};
+function build(idea,nov){var c=cat(idea),nm=nov||bname(idea,c);var B={idea:idea,c:c,name:nm,items:c.items,photos:c.photos,tag:c.tag,cta:c.cta,adH:c.ad.split('.')[0]+'.',adT:c.ad,who:c.who,ai:false};
  if(c===CATS.food&&/bak|sweet|cake|dessert|baklava|chocolate/i.test(idea))B.photos=['p/84','p/87','p/88','p/82'];
  B.posts=[{h:'Meet '+nm+'.',cap:'Assalamu alaikum! Say hello to '+nm+'. '+c.tag+' '+c.cta+' - link in bio. #halal #muslimowned #smallbusiness'},
  {h:c.items[0][0]+' from \u00a3'+c.items[0][1],cap:'Our most popular: '+c.items[0][0]+' at \u00a3'+c.items[0][1]+'. Message us to order. #halal #muslimowned'},
@@ -115,13 +115,40 @@ function chips(list,fn){var w=el('div',{class:'cd'},'<div class="bd"><div class=
 function open(blob){window.open(URL.createObjectURL(blob),'_blank')}
 function slug(){return B.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 
+
+var SBU='https://kaeyvypzqmoziprdddyh.supabase.co';
+function clean(t){return String(t||'').replace(/#\w*20\d\d\b/g,'').replace(/\blow-capital,?\s*/gi,'').replace(/\bLeverage\b/g,'Use').replace(/\s*\(working (name|title)\)/ig,'').replace(/\s{2,}/g,' ').trim()}
+var _ak=null,_tok=null;
+async function token(){var gate=L.getItem('nz_gate');if(!gate)throw new Error('gate');if(!_ak){_ak=(document.documentElement.innerHTML.match(/AK='([^']+)'/)||[])[1]}
+ if(_tok)return[gate,_tok];var s=null;try{s=JSON.parse(L.getItem('nz_sess')||'null')}catch(e){}
+ if(s&&Date.now()-s.at<45*60000){_tok=s.t;return[gate,_tok]}
+ var r=await fetch(SBU+'/auth/v1/signup',{method:'POST',headers:{'Content-Type':'application/json',apikey:_ak},body:'{}'});var j=await r.json();if(!j.access_token)throw new Error('session');_tok=j.access_token;try{L.setItem('nz_sess',JSON.stringify({t:_tok,at:Date.now()}))}catch(e){}return[gate,_tok]}
+async function genesis(b){var last;for(var i=0;i<2;i++){try{var g=await token();var r=await fetch(SBU+'/functions/v1/genesis',{signal:AbortSignal.timeout(45000),method:'POST',headers:{'Content-Type':'application/json','x-nz-key':g[0],apikey:_ak,Authorization:'Bearer '+g[1]},body:JSON.stringify(b)});var j=await r.json();if(r.status===401||r.status===404){_tok=null;last=new Error('auth');continue}if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}catch(e){last=e;await sleep(1500)}}throw last}
+function price(p){var n=parseFloat(String(p).replace(/[^0-9.]/g,''));if(!isFinite(n))return null;return n===0?0:(n%1?n.toFixed(2):n)}
+function shortH(t){t=clean(t).split(/(?<=[.!?])\s/)[0].replace(/#\S+/g,'').trim();if(t.length>58){t=t.slice(0,58).replace(/\s+\S*$/,'')+'...'}return t}
+var AIERR='';
+async function aiRead(B,idea){try{var rd=await genesis({action:'read',input:idea});B.rd=rd;B.ai=true;if(rd.audience)B.who=clean(rd.audience);return true}catch(e){AIERR=String(e&&e.message||e);return false}}
+async function aiS1(B,nov){try{var a=await genesis({action:'assets',stage:1});if(!a||!a.products)return false;
+ if(!nov){var nm=(B.rd&&B.rd.company?clean(B.rd.company):(a.name_options||[])[0]);if(nm&&nm.length>1&&nm.length<40)B.name=nm}
+ if(a.tagline)B.tag=clean(a.tagline);var it=(a.products||[]).map(function(p){var pr=price(p.price);return pr===null?null:[clean(p.name),pr]}).filter(Boolean).slice(0,5);if(it.length>=2)B.items=it;
+ if(a.plan_phases&&a.plan_phases.length)B.s1plan=a.plan_phases.map(function(p){return[clean(p.title),[clean(p.detail)]]});B.pitch=clean(a.idea_pitch);B.s1=true;return true}catch(e){AIERR=String(e&&e.message||e);return false}}
+async function aiS2(B){try{var b=await genesis({action:'assets',stage:2});if(!b||!b.posts_instagram)return false;
+ var ps=(b.posts_instagram||[]).slice(0,3);if(ps.length>=3)B.posts=ps.map(function(t){return{h:shortH(t),cap:clean(t)}});
+ if(b.ad&&b.ad.headline){B.adH=clean(b.ad.headline);B.adT=clean((b.ad.headline||'')+' '+(b.ad.body||''));if(b.ad.cta)B.cta=clean(b.ad.cta).slice(0,24)}
+ var rs=[];if(B.pitch)rs.push(['Your idea in one line',[B.pitch]]);if(b.audience_profile)rs.push(['Who buys',[clean(b.audience_profile)]]);if(b.competitor_analysis)rs.push(['Who else sells',[clean(b.competitor_analysis)]]);
+ rs.push(['Price check (AI estimate)',B.items.map(function(i){return i[0]+': \u00a3'+i[1]+'. Compare with 3 local sellers before you fix it.'})]);rs.push(['Limits of this report',['Written by AI from your idea, not from live market data. Check the facts and prices yourself.']]);B.research=rs;
+ var pl=(B.s1plan||[]).slice();if(b.weekly_plan&&b.weekly_plan.length)pl.push(['Your first week',b.weekly_plan.map(clean)]);if(pl.length)B.plan=pl;
+ B.s2=true;return true}catch(e){AIERR=String(e&&e.message||e);return false}}
+
 var F=[];function addF(n,b){F=F.filter(function(x){return x[0]!==n});F.push([n,b])}
 async function run(idea,nov){
  state={};F=[];B=build(idea,nov);you(idea);await sleep(500);
  var link=/^https?:\/\//i.test(idea.trim());
  noor(link?'Got your link. In this preview I can\'t read live websites yet, so I am using the name in the link. I am building your starter kit now.':'Got it. I am building your starter kit now. It takes about a minute. You can download everything.');
- var s=stat('Reading your idea');await sleep(1100);s.ok('Read your idea: '+cap(B.c===CATS.other?'general business':ORDER.filter(function(k){return CATS[k]===B.c})[0]));
- s=stat('Choosing a working name');await sleep(900);s.ok('Working name: '+B.name+' (you can change it)');
+ var s=stat('Reading your idea with AI');var okR=await aiRead(B,idea);s.ok(okR?'Read your idea (AI)':'AI is busy, so I used my templates for this part');
+ s=stat('Choosing a name, prices and plan');var ok1=okR&&await aiS1(B,nov);await sleep(300);s.ok(ok1?'Name, prices and plan written by AI. Working name: '+B.name:'Working name: '+B.name+' (template)');
+ s=stat('Writing your posts, ad and research');var ok2=ok1&&await aiS2(B);await sleep(300);s.ok(ok2?'Posts, ad and research written by AI':'Used templates for posts, ad and research');
+ var AIT=ok2?'AI-written':(ok1?'Part AI':'Template');state.ai=[okR,ok1,ok2];
  card({t:'Your business name',m:'This is a working name. Change it and I rebuild everything with it.',h:'<input id="nzobnm" value="'+esc(B.name)+'" style="width:100%;margin-top:8px;border:1px solid #d9cdee;border-radius:12px;padding:9px 12px;font:inherit">',b:[['Rebuild with this name',function(){var v=document.getElementById('nzobnm').value.trim();if(v.length<2||v===B.name)return;col.innerHTML='';run(idea,v)},1]]});await sleep(600);
  // 1 logo
  s=stat('Designing your logo');var lc=await mkLogo(B);await sleep(500);s.ok('Logo ready');
@@ -133,23 +160,23 @@ async function run(idea,nov){
  // 3 website
  s=stat('Building your website');await sleep(1000);s.ok('Website preview ready');
  var sh=new Blob([site(B)],{type:'text/html'}),pim=await img(P(B.photos[0]));
- var wc=cv(900,520),wg=wc.getContext('2d');cover(wg,pim,0,0,900,520);wg.fillStyle='rgba(26,14,56,.6)';wg.fillRect(0,0,900,520);wg.fillStyle='#fff';wg.font='700 64px Georgia,serif';wg.textAlign='left';wrap(wg,B.name,50,240,800,72,2);wg.font='24px Arial';wg.fillStyle='#e8dcf8';wg.fillText(B.c.tag,50,360);wg.fillStyle='#d9b05a';wg.beginPath();wg.rect(50,390,230,52);wg.fill();wg.fillStyle='#1a0e38';wg.font='700 20px Arial';wg.fillText(B.c.cta,70,424);
+ var wc=cv(900,520),wg=wc.getContext('2d');cover(wg,pim,0,0,900,520);wg.fillStyle='rgba(26,14,56,.6)';wg.fillRect(0,0,900,520);wg.fillStyle='#fff';wg.font='700 64px Georgia,serif';wg.textAlign='left';wrap(wg,B.name,50,240,800,72,2);wg.font='24px Arial';wg.fillStyle='#e8dcf8';wg.fillText(B.tag,50,360);wg.fillStyle='#d9b05a';wg.beginPath();wg.rect(50,390,230,52);wg.fill();wg.fillStyle='#1a0e38';wg.font='700 20px Arial';wg.fillText(B.cta,70,424);
  addF(slug()+'-website.html',sh);card({t:'Website',tag:'PREVIEW',m:'One page. Opens in a new tab. Not published.',th:wc,b:[['Open preview',function(){open(sh)}],['Download HTML',function(){dl(sh,slug()+'-website.html')},1]]});await sleep(700);
  // 4 posts
  s=stat('Designing 3 social posts');var pc=[];for(var i=0;i<3;i++)pc.push(await mkPost(B,await img(P(B.photos[(i+1)%B.photos.length])),i));await sleep(400);s.ok('3 posts ready');
  var strip=cv(900,300),sg=strip.getContext('2d');pc.forEach(function(c,i){sg.drawImage(c,i*300,0,300,300)});
- for(var q=0;q<3;q++)addF(slug()+'-post-'+(q+1)+'.png',await toBlob(pc[q]));card({t:'Social posts (3)',m:'PNG, 1080 x 1080. Captions below. Nothing is posted.',th:strip,h:B.posts.map(function(p,i){return '<p style="font-size:13px;margin:8px 0 0"><b>Post '+(i+1)+':</b> '+esc(p.cap)+'</p>'}).join(''),b:[['Download all 3',async function(){for(var i=0;i<3;i++){dl(await toBlob(pc[i]),slug()+'-post-'+(i+1)+'.png');await sleep(400)}}]]});await sleep(700);
+ for(var q=0;q<3;q++)addF(slug()+'-post-'+(q+1)+'.png',await toBlob(pc[q]));card({t:'Social posts (3)',tag:AIT,m:'PNG, 1080 x 1080. Captions below. Nothing is posted.',th:strip,h:B.posts.map(function(p,i){return '<p style="font-size:13px;margin:8px 0 0"><b>Post '+(i+1)+':</b> '+esc(p.cap)+'</p>'}).join(''),b:[['Download all 3',async function(){for(var i=0;i<3;i++){dl(await toBlob(pc[i]),slug()+'-post-'+(i+1)+'.png');await sleep(400)}}]]});await sleep(700);
  // 5 plan
  s=stat('Writing your 90-day plan');await sleep(900);s.ok('90-day plan ready');
  var pp=pdf('90-Day Plan',B.name+': from idea to first customers',B.plan,B.name);
- addF(slug()+'-90-day-plan.pdf',pp);card({t:'90-Day Plan',m:'PDF, 1 to 2 pages. Weekly steps you can follow.',h:'<div class="paper"><div class="pt">90-Day Plan</div><p><b>Days 1-30:</b> Launch</p><p><b>Days 31-60:</b> Get regular customers</p><p><b>Days 61-90:</b> Grow with care</p></div>',b:[['Download PDF',function(){dl(pp,slug()+'-90-day-plan.pdf')}],['Open',function(){open(pp)},1]]});await sleep(700);
+ addF(slug()+'-90-day-plan.pdf',pp);card({t:'90-Day Plan',tag:AIT,m:'PDF, 1 to 2 pages. Weekly steps you can follow.',h:'<div class="paper"><div class="pt">90-Day Plan</div><p><b>Days 1-30:</b> Launch</p><p><b>Days 31-60:</b> Get regular customers</p><p><b>Days 61-90:</b> Grow with care</p></div>',b:[['Download PDF',function(){dl(pp,slug()+'-90-day-plan.pdf')}],['Open',function(){open(pp)},1]]});await sleep(700);
  // 6 research
  s=stat('Researching your market');await sleep(1100);s.ok('Market research ready');
  var mr=pdf('Market Research',B.name+': who buys and who else sells',B.research,B.name);
- addF(slug()+'-market-research.pdf',mr);card({t:'Market Research',tag:'AI estimate',m:'PDF. Made from your idea and general knowledge, not live data.',h:'<div class="paper"><div class="pt">Market Research</div><p><b>Who buys:</b> '+esc(B.c.who)+'</p></div>',b:[['Download PDF',function(){dl(mr,slug()+'-market-research.pdf')}],['Open',function(){open(mr)},1]]});await sleep(700);
+ addF(slug()+'-market-research.pdf',mr);card({t:'Market Research',tag:'AI estimate',m:'PDF. Made from your idea and general knowledge, not live data.',h:'<div class="paper"><div class="pt">Market Research</div><p><b>Who buys:</b> '+esc(B.who)+'</p></div>',b:[['Download PDF',function(){dl(mr,slug()+'-market-research.pdf')}],['Open',function(){open(mr)},1]]});await sleep(700);
  // 7 ad
  s=stat('Designing a Meta ad');var ac=await mkAd(B,await img(P(B.photos[0])));await sleep(500);s.ok('Meta ad ready');
- addF(slug()+'-meta-ad.png',await toBlob(ac));card({t:'Meta ad (Facebook and Instagram)',tag:'PREVIEW',m:'PNG, 1080 x 1080. Not published. No money is spent.',th:(function(){var c=cv(600,600);c.getContext('2d').drawImage(ac,0,0,600,600);return c})(),h:'<p style="font-size:13px;margin:8px 0 0"><b>Ad text:</b> '+esc(B.c.ad)+'</p>',b:[['Download PNG',async function(){dl(await toBlob(ac),slug()+'-meta-ad.png')}],['Open',async function(){open(await toBlob(ac))},1]]});await sleep(900);
+ addF(slug()+'-meta-ad.png',await toBlob(ac));card({t:'Meta ad (Facebook and Instagram)',tag:'PREVIEW',m:'PNG, 1080 x 1080. Not published. No money is spent.',th:(function(){var c=cv(600,600);c.getContext('2d').drawImage(ac,0,0,600,600);return c})(),h:'<p style="font-size:13px;margin:8px 0 0"><b>Ad text:</b> '+esc(B.adT)+'</p>',b:[['Download PNG',async function(){dl(await toBlob(ac),slug()+'-meta-ad.png')}],['Open',async function(){open(await toBlob(ac))},1]]});await sleep(900);
  folderCard();await sleep(700);
  // touchless
  noor('Your starter kit is ready. One last step: the <b>Touchless check</b>. You approve with a nod and skip with a shake of the head, no typing. The camera is off in this preview, so tap instead.');
