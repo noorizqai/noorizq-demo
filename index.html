@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b127-0197">
+</style></head><body data-build="b128-0198">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b127-0197';
+var BUILD='b128-0198';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b127-0197</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b128-0198</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b127-0197',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b128-0198',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -1114,10 +1114,10 @@ function homeHtml(){var h='<div class="shhw"><h1>Assalamu alaikum, Zoya.<br><em>
 function cl(t){return String(t||'').replace(/Cloudflare free image quota[^)]*/,'The photo maker is resting for today. Try again tomorrow.').replace(/Gemini free limit reached[^)]*/,'The logo maker is busy. Try again in a minute').replace(/ with Gemini AI \(typeset name\)/,' with AI').replace(/vector logo/,'logo').replace(/Gemini|Cloudflare/g,'AI')}
 function chatCol(){var h='<div class="shchh">Your crew<small>'+(S&&S.read?esc(cname()):'Starting your business')+'</small></div><div class="shcm" id="shcm">';
  if(S&&S.idea)h+='<div class="shbu u">'+esc(S.idea)+'</div>';
- var L=(S&&S.log||[]).slice().reverse();L.forEach(function(l){h+='<div class="shbu'+(l.bad?' bad':'')+'"><b>'+esc(String(l.who).toUpperCase())+' \u00b7 '+esc(l.t)+'</b>'+esc(cl(l.x))+'</div>'});
+ var L=(S&&S.log||[]).slice().reverse();L.forEach(function(l){h+='<div class="shbu'+(l.bad?' bad':'')+'"><b>'+esc(String(l.who))+' \u00b7 '+esc(l.t)+'</b>'+esc(cl(l.x))+'</div>'});
  var J=(S&&S.jobs)||[];J.forEach(function(j,i){h+='<div class="shbu"><b>JOB \u00b7 '+(j.st==='ready'?'DONE':j.st==='failed'?'DID NOT FINISH':'WORKING')+'</b>'+esc(j.title||j.brief||'Job')+(j.st==='ready'?'<br><button data-j="'+i+'">Open</button>':j.st==='failed'?'<br><button data-j="'+i+'">Try again</button>':'')+'</div>'});
  if(running)h+='<div class="shbu"><b>NOW</b><span class="shdots"></span>'+esc((S&&S.step)||'Your crew is working')+'</div>';
- else if(S&&S.read)h+='<div class="shbu"><b>NOOR</b>All done for now. Type a job below, for example "write a post for Friday".</div>';
+ else if(S&&S.read)h+='<div class="shvc"><div class="t">Your first version</div><div class="s">Draft, not online</div><div class="m">Made by your crew</div><button data-vd="1">Details</button><button data-vp="1">Preview</button></div><div class="shbu"><b>Noor</b>All done for now. Type a job below, for example "write a post for Friday".</div>';
  h+='<div class="shbu" style="background:none;color:#cbbfe6;font-size:12.5px;padding-left:0">Approvals: nothing is waiting. Nothing is sent, posted or charged without your tap.</div></div>';return h}
 var AK2=[['logo','Logo'],['site','Website'],['photo','Photo'],['price','Prices'],['posts','Posts'],['ad','Ad'],['email','Email'],['notes','Market notes'],['plan','90-day plan']];
 function assetState(k){var a=A1(),b=A2();return k==='logo'?!!(S&&S.logos&&S.logos.length):k==='site'?!!a:k==='photo'?!!(S&&S.photo):k==='price'?!!a:k==='plan'?!!a:!!b}
@@ -1221,10 +1221,10 @@ function side(){var pl=$('#shpl'),a=past(),h='',v=curView(),n=apWait();
 (function(){var b=document.createElement('button');b.id='shapb';b.className='shi';$('#shhome').insertAdjacentElement('afterend',b);b.onclick=function(){VW='approvals';document.body.classList.remove('rv');sv(0);shRender()}})();
 function chatCol(){var n=apWait();var h='<div class="shchh">Your crew<small>'+(S&&S.read?esc(cname()):'Starting your business')+'</small></div><div class="shcm" id="shcm">';
  if(S&&S.idea)h+='<div class="shbu u">'+esc(S.idea)+'</div>';
- var L=(S&&S.log||[]).slice().reverse();L.forEach(function(l){h+='<div class="shbu'+(l.bad?' bad':'')+'"><b>'+esc(String(l.who).toUpperCase())+' \u00b7 '+esc(l.t)+'</b>'+esc(cl(l.x))+'</div>'});
+ var L=(S&&S.log||[]).slice().reverse();L.forEach(function(l){h+='<div class="shbu'+(l.bad?' bad':'')+'"><b>'+esc(String(l.who))+' \u00b7 '+esc(l.t)+'</b>'+esc(cl(l.x))+'</div>'});
  var J=(S&&S.jobs)||[];J.forEach(function(j,i){h+='<div class="shbu"><b>JOB \u00b7 '+(j.st==='ready'?'DONE':j.st==='failed'?'DID NOT FINISH':'WORKING')+'</b>'+esc(j.title||j.brief||'Job')+(j.st==='ready'?'<br><button data-j="'+i+'">Open</button>':j.st==='failed'?'<br><button data-j="'+i+'">Try again</button>':'')+'</div>'});
  if(running)h+='<div class="shbu"><b>NOW</b><span class="shdots"></span>'+esc((S&&S.step)||'Your crew is working')+'</div>';
- else if(S&&S.read)h+='<div class="shbu"><b>NOOR</b>All done for now. Type a job below, for example "write a post for Friday".</div>';
+ else if(S&&S.read)h+='<div class="shvc"><div class="t">Your first version</div><div class="s">Draft, not online</div><div class="m">Made by your crew</div><button data-vd="1">Details</button><button data-vp="1">Preview</button></div><div class="shbu"><b>Noor</b>All done for now. Type a job below, for example "write a post for Friday".</div>';
  h+='<div class="shbu" style="background:none;color:#cbbfe6;font-size:13px;padding-left:0">'+(n?'<b style="color:#f2d795">'+n+' waiting for your OK</b><button data-ap="1">Review</button>':'Nothing is waiting for your OK. Nothing is sent, posted or charged without your tap.')+'</div></div>';return h}
 var _wp=wireProj;wireProj=function(){_wp();$$('#shp button[data-ap]').forEach(function(b){b.onclick=function(){VW='approvals';shRender()}})};
 function homeHtml(){var n=apWait(),h='<div class="shhw"><h1>Assalamu alaikum, Zoya.<br><em>What shall we build?</em></h1><div class="shsm">'+(S&&S.read?'Give your crew a job, or start something new.':'Tell me your idea in your own words.')+'</div></div><div id="shq">';
@@ -1853,5 +1853,50 @@ $('#tpch').onclick=function(){root.classList.toggle('nzc0');pos()};
 $('#tpnm').onclick=function(e){e.stopPropagation();var n=$('#pjname');if(n)n.click()};
 document.addEventListener('click',function(e){if(root.classList.contains('shopen')&&(!e.target.closest('#tpsb')))root.classList.remove('shopen')});
 setInterval(function(){var s=$('#shp .shchh small');if(s)$('#tpn').textContent=s.textContent.trim()||'Project';if(!root.classList.contains('shp')){pf.classList.remove('on');pm.classList.remove('on');bar.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t==='p')})}pos()},500);
+})();</script>
+<style id="fixcss">
+/* Lovable-style chat. Old bubble look is overridden here (parked in the older CSS above, not deleted). */
+@media(min-width:900px){
+html.shl.shp #shp .shcm{padding:20px 20px 120px}
+html.shl.shp .shbu{max-width:100%;margin:16px 0;padding:0;border-radius:0;background:none!important;color:#1a1030;font:400 14px/21px Inter,system-ui,sans-serif}
+html.shl.shp .shbu.u{max-width:85%;margin:0 0 16px auto;padding:10px 14px;border-radius:18px;background:#f1eef8!important;font:400 14px/21px Inter}
+html.shl.shp .shbu b{display:block;font:450 12px/18px Inter;letter-spacing:0;text-transform:none;color:#7b7194;margin-bottom:2px}
+html.shl.shp .shbu.bad{color:#b3261e}
+html.shl.shp .shbu button{all:unset;cursor:pointer;box-sizing:border-box;height:32px;padding:0 14px;border-radius:99px;border:1px solid #ddd5ee;background:#fff;color:#1a1030;font:450 14px/30px Inter;margin:8px 8px 0 0;display:inline-block}
+html.shl.shp .shcm .shbu[style]{display:none}
+html.shl.shp .shvc{border:1px solid #e6e0f2;border-radius:18px;padding:16px;margin:16px 0;background:#fff}
+html.shl.shp .shvc .t{font:400 16px/22.4px Inter;color:#1a1030}
+html.shl.shp .shvc .s{font:450 14px/21px Inter;color:#7a5200;margin-top:2px}.shvc .m{font:400 14px/21px Inter;color:#7b7194}
+html.shl.shp .shvc button{all:unset;cursor:pointer;box-sizing:border-box;height:32px;padding:0 14px;border-radius:99px;border:1px solid #ddd5ee;background:#fff;color:#1a1030;font:450 14px/30px Inter;margin:12px 8px 0 0;display:inline-block}
+/* composer: one row */
+html.shl.shp .b .main{flex-wrap:nowrap!important;align-items:center!important;min-height:56px!important;height:auto!important;padding:8px 10px 8px 12px!important;gap:6px!important}
+html.shl.shp .b .main #plus{display:flex!important;order:-6;width:28px;height:28px;align-items:center;justify-content:center;font:400 20px/1 Inter;border-radius:50%}
+html.shl.shp .b .main #plus .pl2{display:none!important}
+html.shl.shp .b .main #typer{order:-5!important;flex:1 1 auto!important;width:auto!important;height:24px!important;min-height:24px!important;font:400 14px/24px Inter,system-ui,sans-serif!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html.shl.shp .b .main .mrow{margin-left:0!important;flex:none}
+html.shl.shp .b .main button,html.shl.shp .b .main .mrow *{font-family:Inter,system-ui,sans-serif}
+html.shl.shp .b #nzm,html.shl.shp .b #nzm *{font:480 14px/20px Inter,system-ui,sans-serif!important}
+html.shl.shp #shsh,html.shl.shp #pjpub{box-sizing:border-box!important;height:32px!important;line-height:30px!important}
+#pjrf{all:unset;box-sizing:border-box;cursor:pointer;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:400 15px/1 Inter;color:#2a1650}#pjrf:hover,#pjop:hover{background:#ebe3fa}
+#pjop{all:unset;box-sizing:border-box;cursor:pointer;height:32px;padding:0 10px;border-radius:99px;font:400 14px/32px Inter;color:#2a1650;white-space:nowrap}
+#pjpg{display:none;position:fixed;width:256px;height:296px;box-sizing:border-box;background:#fff;border:1px solid #e6e0f2;border-radius:12px;padding:4px;z-index:90;box-shadow:0 18px 40px -12px rgba(30,10,80,.35);font-family:Inter,system-ui,sans-serif}#pjpg.on{display:block}
+#pjpg input{box-sizing:border-box;width:100%;height:32px;border:0;border-bottom:1px solid #eee9f7;padding:0 10px;font:400 14px/21px Inter;outline:0}
+#pjpg .r{padding:6px 10px;border-radius:8px;font:400 14px/21px Inter;color:#1a1030;cursor:pointer;margin-top:4px}#pjpg .r.on{background:#f4effd}
+#pjpg .n{padding:8px 10px;font:400 12px/18px Inter;color:#7b7194}
+}
+@media(min-width:900px) and (max-width:1199px){html.shl.shp #shp .shurl{display:none}html.shl.shp #pjop{display:none}html.shl.shp #pjtop{right:430px}}
+</style>
+<script id="fixjs">(function(){var $=function(s){return document.querySelector(s)};
+var pg=document.createElement('div');pg.id='pjpg';pg.innerHTML='<input placeholder="Search pages"><div class="r on">Home page</div><div class="n">Your website has one page for now. Preview: more pages will be listed here.</div>';document.body.appendChild(pg);
+function wire(){var u=$('#shp .shurl');if(!u||u.dataset.fx)return;u.dataset.fx=1;u.title='Pages';u.style.cursor='pointer';
+var t=u.textContent;u.textContent='Home page \u25be';
+u.onclick=function(e){e.stopPropagation();var r=u.getBoundingClientRect();pg.style.top=(r.bottom+6)+'px';pg.style.left=Math.max(8,r.left)+'px';pg.classList.toggle('on')};
+var rf=document.createElement('button');rf.id='pjrf';rf.title='Refresh preview';rf.textContent='\u21bb';u.parentNode.insertBefore(rf,u);
+rf.onclick=function(){var f=document.querySelector('#shfw iframe');if(f){var s=f.srcdoc;f.srcdoc='';setTimeout(function(){f.srcdoc=s},50)}};
+var op=document.createElement('button');op.id='pjop';op.textContent='Open preview';u.parentNode.insertBefore(op,u.nextSibling);
+op.onclick=function(){var f=document.querySelector('#shfw iframe');if(f&&f.srcdoc){var b=new Blob([f.srcdoc],{type:'text/html'});window.open(URL.createObjectURL(b),'_blank')}else if(window.nzToast)window.nzToast('Nothing to open yet<small>Your site is not ready.</small>')}}
+setInterval(wire,500);
+document.addEventListener('click',function(e){if(!e.target.closest('#pjpg'))pg.classList.remove('on')});
+document.addEventListener('click',function(e){var b=e.target.closest('.shvc button');if(!b)return;if(b.dataset.vp){var t=document.querySelector('#pjtop .tabs button[data-t=p]');if(t)t.click()}else if(window.nzToast)window.nzToast('PREVIEW ONLY<small>Version details are not built yet.</small>')});
 })();</script>
 </body></html>
