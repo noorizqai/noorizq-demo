@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){va
 #shp .shth .shts h4{position:relative;left:0;font:500 13px/20px Inter,system-ui!important;margin:6px 0 0!important;color:#2a1650!important;display:flex;gap:8px;align-items:center}
 #shp .shth .shts h4:before{content:"\2713";display:inline-flex;width:16px;height:16px;border-radius:50%;background:#e9f7ee;color:#1f8a4c;font-size:10px;align-items:center;justify-content:center;flex:none}
 #shp .shth .shts p{display:none!important}
-#shp .shth button{white-space:nowrap}
+#shp .shth button{white-space:nowrap}html.shl #typer::placeholder,.b #typer::placeholder{color:#8a80a4!important;opacity:1!important}
 #shp .nzvx{display:flex!important;justify-content:flex-end;gap:2px;margin:-2px 0 6px!important;opacity:.6}
 #shp .nzrx{opacity:.5;margin:0 0 6px!important;transform:scale(.9);transform-origin:left center}
 #shp .nzrx.nzhide{display:none!important}
@@ -3024,7 +3024,46 @@ function build(){if(nv.querySelector('[data-k=Instructions]'))return;var d=D.cre
 build();
 m.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b&&P[b.dataset.k]){e.stopImmediatePropagation();show(b.dataset.k)}},true);
 window.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('#nzam .r');if(r&&r.textContent.trim()==='Account settings'){setTimeout(function(){show('Profile')},0)}},true);
-})()</script><style id='pg89'>#nzacc .rw>span.pv{display:inline-block!important;visibility:visible!important;opacity:1!important;position:static!important;white-space:nowrap}</style><script id='pg90js'>(function(){var m=document.querySelector('#nzacc');if(!m)return;setInterval(function(){if(!m.classList.contains('on'))return;var c=m.querySelector('.ct');if(!c)return;var h=c.querySelector('h2');if(h&&h.textContent==='Profile'&&c.innerHTML.indexOf('Login methods')<0){var b=m.querySelector('[data-k=Instructions]');if(b){b.click();m.querySelector('[data-k=Profile]').click()}}},300)})()</script><style id='pg91'>@media(max-width:700px){.nzcn.nzcn.nzcn{width:calc(100vw - 16px);overflow:hidden}.nzcn.nzcn .lf{width:96px!important;font-size:13px}.nzcn.nzcn .lf .r{padding-left:8px;padding-right:6px}.nzcn.nzcn .gr{padding-left:10px!important;padding-right:10px!important;overflow-x:hidden}.nzcn.nzcn .g3{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.nzcn.nzcn .g3>*{min-width:0!important;max-width:100%!important;box-sizing:border-box}.nzcn.nzcn .g3 *{overflow:hidden;text-overflow:ellipsis}.nzcn.nzcn .hd input{min-width:0!important;width:80px}}</style><style id='pg92'>@media(max-width:700px){html.shl.shopen body>.b,html.shl.shopen body>div.b{z-index:4!important}}</style><script id='pg94js'>(function(){window.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('#shs button,#shs .r');if(!r||!/^Inbox/.test(r.textContent.trim()))return;var ib=document.querySelector('#nzib');if(!ib)return;e.stopImmediatePropagation();e.preventDefault();var n=ib.querySelector('.tb button[data-t=n]');if(n)n.click();ib.classList.add('on')},true)})()</script><style id='pg95'>
+})()</script><style id='ibn1'>
+#nzib{width:min(380px,calc(100vw - 24px))!important;border-radius:18px!important;padding:0!important;overflow:hidden!important;box-shadow:0 24px 70px -12px rgba(30,12,70,.35)!important;border:1px solid #ebe5f6!important;background:#fff!important}
+#nzib .nh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
+#nzib .nh b{font:600 17px Inter,system-ui;color:#1a1030}
+#nzib .nh button{all:unset;cursor:pointer;font:500 12px Inter,system-ui;color:#5b3aa8;padding:4px 8px;border-radius:8px}
+#nzib .nh button:hover{background:#f1ecfa}
+#nzib .nt{display:flex;gap:6px;padding:8px 18px 10px}
+#nzib .nt button{all:unset;cursor:pointer;height:30px;padding:0 14px;border-radius:99px;font:500 13px/30px Inter,system-ui;color:#6d6385;background:#f6f3fb;display:inline-flex;align-items:center;gap:6px}
+#nzib .nt button.on{background:#2a1650;color:#fff}
+#nzib .nt button i{font-style:normal;background:#7c4dff;color:#fff;border-radius:99px;font-size:11px;line-height:16px;min-width:16px;text-align:center}
+#nzib .nbd{max-height:min(60vh,420px);overflow:auto;padding:0 10px 6px}
+#nzib .ni{display:flex;gap:12px;padding:12px 10px;border-radius:14px;cursor:pointer;position:relative;align-items:flex-start}
+#nzib .ni:hover{background:#faf8fe}
+#nzib .ni .ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+#nzib .ni .ic svg{width:20px;height:20px}
+#nzib .ni b{display:block;font:600 14px/20px Inter,system-ui;color:#1a1030}
+#nzib .ni p{margin:2px 0 4px;font:400 13px/18px Inter,system-ui;color:#6d6385}
+#nzib .ni small{font:400 11px Inter,system-ui;color:#9a90b2}
+#nzib .ni.un:after{content:"";position:absolute;right:10px;top:16px;width:8px;height:8px;border-radius:50%;background:#7c4dff}
+#nzib .ne{text-align:center;padding:34px 24px 30px;color:#6d6385;font:400 13px/19px Inter,system-ui}
+#nzib .ne .ill{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#efe9ff,#e4f4ee);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+#nzib .ne b{display:block;font:600 15px Inter,system-ui;color:#1a1030;margin-bottom:4px}
+#nzib .pn{background:#fff8ef!important;color:#a8530b!important;border-top:1px solid #f6e5cf;font:500 12px Inter,system-ui!important;padding:10px 18px!important}
+#nzib .tb,#nzib .bd{display:none!important}
+</style><script id='ibn1js'>(function(){var D=document,ib=D.getElementById('nzib');if(!ib)return;
+var IC={a:['#efe9ff','#6b3fe0','<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'],b:['#e4f4ee','#1f8a4c','<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/>'],c:['#fff1e0','#c2570c','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>'],d:['#e8f0ff','#2b5fd9','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>']};
+var NEWS=[['a','Touchless mode','Your crew can plan a week of posts and wait for your OK before anything goes out.','Preview note'],['b','Example sites','Sixteen example sites are in Templates. Open one to see the look.','Preview note'],['c','Phone preview','Switch the preview between Desktop and Phone at the top.','Preview note'],['d','Real logos for connectors','Connectors now show their own logos.','Preview note']];
+function rd(){try{return JSON.parse(localStorage.getItem('nz_ibread')||'[]')}catch(e){return[]}}
+var tabk='n';
+function ic(k){var c=IC[k];return '<div class="ic" style="background:'+c[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="'+c[1]+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+c[2]+'</svg></div>'}
+function draw(){var r=rd(),un=NEWS.filter(function(x){return r.indexOf(x[1])<0}).length;
+var h='<div class="tb"></div><div class="bd"></div><div class="nh"><b>'+(tabk==='n'?'What\u2019s new':'Inbox')+'</b>'+(tabk==='n'&&un?'<button data-a="read">Mark all as read</button>':'')+'</div><div class="nt"><button data-t="i" class="'+(tabk==='i'?'on':'')+'">Inbox</button><button data-t="n" class="'+(tabk==='n'?'on':'')+'">What\u2019s new'+(un?' <i>'+un+'</i>':'')+'</button></div><div class="nbd">';
+if(tabk==='i')h+='<div class="ne"><div class="ill"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b3fe0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></div><b>You\u2019re all caught up</b>Messages, invites and things waiting for your OK will show up here.</div>';
+else NEWS.forEach(function(x){var u=r.indexOf(x[1])<0;h+='<div class="ni'+(u?' un':'')+'" data-n="'+x[1]+'">'+ic(x[0])+'<div><b>'+x[1]+'</b><p>'+x[2]+'</p><small>'+x[3]+'</small></div></div>'});
+h+='</div><div class="pn">PREVIEW. Nothing is sent from here.</div>';ib.innerHTML=h}
+ib.addEventListener('click',function(e){var t=e.target.closest('.nt button');if(t){tabk=t.dataset.t;draw();return}
+if(e.target.closest('[data-a=read]')){localStorage.setItem('nz_ibread',JSON.stringify(NEWS.map(function(x){return x[1]})));draw();return}
+var n=e.target.closest('.ni');if(n){var r=rd();if(r.indexOf(n.dataset.n)<0){r.push(n.dataset.n);localStorage.setItem('nz_ibread',JSON.stringify(r));draw()}}});
+var was=false;new MutationObserver(function(){var on=ib.classList.contains('on');if(on&&!was){tabk='n';draw()}was=on}).observe(ib,{attributes:true,attributeFilter:['class']});draw();
+})();</script><style id='pg89'>#nzacc .rw>span.pv{display:inline-block!important;visibility:visible!important;opacity:1!important;position:static!important;white-space:nowrap}</style><script id='pg90js'>(function(){var m=document.querySelector('#nzacc');if(!m)return;setInterval(function(){if(!m.classList.contains('on'))return;var c=m.querySelector('.ct');if(!c)return;var h=c.querySelector('h2');if(h&&h.textContent==='Profile'&&c.innerHTML.indexOf('Login methods')<0){var b=m.querySelector('[data-k=Instructions]');if(b){b.click();m.querySelector('[data-k=Profile]').click()}}},300)})()</script><style id='pg91'>@media(max-width:700px){.nzcn.nzcn.nzcn{width:calc(100vw - 16px);overflow:hidden}.nzcn.nzcn .lf{width:96px!important;font-size:13px}.nzcn.nzcn .lf .r{padding-left:8px;padding-right:6px}.nzcn.nzcn .gr{padding-left:10px!important;padding-right:10px!important;overflow-x:hidden}.nzcn.nzcn .g3{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.nzcn.nzcn .g3>*{min-width:0!important;max-width:100%!important;box-sizing:border-box}.nzcn.nzcn .g3 *{overflow:hidden;text-overflow:ellipsis}.nzcn.nzcn .hd input{min-width:0!important;width:80px}}</style><style id='pg92'>@media(max-width:700px){html.shl.shopen body>.b,html.shl.shopen body>div.b{z-index:4!important}}</style><script id='pg94js'>(function(){window.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('#shs button,#shs .r');if(!r||!/^Inbox/.test(r.textContent.trim()))return;var ib=document.querySelector('#nzib');if(!ib)return;e.stopImmediatePropagation();e.preventDefault();var n=ib.querySelector('.tb button[data-t=n]');if(n)n.click();ib.classList.add('on')},true)})()</script><style id='pg95'>
 #shq button[data-i],#shq .shtt:not(.nzkeep){display:none!important}
 .nzgc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px;width:100%}
 .nzgc button{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.55);background:rgba(28,10,69,.6);color:#fff;border-radius:99px;padding:9px 16px;font:500 14px Sora,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
