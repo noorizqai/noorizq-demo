@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b126-0196">
+</style></head><body data-build="b127-0197">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b126-0196';
+var BUILD='b127-0197';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b126-0196</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b127-0197</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b126-0196',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b127-0197',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -1798,7 +1798,8 @@ html.shl #shq button,html.shl #shq a,html.shl #shq span{font:400 14px/20px Inter
 <style id="topcss">
 #pjtop,.pjpan{display:none}
 @media(min-width:900px){
-html.shl.shp #pjtop{display:flex;position:fixed;top:0;left:0;right:0;height:48px;box-sizing:border-box;padding:8px 20px 8px 8px;z-index:30;background:#f6f3fb;border-bottom:1px solid #e6e0f2;align-items:center;gap:4px;font-family:Inter,system-ui,sans-serif;color:#1a1030}
+html.shl.shp #shm:before{content:"";position:fixed;top:0;left:0;right:0;height:48px;background:#f6f3fb;border-bottom:1px solid #e6e0f2;z-index:0}
+html.shl.shp #pjtop{display:flex;position:fixed;top:0;left:0;right:600px;height:48px;box-sizing:border-box;padding:8px 0 8px 8px;z-index:30;background:#f6f3fb;align-items:center;gap:4px;font-family:Inter,system-ui,sans-serif;color:#1a1030}
 #pjtop .ib{all:unset;box-sizing:border-box;cursor:pointer;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:400 16px/1 Inter;color:#2a1650}#pjtop .ib:hover{background:#ebe3fa}
 #pjtop .nmb{all:unset;cursor:pointer;box-sizing:border-box;height:28px;padding:0 8px;border-radius:8px;font:450 14px/21px Inter;display:flex;align-items:center;gap:6px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pjtop .nmb:hover{background:#ebe3fa}
 #pjtop .tabs{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:flex;gap:2px}
@@ -1818,6 +1819,7 @@ html.shl.shp #shp .shfr{padding:0}html.shl.shp #shp .shfw{border-radius:0;box-sh
 html.shl.shp #shp .shchh,html.shl.shp #pjname{display:none}
 html.shl.shp .b{left:12px!important;bottom:12px!important;width:550px!important;max-width:calc(45vw - 24px)!important;transform:none!important}
 html.shl.shp .b .main{width:100%!important;border-radius:28px!important}
+html.shl.shp .b #sendb{width:28px!important;height:28px!important}html.shl.shp .b #sendb svg{width:14px;height:14px}html.shl.shp .b #mic{width:28px!important;height:28px!important}
 html.shl.shp .pjpan.on{display:flex}
 .pjpan{position:fixed;top:48px;bottom:0;right:0;background:#fff;z-index:25;font-family:Inter,system-ui,sans-serif;color:#1a1030}
 .pjpan .sm{width:192px;border-right:1px solid #eee9f7;padding:12px 8px;flex:none}
