@@ -92,7 +92,7 @@ async function mkPost(B,im,i){var c=cv(1080,1080),g=c.getContext('2d');cover(g,i
  g.fillStyle='#fff';g.font='700 64px Georgia,serif';wrap(g,B.posts[i].h,60,930,960,74,2);g.fillStyle='#d9b05a';g.font='600 30px Arial,sans-serif';g.fillText(B.name.toUpperCase(),60,1030);return c}
 function site(B){var u=BASE+P(B.photos[0]);return '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>'+esc(B.name)+'</title><style>body{margin:0;font:16px/1.6 Arial,sans-serif;color:#1a0e38}.h{min-height:70vh;background:linear-gradient(rgba(26,14,56,.55),rgba(26,14,56,.8)),url('+u+') center/cover;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:8vw}h1{font:700 clamp(36px,7vw,72px)/1.1 Georgia,serif;margin:0 0 12px}.b{display:inline-block;background:#d9b05a;color:#1a0e38;padding:14px 26px;border-radius:30px;font-weight:700;text-decoration:none;margin-top:20px;width:max-content}section{padding:48px 8vw;max-width:900px}li{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0;list-style:none}ul{padding:0}footer{background:#2a1655;color:#cbb;padding:24px 8vw;font-size:13px}</style><div class=h><h1>'+esc(B.name)+'</h1><p>'+esc(B.c.tag)+'</p><a class=b href="#order">'+esc(B.c.cta)+'</a></div><section><h2>Prices</h2><ul>'+B.items.map(function(i){return '<li><span>'+esc(i[0])+'</span><b>'+(i[1]?'\u00a3'+i[1]:'Free')+'</b></li>'}).join('')+'</ul></section><section id=order><h2>Order or ask a question</h2><p>Message us and we will reply within a day. 100% halal.</p></section><footer>Preview made by Noorizq. Prices are an AI estimate. Edit before you publish.</footer>'}
 
-function build(idea){var c=cat(idea),nm=bname(idea,c);var B={idea:idea,c:c,name:nm,items:c.items,photos:c.photos};
+function build(idea,nov){var c=cat(idea),nm=nov||bname(idea,c);var B={idea:idea,c:c,name:nm,items:c.items,photos:c.photos};
  if(c===CATS.food&&/bak|sweet|cake|dessert|baklava|chocolate/i.test(idea))B.photos=['p/84','p/87','p/88','p/82'];
  B.posts=[{h:'Meet '+nm+'.',cap:'Assalamu alaikum! Say hello to '+nm+'. '+c.tag+' '+c.cta+' - link in bio. #halal #muslimowned #smallbusiness'},
  {h:c.items[0][0]+' from \u00a3'+c.items[0][1],cap:'Our most popular: '+c.items[0][0]+' at \u00a3'+c.items[0][1]+'. Message us to order. #halal #muslimowned'},
@@ -115,40 +115,42 @@ function chips(list,fn){var w=el('div',{class:'cd'},'<div class="bd"><div class=
 function open(blob){window.open(URL.createObjectURL(blob),'_blank')}
 function slug(){return B.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 
-async function run(idea){
- state={};B=build(idea);you(idea);await sleep(500);
+var F=[];function addF(n,b){F=F.filter(function(x){return x[0]!==n});F.push([n,b])}
+async function run(idea,nov){
+ state={};F=[];B=build(idea,nov);you(idea);await sleep(500);
  var link=/^https?:\/\//i.test(idea.trim());
  noor(link?'Got your link. In this preview I can\'t read live websites yet, so I am using the name in the link. I am building your starter kit now.':'Got it. I am building your starter kit now. It takes about a minute. You can download everything.');
  var s=stat('Reading your idea');await sleep(1100);s.ok('Read your idea: '+cap(B.c===CATS.other?'general business':ORDER.filter(function(k){return CATS[k]===B.c})[0]));
  s=stat('Choosing a working name');await sleep(900);s.ok('Working name: '+B.name+' (you can change it)');
- var A={};
+ card({t:'Your business name',m:'This is a working name. Change it and I rebuild everything with it.',h:'<input id="nzobnm" value="'+esc(B.name)+'" style="width:100%;margin-top:8px;border:1px solid #d9cdee;border-radius:12px;padding:9px 12px;font:inherit">',b:[['Rebuild with this name',function(){var v=document.getElementById('nzobnm').value.trim();if(v.length<2||v===B.name)return;col.innerHTML='';run(idea,v)},1]]});await sleep(600);
  // 1 logo
  s=stat('Designing your logo');var lc=await mkLogo(B);await sleep(500);s.ok('Logo ready');
- card({t:'Logo',m:'PNG, 1200 x 1200. A first version to start with.',th:(function(){var c=cv(600,600);c.getContext('2d').drawImage(lc,0,0,600,600);return c})(),b:[['Download PNG',async function(){dl(await toBlob(lc),slug()+'-logo.png')}],['Open',async function(){open(await toBlob(lc))}, 1]]});await sleep(700);
+ addF(slug()+'-logo.png',await toBlob(lc));card({t:'Logo',m:'PNG, 1200 x 1200. A first version to start with.',th:(function(){var c=cv(600,600);c.getContext('2d').drawImage(lc,0,0,600,600);return c})(),b:[['Download PNG',async function(){dl(await toBlob(lc),slug()+'-logo.png')}],['Open',async function(){open(await toBlob(lc))}, 1]]});await sleep(700);
  // 2 price list
  s=stat('Writing your price list');await sleep(800);s.ok('Price list ready');
  var pl=pdf('Price list',B.name,[['Our prices',B.items.map(function(i){return i[0]+':  '+(i[1]?'\u00a3'+i[1]:'Free')})],['Notes',['Prices are an AI estimate. Check against your costs before you share them.','Add delivery or postage if it applies.']]],B.name);
- card({t:'Price list',tag:'AI estimate',m:'PDF, 1 page. Ready to send to customers once you check the prices.',h:'<ul class="pr">'+B.items.map(function(i){return '<li><span>'+esc(i[0])+'</span><b>'+(i[1]?'\u00a3'+i[1]:'Free')+'</b></li>'}).join('')+'</ul>',b:[['Download PDF',function(){dl(pl,slug()+'-price-list.pdf')}],['Open',function(){open(pl)},1]]});await sleep(700);
+ addF(slug()+'-price-list.pdf',pl);card({t:'Price list',tag:'AI estimate',m:'PDF, 1 page. Ready to send to customers once you check the prices.',h:'<ul class="pr">'+B.items.map(function(i){return '<li><span>'+esc(i[0])+'</span><b>'+(i[1]?'\u00a3'+i[1]:'Free')+'</b></li>'}).join('')+'</ul>',b:[['Download PDF',function(){dl(pl,slug()+'-price-list.pdf')}],['Open',function(){open(pl)},1]]});await sleep(700);
  // 3 website
  s=stat('Building your website');await sleep(1000);s.ok('Website preview ready');
  var sh=new Blob([site(B)],{type:'text/html'}),pim=await img(P(B.photos[0]));
  var wc=cv(900,520),wg=wc.getContext('2d');cover(wg,pim,0,0,900,520);wg.fillStyle='rgba(26,14,56,.6)';wg.fillRect(0,0,900,520);wg.fillStyle='#fff';wg.font='700 64px Georgia,serif';wg.textAlign='left';wrap(wg,B.name,50,240,800,72,2);wg.font='24px Arial';wg.fillStyle='#e8dcf8';wg.fillText(B.c.tag,50,360);wg.fillStyle='#d9b05a';wg.beginPath();wg.rect(50,390,230,52);wg.fill();wg.fillStyle='#1a0e38';wg.font='700 20px Arial';wg.fillText(B.c.cta,70,424);
- card({t:'Website',tag:'PREVIEW',m:'One page. Opens in a new tab. Not published.',th:wc,b:[['Open preview',function(){open(sh)}],['Download HTML',function(){dl(sh,slug()+'-website.html')},1]]});await sleep(700);
+ addF(slug()+'-website.html',sh);card({t:'Website',tag:'PREVIEW',m:'One page. Opens in a new tab. Not published.',th:wc,b:[['Open preview',function(){open(sh)}],['Download HTML',function(){dl(sh,slug()+'-website.html')},1]]});await sleep(700);
  // 4 posts
  s=stat('Designing 3 social posts');var pc=[];for(var i=0;i<3;i++)pc.push(await mkPost(B,await img(P(B.photos[(i+1)%B.photos.length])),i));await sleep(400);s.ok('3 posts ready');
  var strip=cv(900,300),sg=strip.getContext('2d');pc.forEach(function(c,i){sg.drawImage(c,i*300,0,300,300)});
- card({t:'Social posts (3)',m:'PNG, 1080 x 1080. Captions below. Nothing is posted.',th:strip,h:B.posts.map(function(p,i){return '<p style="font-size:13px;margin:8px 0 0"><b>Post '+(i+1)+':</b> '+esc(p.cap)+'</p>'}).join(''),b:[['Download all 3',async function(){for(var i=0;i<3;i++){dl(await toBlob(pc[i]),slug()+'-post-'+(i+1)+'.png');await sleep(400)}}]]});await sleep(700);
+ for(var q=0;q<3;q++)addF(slug()+'-post-'+(q+1)+'.png',await toBlob(pc[q]));card({t:'Social posts (3)',m:'PNG, 1080 x 1080. Captions below. Nothing is posted.',th:strip,h:B.posts.map(function(p,i){return '<p style="font-size:13px;margin:8px 0 0"><b>Post '+(i+1)+':</b> '+esc(p.cap)+'</p>'}).join(''),b:[['Download all 3',async function(){for(var i=0;i<3;i++){dl(await toBlob(pc[i]),slug()+'-post-'+(i+1)+'.png');await sleep(400)}}]]});await sleep(700);
  // 5 plan
  s=stat('Writing your 90-day plan');await sleep(900);s.ok('90-day plan ready');
  var pp=pdf('90-Day Plan',B.name+': from idea to first customers',B.plan,B.name);
- card({t:'90-Day Plan',m:'PDF, 1 to 2 pages. Weekly steps you can follow.',h:'<div class="paper"><div class="pt">90-Day Plan</div><p><b>Days 1-30:</b> Launch</p><p><b>Days 31-60:</b> Get regular customers</p><p><b>Days 61-90:</b> Grow with care</p></div>',b:[['Download PDF',function(){dl(pp,slug()+'-90-day-plan.pdf')}],['Open',function(){open(pp)},1]]});await sleep(700);
+ addF(slug()+'-90-day-plan.pdf',pp);card({t:'90-Day Plan',m:'PDF, 1 to 2 pages. Weekly steps you can follow.',h:'<div class="paper"><div class="pt">90-Day Plan</div><p><b>Days 1-30:</b> Launch</p><p><b>Days 31-60:</b> Get regular customers</p><p><b>Days 61-90:</b> Grow with care</p></div>',b:[['Download PDF',function(){dl(pp,slug()+'-90-day-plan.pdf')}],['Open',function(){open(pp)},1]]});await sleep(700);
  // 6 research
  s=stat('Researching your market');await sleep(1100);s.ok('Market research ready');
  var mr=pdf('Market Research',B.name+': who buys and who else sells',B.research,B.name);
- card({t:'Market Research',tag:'AI estimate',m:'PDF. Made from your idea and general knowledge, not live data.',h:'<div class="paper"><div class="pt">Market Research</div><p><b>Who buys:</b> '+esc(B.c.who)+'</p></div>',b:[['Download PDF',function(){dl(mr,slug()+'-market-research.pdf')}],['Open',function(){open(mr)},1]]});await sleep(700);
+ addF(slug()+'-market-research.pdf',mr);card({t:'Market Research',tag:'AI estimate',m:'PDF. Made from your idea and general knowledge, not live data.',h:'<div class="paper"><div class="pt">Market Research</div><p><b>Who buys:</b> '+esc(B.c.who)+'</p></div>',b:[['Download PDF',function(){dl(mr,slug()+'-market-research.pdf')}],['Open',function(){open(mr)},1]]});await sleep(700);
  // 7 ad
  s=stat('Designing a Meta ad');var ac=await mkAd(B,await img(P(B.photos[0])));await sleep(500);s.ok('Meta ad ready');
- card({t:'Meta ad (Facebook and Instagram)',tag:'PREVIEW',m:'PNG, 1080 x 1080. Not published. No money is spent.',th:(function(){var c=cv(600,600);c.getContext('2d').drawImage(ac,0,0,600,600);return c})(),h:'<p style="font-size:13px;margin:8px 0 0"><b>Ad text:</b> '+esc(B.c.ad)+'</p>',b:[['Download PNG',async function(){dl(await toBlob(ac),slug()+'-meta-ad.png')}],['Open',async function(){open(await toBlob(ac))},1]]});await sleep(900);
+ addF(slug()+'-meta-ad.png',await toBlob(ac));card({t:'Meta ad (Facebook and Instagram)',tag:'PREVIEW',m:'PNG, 1080 x 1080. Not published. No money is spent.',th:(function(){var c=cv(600,600);c.getContext('2d').drawImage(ac,0,0,600,600);return c})(),h:'<p style="font-size:13px;margin:8px 0 0"><b>Ad text:</b> '+esc(B.c.ad)+'</p>',b:[['Download PNG',async function(){dl(await toBlob(ac),slug()+'-meta-ad.png')}],['Open',async function(){open(await toBlob(ac))},1]]});await sleep(900);
+ folderCard();await sleep(700);
  // touchless
  noor('Your starter kit is ready. One last step: the <b>Touchless check</b>. You approve with a nod and skip with a shake of the head, no typing. The camera is off in this preview, so tap instead.');
  card({t:'Touchless check',tag:'PREVIEW',m:'Camera is off. Tap to try it. Nothing is recorded.',b:[['Nod (approve)',function(){goal(true)}],['Shake (not now)',function(){goal(false)},1]]});
@@ -157,6 +159,15 @@ async function run(idea){
  function opts(){noor('Here are 3 ways your team can start. Pick one.');chips(['Launch offer to my first customers','Post 3 times a week for a month','Collect reviews and referrals'],function(o){you(o);state.opt=o;setTimeout(fin,600)})}
  function fin(){noor('Done. Your AI Employee team is ready: <b>Noor</b> (lead), <b>Mira</b> (writing), <b>Layla</b> (design), <b>Farah</b> (prices and money), <b>Sami</b> (customers).<br>Type any job below. Nothing is sent or posted without your yes.');job(state.opt,true);done=true;inp.parentNode.style.display='flex';inp.focus()}
 }
+function crc(u){var t=crc.t;if(!t){t=crc.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}var c=-1;for(var i=0;i<u.length;i++)c=t[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0}
+async function zip(files){var parts=[],cd=[],off=0;function u16(v){return[v&255,v>>8&255]}function u32(v){return[v&255,v>>8&255,v>>16&255,v>>24&255]}
+ for(var i=0;i<files.length;i++){var nm=new TextEncoder().encode(files[i][0]),d=new Uint8Array(await files[i][1].arrayBuffer()),cr=crc(d);
+  var h=new Uint8Array([0x50,0x4b,3,4].concat(u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(cr),u32(d.length),u32(d.length),u16(nm.length),u16(0)));parts.push(h,nm,d);
+  cd.push(new Uint8Array([0x50,0x4b,1,2].concat(u16(20),u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(cr),u32(d.length),u32(d.length),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),nm);off+=h.length+nm.length+d.length}
+ var cl=0;cd.forEach(function(x){cl+=x.length});var e=new Uint8Array([0x50,0x4b,5,6].concat(u16(0),u16(0),u16(files.length),u16(files.length),u32(cl),u32(off),u16(0)));return new Blob(parts.concat(cd,[e]),{type:'application/zip'})}
+function kb(b){return b.size>1048576?(b.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b.size/1024))+' KB'}
+function folderCard(){var d=card({t:'Onboarding folder',m:F.length+' files from your starter kit. This list lives in this preview; your files are the downloads.',h:'<ul class="pr">'+F.map(function(f,i){return '<li><span>'+esc(f[0])+'</span><a data-i="'+i+'" href="#" style="color:#5b3aa8;font-size:13px">'+kb(f[1])+' \u00b7 Download</a></li>'}).join('')+'</ul>',b:[['Download everything (ZIP)',async function(){dl(await zip(F),slug()+'-starter-kit.zip')}]]});
+ d.querySelectorAll('a[data-i]').forEach(function(a){a.onclick=function(e){e.preventDefault();var f=F[+a.getAttribute('data-i')];dl(f[1],f[0])}})}
 function who(t){return /price|cost|invoice|money|zakat|budget/i.test(t)?['Farah','prices and numbers']:/logo|design|photo|poster|image|ad\b/i.test(t)?['Layla','the design']:/post|write|caption|email|message|reply|offer|review/i.test(t)?['Mira','the writing']:/customer|order|lead|follow|booking|sale/i.test(t)?['Sami','the customers']:['Noor','the plan']}
 function job(t,first){var w=who(t);noor('<b>'+w[0]+'</b> is on it: '+esc(t)+'.');var s=stat(w[0]+' is working on '+w[1]);setTimeout(function(){s.ok(w[0]+' has a draft ready');card({t:'Draft from '+w[0],tag:'PREVIEW',m:'Ready for your yes. Nothing was sent, posted or paid.',h:'<p style="font-size:13px;margin:8px 0 0">Job: '+esc(t)+'. In this preview the draft is a placeholder, so the real text is not written yet.</p>',b:[['Approve (preview)',function(){noor('Approved. In the live version this is where it would go out. In this preview nothing is sent.')}],['Change it',function(){noor('Tell me what to change and I will redo it.')},1]]})},1400)}
 function save(){try{L.setItem('nz_onb',JSON.stringify({name:B.name,at:Date.now(),goal:state.goal||'',folder:'Onboarding',assets:['Logo','Price list','Website','Social posts','90-Day Plan','Market Research','Meta ad']}))}catch(e){}}
