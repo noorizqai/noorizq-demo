@@ -67,7 +67,7 @@ function pdf(title,sub,sections,brand){
   if(y<140)np();
   T(s[0],48,y,14,'F2','0.16 0.09 0.33');cur.push('0.85 0.69 0.35 rg 48 '+(y-6)+' 30 2 re f');y-=26;
   s[1].forEach(function(line){wl(line,11,490).forEach(function(l,i){if(y<80)np();T((i?'   ':'- ')+l,52,y,11,'F1');y-=16});y-=3});y-=14});
- pages.forEach(function(p,i){p.push('0.55 0.5 0.65 rg BT /F1 8 Tf 48 30 Td ('+esc2(brand+'  |  Made by Noorizq. AI estimate. Check before you rely on it.  |  Page '+(i+1)+')')+' Tj ET')});
+ pages.forEach(function(p,i){p.push('0.55 0.5 0.65 rg BT /F1 8 Tf 48 30 Td ('+esc2(brand+'  |  Made by Noorizq. AI estimate. Check before you rely on it.  |  Page '+(i+1))+') Tj ET')});
  var objs=[],off=[];function add(s){objs.push(s);return objs.length}
  var cat0=add('<< /Type /Catalog /Pages 2 0 R >>');add('');var f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
  var kids=[];pages.forEach(function(p){var c=p.join('\n');var ci=add('<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream');var pi=add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 '+f1+' 0 R /F2 '+f2+' 0 R >> >> /Contents '+ci+' 0 R >>');kids.push(pi+' 0 R')});
