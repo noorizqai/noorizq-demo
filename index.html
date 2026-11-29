@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b296-1340">
+</style></head><body data-build="b297-1342">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b296-1340';
+var BUILD='b297-1342';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b296-1340</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b297-1342</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b296-1340',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b297-1342',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -2999,5 +2999,5 @@ function pick(n){return /baklav/i.test(n)?M.baklava:(/footy|football/i.test(n)?M
 document.querySelectorAll('#nzp2 .pc').forEach(function(c){var n=(c.innerText||'');var u=pick(n.replace(/Kids sports club/i,'')||n);if(/Eid Baklava/i.test(n))u=M.baklava;var th=c.querySelector('.th');if(th&&u&&th.dataset.u!==u){th.dataset.u=u;th.style.setProperty('background','url('+u+') center/cover no-repeat','important')}});
 document.querySelectorAll('.r').forEach(function(r){if(/^(Download apps|Help guides)$/.test(r.textContent.trim()))r.remove()});
 document.querySelectorAll('#nzp2 *').forEach(function(e){if(e.children.length<2&&/^Thumbnails are real screenshots/.test((e.textContent||'').trim())&&e.textContent.length<200){e.textContent='Cover pictures are free stock photos (Unsplash licence) with the project name added. They are not screenshots of the built site. Click one to open it.'}});
-document.querySelectorAll('button').forEach(function(b){var r=b.getBoundingClientRect();if(r.left<190&&r.top>200&&/^Eid Baklava Co$/i.test(b.innerText.trim())&&!b.dataset.ic){b.dataset.ic=1;var i=b.firstElementChild;if(i){var im=document.createElement('img');im.src='assets/thumb-baklava.jpg?v=1';im.style.cssText='width:22px;height:22px;border-radius:6px;object-fit:cover;flex:none';i.replaceWith(im);var p=im.previousElementSibling;while(p){p.style.display='none';p=p.previousElementSibling}}}})
-},700)</script><style id='pg101'>button[data-ic]::before,button[data-ic]::after{display:none!important;content:none!important}</style></body></html>
+document.querySelectorAll('button').forEach(function(b){var r=b.getBoundingClientRect();if(r.left<190&&r.top>200&&/^Eid Baklava Co$/i.test(b.innerText.trim())&&!b.dataset.bkic){b.dataset.bkic=1;var i=b.firstElementChild;if(i){var im=document.createElement('img');im.src='assets/thumb-baklava.jpg?v=1';im.style.cssText='width:22px;height:22px;border-radius:6px;object-fit:cover;flex:none';i.replaceWith(im);var p=im.previousElementSibling;while(p){p.style.display='none';p=p.previousElementSibling}}}})
+},700)</script><style id='pg101'>button[data-bkic]::before,button[data-bkic]::after{display:none!important;content:none!important}</style></body></html>
