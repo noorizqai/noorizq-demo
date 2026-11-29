@@ -209,7 +209,7 @@ function start(idea){if(root)return;var st=el('style',{id:'nzobcss'},css);docume
  root=el('div',{id:'nzob'},'<div class="bar"><div class="av" style="width:28px;height:28px;border-radius:50%;background:#2a1655;color:#d9b05a;display:grid;place-items:center;font-weight:700">N</div><b>Noor</b><span class="pv">PREVIEW: nothing is sent, published or charged</span><button id="nzobx">Close</button></div><div class="sc"><div class="col"></div></div><div class="in" style="display:none"><textarea placeholder="Give your team a job..."></textarea><button class="bt">Send</button></div>');
  document.body.appendChild(root);col=root.querySelector('.col');sc=root.querySelector('.sc');inp=root.querySelector('textarea');
  root.querySelector('#nzobx').onclick=function(){root.remove();root=null;st.remove()};
- function send(){var v=inp.value.trim();if(!v)return;inp.value='';you(v);if(state&&state.wait){state.wait=0;root.querySelector('.in').style.display='none';setTimeout(function(){run(v,false)},400);return}setTimeout(function(){job(v)},500)}
+ function send(){var v=inp.value.trim();if(!v)return;inp.value='';if(state&&state.wait){state.wait=0;root.querySelector('.in').style.display='none';setTimeout(function(){run(v,false)},400);return}you(v);setTimeout(function(){job(v)},500)}
  root.querySelector('.in .bt').onclick=send;inp.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
  run(idea)}
 window.nzobStart=start;
