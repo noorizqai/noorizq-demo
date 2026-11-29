@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b203-1055">
+</style></head><body data-build="b204-1030">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b203-1055';
+var BUILD='b204-1030';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b203-1055</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b204-1030</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b203-1055',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b204-1030',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -2474,4 +2474,11 @@ var bar=el.querySelector('.bar');if(bar){var s=bar.querySelector('.sr');bar.inne
 else if(t==='Automations'){['.sub','.pvn','.bar','.em'].forEach(function(q){var x=el.querySelector(q);if(x)x.remove()});var w=document.createElement('div');w.className='nzhd';h.parentNode.insertBefore(w,h);w.appendChild(h);var r=document.createElement('div');r.className='rb';r.innerHTML='<button class="nzb">Schedule a task</button>';w.appendChild(r);var e=document.createElement('div');e.className='nzem';e.innerHTML='<div class="ci">&#9719;</div><b>No automations</b>Ask your crew to schedule a task and it will show up here.<br><br><button class="nzb">Schedule a task</button><div style="margin-top:14px;font-size:12px;color:#b0561c">PREVIEW. Nothing runs by itself yet.</div>';w.parentNode.appendChild(e);[r.firstChild,e.querySelector('button')].forEach(function(b){b.onclick=function(){toast('Preview only. Nothing was scheduled.')}})}}
 new MutationObserver(patch).observe(el,{childList:true,subtree:true});patch()})();</script>
 <style id='pg29'>@media(min-width:1100px){html.shl.shp:not(.shopen) #nzp2{left:0!important}}body:has(#nzp2.on) #nzfix,body:has(#nzp2.on) .b,body:has(#nzp2.on) #pjtop{visibility:hidden!important}body:has(#nzp2.on) #nzp2{z-index:60}</style>
+<style id='pg30'>#nzp2 .nzgn{display:flex;align-items:center;gap:10px;border:1px solid #e6e0f2;border-radius:12px;background:#faf8fe;padding:8px 12px;margin:0 0 10px;font:400 13px/20px Inter;color:#4a3f66}#nzp2 .nzgn b{font-weight:480;color:#1a1030}#nzp2 .nzgn button{all:unset;cursor:pointer;margin-left:auto;height:28px;padding:0 12px;border-radius:8px;background:#2a1650;color:#fff;font:480 13px/28px Inter}
+#nzp2 .nzcx{display:none}
+@media(min-width:1100px){#nzp2.chatpg.on .nzcx{display:block;position:absolute;right:0;top:0;bottom:0;width:300px;border-left:1px solid #ece7f5;background:#faf8fe;padding:20px 18px;box-sizing:border-box;font:400 14px/21px Inter;color:#4a3f66;z-index:3}#nzp2 .nzcx h3{font:480 14px Inter;margin:0 0 10px;color:#1a1030}#nzp2 .nzcx button{all:unset;cursor:pointer;box-sizing:border-box;height:32px;padding:0 12px;border-radius:8px;border:1px solid #d9d0ee;background:#fff;color:#2a1650;font:480 13px/30px Inter;display:block}#nzp2 .nzcx i{display:block;font-style:normal;font-size:12px;color:#8a80a4;margin-top:10px}}</style>
+<script id='pg30js'>(function(){var el=document.getElementById('nzp2');if(!el)return;function toast(t){var x=document.querySelector('.nztoast');if(!x){x=document.createElement('div');x.className='nztoast';document.body.appendChild(x)}x.textContent=t;x.style.display='block';clearTimeout(x._t);x._t=setTimeout(function(){x.style.display='none'},2400)}
+function fix(){if(!el.classList.contains('chatpg'))return;var chp=el.querySelector('.chp');if(chp&&!chp.querySelector('.nzgn')){var g=document.createElement('div');g.className='nzgn';g.innerHTML='<span>\ud83d\udd14</span><span><b>Get notified when Noor finishes</b> (preview)</span><button>Turn on</button>';g.querySelector('button').onclick=function(){toast('Preview only. Notifications are not built yet.')};chp.insertBefore(g,chp.firstChild)}
+if(!el.querySelector('.nzcx')){var c=document.createElement('aside');c.className='nzcx';c.innerHTML='<h3>Context</h3><p style="margin:0 0 12px">Add things Noor should know: your business, your customers, your style.</p><button>Add context</button><i>PREVIEW. Nothing is saved yet.</i>';c.querySelector('button').onclick=function(){toast('Preview only. Adding context is not built yet.')};el.appendChild(c)}}
+new MutationObserver(fix).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});fix()})()</script>
 </body></html>
