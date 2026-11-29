@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b288-1308">
+</style></head><body data-build="b289-1310">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b288-1308';
+var BUILD='b289-1310';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b288-1308</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b289-1310</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b288-1308',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b289-1310',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -2722,7 +2722,7 @@ Sell:['Stripe','Shopify','PayPal','Mollie','Adyen','Chargebee','GoCardless','Air
 Communicate:['Gmail','Telegram','Discord','Slack','WhatsApp Business','Resend','Brevo','GatewayAPI','Firebase Cloud Messaging','Fireflies'],
 Work:['Google Drive','Google Sheets','Google Calendar','Airtable','Asana','ClickUp','Attio','BambooHR','Deel','Fortnox','Ashby','GitHub API','GitLab API'],
 AI:['ElevenLabs','Firecrawl','Fireworks AI','Gemini Enterprise','Apify','Algolia','Gong','Attention']};
-var all=[];Object.keys(C).forEach(function(k){C[k].forEach(function(n){if(all.indexOf(n)<0)all.push(n)})});['Google Maps','Amazon Redshift','AWS S3','BigQuery','Contentful','Cloudflare API','Databricks','ClickHouse'].forEach(function(n){if(all.indexOf(n)<0)all.push(n)});all.sort(function(a,b){return a.toLowerCase()<b.toLowerCase()?-1:1});
+var all=[];Object.keys(C).forEach(function(k){C[k].forEach(function(n){if(all.indexOf(n)<0)all.push(n)})});['Google Maps','Amazon Redshift','AWS S3','BigQuery','Contentful','Cloudflare API','Databricks','ClickHouse','Zoom','Notion','Figma','Canva','Mailchimp','Zapier','HubSpot','Salesforce','Trello','Dropbox','OneDrive','Outlook','Microsoft Teams','Typeform','Wix','Squarespace','WordPress','QuickBooks','Xero','Klarna','Square','Etsy','Amazon','eBay','Facebook','Instagram','YouTube','Pinterest','Snapchat','X','Twilio','SendGrid','Intercom','Zendesk','Jira','Monday.com','Linear','Vercel','Netlify','OpenAI','Anthropic','Wise','Revolut','Zakat Foundation','Eventbrite','Linktree','Substack'].forEach(function(n){if(all.indexOf(n)<0)all.push(n)});all.sort(function(a,b){return a.toLowerCase()<b.toLowerCase()?-1:1});
 function card(n){return '<div class="cd"><i>'+n[0]+'</i>'+n+'</div>'}
 function grid(t,l){return '<h4>'+t+' &rsaquo;</h4><div class="g3">'+l.map(card).join('')+'</div>'}
 var cn,gr,home;
@@ -2989,4 +2989,5 @@ window.addEventListener('click',function(e){var t=e.target;
  if(P.classList.contains('on')&&!t.closest('#nzgp')&&!t.closest('.nzgc'))P.classList.remove('on')},true);
 D.addEventListener('keydown',function(e){if(e.key==='Escape'){P.classList.remove('on');K.classList.remove('on')}});
 })()</script><script id='pg96js'>(function(){document.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#nzpl .ask')){var c=document.querySelector('#tpch');if(c)c.click()}},true);setInterval(function(){document.querySelectorAll('.nzch').forEach(function(x){x.remove()})},500);function cv(n){n=n||'';if(/baklav/i.test(n))return 'assets/thumb-baklava.jpg?v=1';if(/footy|football/i.test(n))return 'assets/thumb-footy2.jpg?v=2';return ''}
-setInterval(function(){document.querySelectorAll('.shpc[data-id] .th,#nzp2 .pc .th').forEach(function(t){var c=t.closest('.shpc,.pc');var b=c.querySelector('b,.nm,h4,strong');var u=cv(b?b.textContent:c.textContent);if(!u||t.dataset.cv===u)return;t.dataset.cv=u;t.style.setProperty('background','url('+u+') center/cover no-repeat','important');t.querySelectorAll('img,span:not(.x)').forEach(function(e){if(!e.closest('small'))e.style.display='none'})})},700)})();</script></body></html>
+setInterval(function(){document.querySelectorAll('.shpc[data-id] .th,#nzp2 .pc .th').forEach(function(t){var c=t.closest('.shpc,.pc');var b=c.querySelector('b,.nm,h4,strong');var u=cv(b?b.textContent:c.textContent);if(!u||t.dataset.cv===u)return;t.dataset.cv=u;t.style.setProperty('background','url('+u+') center/cover no-repeat','important');t.querySelectorAll('img,span:not(.x)').forEach(function(e){if(!e.closest('small'))e.style.display='none'})})},700)})();</script><script id='pg97js'>(function(){var SP={'google ads':'ads.google.com','google analytics':'analytics.google.com','google search console':'search.google.com','google business profile':'business.google.com','google maps':'maps.google.com','whatsapp business':'whatsapp.com','meta ads':'facebook.com','github api':'github.com','gitlab api':'gitlab.com','microsoft teams':'teams.microsoft.com','monday.com':'monday.com','apollo.io':'apollo.io','cal.com':'cal.com','x':'x.com','gemini enterprise':'gemini.google.com','firebase cloud messaging':'firebase.google.com','gatewayapi':'gatewayapi.com','aws s3':'aws.amazon.com','amazon redshift':'aws.amazon.com','bigquery':'cloud.google.com','cloudflare api':'cloudflare.com','zakat foundation':'zakat.org','fireworks ai':'fireworks.ai','attention':'attention.com','gong':'gong.io'};
+setInterval(function(){document.querySelectorAll('#nzcn .cd').forEach(function(c){var i=c.querySelector('i');if(!i||i.querySelector('img')||c.dataset.fv)return;if(!c.dataset.t0){c.dataset.t0=Date.now();return}if(Date.now()-c.dataset.t0<1800)return;c.dataset.fv=1;var n=c.textContent.slice(1).trim();var l=n.toLowerCase();var d=SP[l]||l.replace(/[^a-z0-9]/g,'')+'.com';var im=new Image();im.alt='';im.style.cssText='width:100%;height:100%;object-fit:contain;border-radius:6px';im.onload=function(){if(im.naturalWidth>16){i.textContent='';i.appendChild(im)}};im.src='https://www.google.com/s2/favicons?domain='+d+'&sz=64'})},600)})();</script></body></html>
