@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b265-1262">
+</style></head><body data-build="b266-1264">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b265-1262';
+var BUILD='b266-1264';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b265-1262</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b266-1264</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b265-1262',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b266-1264',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -2878,4 +2878,10 @@ function show(k){m.querySelector('.ct').innerHTML=P[k];[].forEach.call(m.querySe
 m.innerHTML='<div class="bx"><button class="x" aria-label="Close">\u2715</button><div class="nv"><h6>Account settings</h6><button data-k="Profile" class="on">Noorizq</button><button data-k="Preferences">Preferences</button><button data-k="Security">Security</button><button class="ws" data-ws="1">Workspace settings</button></div><div class="ct"></div></div>';
 m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.x'))m.classList.remove('on');var b=e.target.closest('[data-k]');if(b)show(b.dataset.k);if(e.target.closest('[data-ws]')){m.classList.remove('on');var w=D.querySelector('#nzws');if(w)w.click();setTimeout(function(){var x=[].find.call(D.querySelectorAll('#nzwm .wb'),function(q){return /Workspace settings/.test(q.textContent)});if(x)x.click()},200)}});
 window.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('#nzam .r');if(r&&r.textContent.trim()==='Account settings'){e.stopImmediatePropagation();e.preventDefault();var a=D.querySelector('#nzam');if(a)a.classList.remove('on');show('Profile');m.classList.add('on')}},true);
-D.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('on')})})()</script></body></html>
+D.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('on')})})()</script><style id='pg85'>#nzt2 .tc .ti.nzim{background-size:cover!important;background-position:top left!important;color:transparent!important;font-size:0!important;padding:0!important;transition:transform .2s,box-shadow .2s;cursor:pointer;border:1px solid #e4dcf3}
+#nzt2 .tc:hover .ti.nzim{transform:translateY(-3px);box-shadow:0 14px 34px #2a104a33}
+#nzt2 .tc .ti.nzim em{color:#fff!important;font-size:11px!important;background:#1a1030b3;padding:3px 8px;border-radius:99px;opacity:1!important;right:10px;bottom:10px}</style><script id='pg85js'>(function(){var M={'Halal catering':'catering','Kids classes':'kids','Modest fashion shop':'fashion','Online Quran classes':'quran'};
+function ap(){document.querySelectorAll('#nzt2 .tc').forEach(function(c){var b=c.querySelector('b');var ti=c.querySelector('.ti');if(!b||!ti||ti.classList.contains('nzim'))return;var k=M[b.textContent.trim()];if(!k)return;ti.classList.add('nzim');ti.style.background='url(assets/tpl/thumb-'+k+'.jpg?v=1) top left/cover no-repeat';ti.dataset.k=k;var e=ti.querySelector('em');if(e)e.textContent='Example site'});
+var ft=document.querySelector('#nzp2 .nzfoot');if(ft&&ft.textContent.indexOf('Template pictures')>-1)ft.textContent='Thumbnails are real screenshots of example sites built in the Noorizq look. Photos are free to use (Wikimedia Commons). Click one to open it.'}
+new MutationObserver(ap).observe(document.body,{childList:true,subtree:true});setInterval(ap,600);
+window.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#nzt2 .ti.nzim');if(t){e.stopImmediatePropagation();e.preventDefault();window.open('assets/tpl/'+t.dataset.k+'.html','_blank')}},true)})()</script></body></html>
