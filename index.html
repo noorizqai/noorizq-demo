@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b185-0745">
+</style></head><body data-build="b186-0750">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b185-0745';
+var BUILD='b186-0750';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b185-0745</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b186-0750</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b185-0745',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b186-0750',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -2240,7 +2240,21 @@ var TPL=[['Kids sports club','A weekend football club for Muslim children','Comm
 T.Templates=function(){shell('Templates','<h1>Templates</h1><p class="sub">Pick a starting idea. It goes into the box on Home, then you tap Build.</p><div class="bar" id="p2c"></div><div class="gr" id="p2g"></div>');var cats=['All','Community','Education','Shop','Food'],cur='All';
 function draw(){$('#p2c').innerHTML=cats.map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join('');$('#p2c').onclick=function(e){var b=e.target.closest('.chip');if(b){cur=b.dataset.c;draw()}};var g=$('#p2g');g.innerHTML='';TPL.forEach(function(t){if(cur!=='All'&&t[2]!==cur)return;var c=COL[hash(t[0])%COL.length];var d=document.createElement('div');d.className='pc';d.innerHTML='<div class="th" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+esc(t[0].charAt(0))+'<small>'+t[2]+'</small></div><div class="pb"><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></div>';d.onclick=function(){close();var h=$('#shhome');if(h)h.click();setTimeout(function(){var ty=document.getElementById('typer');if(ty){ty.focus();if('value' in ty)ty.value=t[1];else ty.textContent=t[1];ty.dispatchEvent(new Event('input',{bubbles:true}))}},400)};g.appendChild(d)})}draw()};
 T.Automations=function(){shell('Automations','<h1>Automations</h1><p class="sub">Let your crew do the same job on a schedule.</p><div class="pvn">PREVIEW. Nothing runs by itself yet. Your crew only works when you tap Build.</div><div class="bar"><button class="btn" id="p2n">New automation</button></div><div class="em">No automations yet.<br>Later: "every Friday, write my post" will live here.</div>');$('#p2n').onclick=function(){prev('Automations are not built yet. Nothing was created.')}};
-T.Chat=function(){shell('Chat','<h1>Chat</h1><p class="sub">Talk with Noor about your business.</p><div class="pvn">PREVIEW. Free chat with Noor is not built yet. To make something, start a new project.</div><div class="em">Your chats will show here.<br><br><button class="btn" id="p2n">Start a new project</button></div>');$('#p2n').onclick=function(){close();var n=$('#shnew');if(n)n.click()}};
+T.Chat=function(id){if(id==null||typeof id!=='number'){id=window.__nzchat;}window.__nzchat=null;var C=[];try{C=JSON.parse(localStorage.getItem('nz_chats')||'[]')}catch(e){}
+var ch=(id!=null&&C[id])?C[id]:null;var idx=ch?id:-1;
+function save(){try{localStorage.setItem('nz_chats',JSON.stringify(C))}catch(e){}if(window.nzChatSide)window.nzChatSide()}
+shell(ch?ch.t:'New chat','<div class="chx"><div class="chm" id="chm"></div><div class="chp"><div class="chc" id="chc"></div><div class="chb"><textarea id="chi" rows="2" placeholder="Ask Noor about your business..."></textarea><div class="chr"><button class="chi" id="chplus" title="Add">+</button><span style="flex:1"></span><button class="chi chmd" id="chmode">Chat</button><button class="chi" id="chmic" title="Voice">\u{1F3A4}</button><button class="chs" id="chsend" title="Send">\u2191</button></div></div><div class="chn">PREVIEW. Noor chat is not built yet. Replies here are fixed sample text, not AI advice.</div></div></div>');
+el.classList.add('chatpg');
+var M=$('#chm'),I=$('#chi');
+function draw(){M.innerHTML='';if(!ch||!ch.m.length){M.innerHTML='<div class="chw"><h1>What shall we work on?</h1><p class="sub">Ask Noor, or pick an idea below.</p></div>'}else ch.m.forEach(function(m){var d=document.createElement('div');d.className='cm '+(m[0]==='u'?'u':'n');d.innerHTML=(m[0]==='u'?'<small>You</small>':'<small>Noor \u00b7 sample reply</small>')+esc(m[1])+(m[2]?'<br><button class="btn o" id="chgo">Start a new project</button>':'');M.appendChild(d)});var g=$('#chgo');if(g)g.onclick=function(){close();var n=$('#shnew');if(n)n.click()};M.scrollTop=M.scrollHeight}
+var CH=['Plan a month of posts','Write a welcome email','Ideas to grow my business','Name my business'];
+$('#chc').innerHTML=CH.map(function(c){return '<button class="chip">'+c+'</button>'}).join('');
+$('#chc').onclick=function(e){var b=e.target.closest('.chip');if(b){I.value=b.textContent;I.focus()}};
+function send(){var v=I.value.trim();if(!v)return;if(!ch){ch={t:v.slice(0,40),m:[]};C.push(ch);idx=C.length-1}ch.m.push(['u',v]);ch.m.push(['n','This is a sample reply. Free chat with Noor is not built yet, so nothing real was written. To make a real plan with the crew, start a new project.',1]);save();I.value='';var t=el.querySelector('.tb span');if(t)t.textContent=ch.t;draw()}
+$('#chsend').onclick=send;I.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+var mode='Chat';$('#chmode').onclick=function(){mode=mode==='Chat'?'Build':'Chat';this.textContent=mode;if(mode==='Build')prev('Building happens inside a project. Tap New project to start one.')};
+$('#chplus').onclick=function(){prev('Adding files and photos here is not built yet.')};$('#chmic').onclick=function(){prev('Voice input is not built yet.')};
+draw()};
 T.Inbox=function(){shell('Inbox','<h1>Inbox</h1><p class="sub">Things waiting for your OK.</p><div class="bar"><button class="chip on">All</button><button class="chip">Needs your OK</button><button class="chip">Done</button></div><div class="em">Nothing is waiting for you.</div><p class="sub" style="margin-top:16px">PREVIEW. Nothing is sent, posted or charged, so nothing needs your OK yet.</p>')};
 var CN=[['Gmail','Email','gmail','#EA4335'],['Google Calendar','Calendar','googlecalendar','#4285F4'],['Google Drive','Files','googledrive','#1FA463'],['Google Sheets','Spreadsheets','googlesheets','#0F9D58'],['WhatsApp Business','Messaging','whatsapp','#25D366'],['Instagram','Social','instagram','#E4405F'],['Facebook','Social','facebook','#1877F2'],['TikTok','Social','tiktok','#000000'],['LinkedIn','Social','nolinkedin','#0A66C2'],['X','Social','x','#000000'],['YouTube','Social','youtube','#FF0000'],['Stripe','Payments','stripe','#635BFF'],['PayPal','Payments','paypal','#003087'],['Shopify','Shop','shopify','#7AB55C'],['WooCommerce','Shop','nowoocommerce','#96588A'],['Canva','Design','canva','#00C4CC'],['Figma','Design','figma','#F24E1E'],['Notion','Productivity','notion','#000000'],['Slack','Messaging','slack','#4A154B'],['Zoom','Meetings','zoom','#0B5CFF'],['Mailchimp','Marketing','mailchimp','#FFE01B'],['Zapier','Automation','zapier','#FF4A00'],['Airtable','Productivity','airtable','#18BFFF'],['HubSpot','CRM','hubspot','#FF7A59'],['Calendly','Calendar','calendly','#006BFF'],['Wise','Payments','wise','#9FE870'],['GitHub','Developer','github','#181717'],['Supabase','Developer','supabase','#3FCF8E']];
 T.Connectors=function(){shell('Connectors','<h1>Connectors</h1><p class="sub">Connect the tools you already use.</p><div class="pvn">PREVIEW. Connecting is not built yet. Nothing is shared or connected when you tap Connect. Logos are the tools\' own public icons.</div><div class="bar"><input class="sr" placeholder="Search connectors"><span id="p2c" style="display:flex;gap:6px;flex-wrap:wrap"></span></div><div class="gr" id="p2g" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))"></div>');
@@ -2286,4 +2300,60 @@ window.nzOpenP2=open})()
 <style id='pg12'>html body:has(#nzp2.on) #shs #shhome.on,html body:has(#nzp2.on) #shs #shhome.shi.on{background:transparent!important}</style>
 <script id='pg13js'>setInterval(function(){var p=document.getElementById('nzp2'),h=document.getElementById('shhome');if(p&&h&&p.classList.contains('on')&&h.classList.contains('on'))h.classList.remove('on')},250)</script>
 <style id='pg14'>html.shl body:has(#nzp2.on) #shs #shhome:not(:hover){background:transparent!important}</style>
+<style id='pg15'>
+#nzp2.chatpg .in{max-width:none;padding:0;height:100%;display:flex;flex-direction:column}
+#nzp2 .chx{display:flex;flex-direction:column;height:100%;min-height:0;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box;padding:0 20px}
+#nzp2 .chm{flex:1;overflow:auto;padding:24px 0;display:flex;flex-direction:column;gap:14px}
+#nzp2 .chw{margin:auto;text-align:center}#nzp2 .chw h1{text-align:center!important}#nzp2 .chw .sub{text-align:center!important}
+#nzp2 .cm{max-width:82%;border-radius:16px;padding:12px 16px;font:400 14px/21px Inter;background:#f4f1fa;color:#1a1030}
+#nzp2 .cm small{display:block;font:500 11px Inter;color:#7b7194;margin-bottom:3px}
+#nzp2 .cm.u{align-self:flex-end;background:#2a1650;color:#fff}#nzp2 .cm.u small{color:#cbbfe8}
+#nzp2 .cm .btn{margin-top:10px}
+#nzp2 .chp{padding:8px 0 18px}#nzp2 .chc{display:flex;gap:8px;overflow:auto;margin-bottom:10px;padding-bottom:2px}#nzp2 .chc .chip{white-space:nowrap;flex:none}
+#nzp2 .chb{border:1px solid #ddd5ee;border-radius:20px;background:#fff;padding:12px 12px 8px;box-shadow:0 4px 18px -10px rgba(60,20,130,.3)}
+#nzp2 .chb:focus-within{border-color:#7a35e8}
+#nzp2 .chb textarea{all:unset;display:block;width:100%;box-sizing:border-box;font:400 15px/22px Inter;min-height:44px;max-height:160px;color:#1a1030;white-space:pre-wrap}
+#nzp2 .chb textarea::placeholder{color:#9a90b2}
+#nzp2 .chr{display:flex;align-items:center;gap:6px;margin-top:6px}
+#nzp2 .chi{all:unset;cursor:pointer;min-width:32px;height:32px;border-radius:99px;display:flex;align-items:center;justify-content:center;font:480 14px Inter;color:#4a3f66;padding:0 4px;box-sizing:border-box}
+#nzp2 .chi:hover{background:#f1ecfa}#nzp2 .chmd{border:1px solid #e1daf0;padding:0 12px;border-radius:10px}#nzp2 .chmd:after{content:"\u25BE";margin-left:6px;font-size:11px}
+#nzp2 .chs{all:unset;cursor:pointer;width:34px;height:34px;border-radius:99px;background:#1a1030;color:#fff;display:flex;align-items:center;justify-content:center;font:600 18px Inter}
+#nzp2 .chn{font:400 12px/18px Inter;color:#7b7194;margin-top:8px;text-align:center}
+/* sidebar */
+#nzws{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:6px 8px;border:1px solid #e1daf0;border-radius:12px;background:#fff;cursor:pointer;font:480 14px Inter,system-ui;color:#1a1030;margin:0 0 10px}
+#nzws i{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#7a35e8,#c084fc);color:#fff;font:600 13px Inter;display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+#nzws span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nzws:after{content:"\u2304";color:#7b7194;font-size:16px;line-height:8px;margin-top:-4px}
+#shs .shlg{display:none!important}
+html.shl #shs #shnew{background:transparent!important;color:#1a1030!important;justify-content:flex-start!important;text-align:left!important;border-radius:10px!important;padding:8px 10px!important;font:400 14px/21px Inter,system-ui!important;box-shadow:none!important}
+#shs [data-ic]{display:flex!important;align-items:center}
+#shs [data-ic]:before{content:"";width:18px;height:18px;margin-right:12px;flex:none;background:currentColor;opacity:.8;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#shs .shl{text-transform:none!important;letter-spacing:0!important;font:400 14px/21px Inter,system-ui!important;color:#7b7194!important;margin:16px 10px 6px!important}
+#nzchs button{all:unset;display:block;box-sizing:border-box;width:100%;padding:8px 10px;border-radius:10px;font:400 14px/21px Inter,system-ui;color:#1a1030;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nzchs button:hover{background:#efe9fb}#nzchs small{display:block;padding:4px 10px;font:400 13px Inter;color:#9a90b2}
+#nzshare{margin-top:auto;box-sizing:border-box;border:1px solid #e1daf0;border-radius:14px;background:#fff;padding:12px 14px;cursor:pointer;margin-bottom:8px;font:480 14px/20px Inter,system-ui;color:#1a1030}
+#nzshare small{display:block;font:400 12px/17px Inter;color:#7b7194}
+#nzwm{position:fixed;z-index:200;width:236px;background:#fff;border:1px solid #e1daf0;border-radius:14px;box-shadow:0 18px 40px -12px rgba(40,10,100,.35);padding:6px;display:none;font-family:Inter,system-ui}
+#nzwm.on{display:block}#nzwm button{all:unset;display:block;box-sizing:border-box;width:100%;padding:9px 10px;border-radius:9px;font:400 14px/20px Inter;cursor:pointer;color:#1a1030}#nzwm button:hover{background:#f3eefb}#nzwm hr{border:0;border-top:1px solid #eee9f7;margin:5px 0}
+</style>
+<script id='pg15js'>(function(){
+var I={new:'M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-4.3-4.3',projects:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',chat:'M21 12a8 8 0 01-11.6 7.1L3 21l1.9-6.2A8 8 0 1121 12z',templates:'M3 3h18v6H3zM3 13h8v8H3zM15 13h6v8h-6z',automations:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',connectors:'M9 7V3M15 7V3M6 7h12v4a6 6 0 01-12 0zM12 17v4',inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6z','workspace settings':'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M16 4v4M10 10v4M18 16v4',plans:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z',home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'};
+function icon(p){return "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='"+p+"'/></svg>\")"}
+function tag(){var s=document.getElementById('shs');if(!s)return;
+s.querySelectorAll('#shnew,.shi,.pgi').forEach(function(b){var t=b.textContent.replace(/\s+/g,' ').trim().toLowerCase();if(b.id==='shnew'){t='new';var sp=b.querySelector('span');if(sp)sp.remove();if(b.textContent.trim()!=='New')b.textContent='New'}
+var k=I[t];if(k&&b.dataset.ic!==t){b.dataset.ic=t;b.style.setProperty('--ic',icon(k))}});
+if(!document.getElementById('nzws')){var lg=s.querySelector('.shlg');var w=document.createElement('button');w.id='nzws';w.innerHTML='<i></i><span></span>';s.insertBefore(w,s.firstChild);w.onclick=function(e){e.stopPropagation();wm(w)}}
+var nm=localStorage.getItem('nz_ws')||'My workspace';var w2=document.getElementById('nzws');w2.querySelector('span').textContent=nm;w2.querySelector('i').textContent=nm.charAt(0).toUpperCase();
+if(!document.getElementById('nzchl')){var pl=document.getElementById('shpl');if(pl){var l=document.createElement('div');l.className='shl';l.id='nzchl';l.textContent='Chats';var c=document.createElement('div');c.id='nzchs';pl.parentNode.insertBefore(l,pl.nextSibling);l.parentNode.insertBefore(c,l.nextSibling);var sh=document.createElement('div');sh.id='nzshare';sh.innerHTML='Share Noorizq<small>Invite a friend. Preview only.</small>';c.parentNode.insertBefore(sh,c.nextSibling);sh.onclick=function(){if(window.nzToast)window.nzToast('PREVIEW ONLY<small>Invites are not built yet. Nothing was sent.</small>')};chats()}}}
+function chats(){var c=document.getElementById('nzchs');if(!c)return;var C=[];try{C=JSON.parse(localStorage.getItem('nz_chats')||'[]')}catch(e){}c.innerHTML='';if(!C.length){c.innerHTML='<small>No chats yet</small>';return}C.slice().reverse().slice(0,8).forEach(function(x,i){var b=document.createElement('button');b.textContent=x.t;b.onclick=function(){openChat(C.length-1-i)};c.appendChild(b)})}
+function openChat(i){var b=[].find.call(document.querySelectorAll('#shs .pgi'),function(e){return /^chat$/i.test(e.textContent.trim())});if(b){window.__nzchat=i;b.click()}}
+window.nzChatSide=chats;
+function wm(w){var m=document.getElementById('nzwm');if(!m){m=document.createElement('div');m.id='nzwm';document.body.appendChild(m)}
+m.innerHTML='<button data-a="ws">Workspace settings</button><button data-a="pl">Plans and credits</button><hr><button data-a="sw">Switch workspace <small style="color:#9a90b2">(Preview)</small></button><button data-a="cr">Create workspace <small style="color:#9a90b2">(Preview)</small></button>';var r=w.getBoundingClientRect();m.style.left=r.left+'px';m.style.top=(r.bottom+6)+'px';m.classList.toggle('on');
+m.onclick=function(e){var b=e.target.closest('button');if(!b)return;m.classList.remove('on');var a=b.dataset.a;if(a==='ws'||a==='pl'){var t=a==='ws'?'Workspace settings':'Plans';var r2=[].find.call(document.querySelectorAll('#shs .pgi'),function(x){return x.textContent.trim()===t});if(r2)r2.click()}else if(window.nzToast)window.nzToast('PREVIEW ONLY<small>Only one workspace exists in this preview.</small>')}}
+document.addEventListener('click',function(e){var m=document.getElementById('nzwm');if(m&&m.classList.contains('on')&&!e.target.closest('#nzwm,#nzws'))m.classList.remove('on')},true);
+setInterval(tag,400);
+/* top-left menu */
+var was=false;document.addEventListener('pointerdown',function(e){if(e.target.closest('#p2m'))was=document.documentElement.classList.contains('shopen')},true);
+document.addEventListener('click',function(e){if(!e.target.closest('#p2m'))return;e.stopPropagation();e.preventDefault();var h=document.documentElement;setTimeout(function(){h.classList.toggle('shopen',!was)},0)},false);
+})()</script>
 </body></html>
