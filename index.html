@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b250-1232">
+</style></head><body data-build="b251-1234">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b250-1232';
+var BUILD='b251-1234';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b250-1232</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b251-1234</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b250-1232',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b251-1234',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -2768,7 +2768,7 @@ function svg(k){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="no
 var p=D.createElement('div');p.id='nzpl';p.innerHTML='<span class="ask">Ask Noorizq...</span><span class="sp"></span><button data-m="Select something on the page to change it" title="Select">'+svg('sel')+'</button><button data-m="Click any text to edit it" title="Text">'+svg('txt')+'</button><button data-m="Draw or mark up the page" title="Draw">'+svg('pen')+'</button><button data-m="Leave a comment on the page" title="Comment">'+svg('cm')+'</button><span class="sp"></span><button data-m="More tools" title="More">'+svg('more')+'</button>';D.body.appendChild(p);
 p.onclick=function(e){var b=e.target.closest('button');if(b){var was=b.classList.contains('on');p.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});if(b.title!=='More'&&!was)b.classList.add('on');toast('Preview: '+b.dataset.m+'. Not built yet.');return}if(e.target.closest('.ask')){var t=D.querySelector('body>.b textarea,.b textarea');if(t)t.focus()}};
 function pos(){var pv=D.querySelector('.shpv');var det=D.getElementById('nzdt');if(!pv||!D.documentElement.classList.contains('shp')||innerWidth<1100||(det&&det.classList.contains('on'))){p.classList.remove('show');return}var r=pv.getBoundingClientRect();if(r.width<300){p.classList.remove('show');return}p.classList.add('show');var w=p.offsetWidth||440;p.style.left=(r.left+(r.width-w)/2)+'px';p.style.top=(r.bottom-46-22)+'px'}
-setInterval(pos,400);addEventListener('resize',pos)})()</script><style id='pg71'>html body #pjsh .r button.b{width:max-content!important;min-width:max-content!important;max-width:none!important;padding:0 18px!important;flex:none!important;white-space:nowrap!important}html body #pjsh .r button.b[data-pv]:not(.pjdd){height:36px}html body #pjsh button.g[data-s]{width:auto!important;flex:none!important;padding:6px 12px!important;border:1px solid #e3dbf5!important;border-radius:99px!important;text-align:center!important}html body #pjsh .r button.pjdd{width:auto!important;min-width:0!important}</style><style id='pg72'>html #shpl button.nzhid,html #shpl .nzhid{display:none!important}</style><script id='pg72js'>(function(){var busy=0;
+setInterval(pos,400);addEventListener('resize',pos)})()</script><style id='pg71'>html body #pjsh .r button.b{width:max-content!important;min-width:max-content!important;max-width:none!important;padding:0 18px!important;flex:none!important;white-space:nowrap!important}html body #pjsh .r button.b[data-pv]:not(.pjdd){height:36px}html body #pjsh button.g[data-s]{width:auto!important;flex:none!important;padding:6px 12px!important;border:1px solid #e3dbf5!important;border-radius:99px!important;text-align:center!important}html body #pjsh .r button.pjdd{width:auto!important;min-width:0!important}</style><style id='pg72'>html.shl #shs #shpl button.shi.nzhid,html #shpl .nzhid{display:none!important}</style><script id='pg72js'>(function(){var busy=0;
 function fx(){if(busy)return;busy=1;try{
 document.querySelectorAll('#shpl button,#shpl a,#shpl .shpi,#shs button,#phtop *').forEach(function(e){if(e.querySelector&&e.querySelector('.nzpi'))return;var found=null;(function w(x){for(var c=x.firstChild;c&&!found;c=c.nextSibling){if(c.nodeType===3&&/[\u25c6\u25c7]/.test(c.nodeValue))found=c;else if(c.nodeType===1&&!c.classList.contains('nzpi'))w(c)}})(e);if(found&&e.closest('#shpl')){found.nodeValue=found.nodeValue.replace(/[\u25c6\u25c7]\s*/,'');var sp=document.createElement('span');sp.className='nzpi';found.parentNode.insertBefore(sp,found)}});
 if(localStorage.getItem('nz_showall')!=='1'){var r=[].slice.call(document.querySelectorAll('#shpl>button,#shpl>a,#shpl>.shpi'));if(!r.length)r=[].slice.call(document.querySelectorAll('#shpl button'));r.forEach(function(b,i){b.classList.toggle('nzhid',i>0)})}
