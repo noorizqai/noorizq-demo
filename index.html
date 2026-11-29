@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b138-0320">
+</style></head><body data-build="b139-0330">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b138-0320';
+var BUILD='b139-0330';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b138-0320</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b139-0330</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b138-0320',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b139-0330',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -1925,8 +1925,8 @@ html.shl.shp .shts em{display:block;font:400 12px/18px Inter;color:#7b7194;font-
 </style>
 <script id="thjs">
 (function(){var T=[[/^Got your idea/i,'Reading your idea','I am reading what you wrote so I understand what you want to build and who it is for.'],[/^Read your idea/i,'Understanding your business',null],[/^Suggested/i,'Choosing products and prices',null],[/^Drafted/i,'Writing your first posts',null],[/^Drew/i,'Drawing logo options',null]];
-var busy=false;function run(){if(busy)return;var cm=document.getElementById('shcm');if(!cm||!document.documentElement.classList.contains('shp'))return;
-var els=[].filter.call(cm.children,function(e){return e.classList.contains('shbu')&&!e.classList.contains('u')&&!e.classList.contains('bad')&&!e.dataset.th&&!/^(All done|Nothing is waiting)/.test(e.textContent.replace(/^[^\u00b7]*\u00b7\s*[0-9:]+/,'').trim())});
+var busy=false;function txOf(e){var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('b'),function(x){x.remove()});return c.textContent.trim()}function run(){if(busy)return;var cm=document.getElementById('shcm');if(!cm||!document.documentElement.classList.contains('shp'))return;
+var els=[].filter.call(cm.children,function(e){return e.classList.contains('shbu')&&!e.classList.contains('u')&&!e.classList.contains('bad')&&!e.dataset.th&&!/^(All done|Nothing is waiting)/.test(txOf(e))});
 if(!els.length||cm.querySelector('.shth'))return;busy=true;
 var wrap=document.createElement('div');wrap.className='shth';var n=els.length;
 var hd=document.createElement('button');hd.innerHTML='<i>\u25be</i><span>Worked on your idea \u00b7 '+n+' step'+(n>1?'s':'')+'</span>';
@@ -1979,4 +1979,29 @@ if(cm.querySelector('.shdots')||cm.querySelector('.nzch'))return;if(!cm.querySel
 var d=document.createElement('div');d.className='nzch';C.forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){var ty=document.getElementById('typer');if(ty){ty.focus();if('value' in ty)ty.value=t;else ty.textContent=t;ty.dispatchEvent(new Event('input',{bubbles:true}))}};d.appendChild(b)});cm.appendChild(d)},1000)})();
 </script>
 <style id="lite2">html.shl.shp .b .main *{color:#1a1030!important;opacity:1!important}html.shl.shp .b .main #send,html.shl.shp .b .main [id*=snd]{color:#fff!important}</style>
+<style id="sb2css">
+html.shl.shp .shbu:not(.u){font:400 16px/28px Inter!important;color:#1a1030}
+html.shl.shp .shbu.u{display:block;position:relative}
+html.shl.shp .shbu.u.clamp{max-height:100px;overflow:hidden}
+.nzsm{all:unset;cursor:pointer;font:400 14px/21px Inter;color:#7b7194;display:block;margin:2px 0 10px 14px}
+#nzchip{position:fixed;left:24px;bottom:78px;height:28px;display:none;align-items:center;gap:6px;padding:0 10px;border:1px solid #ddd5ee;border-radius:99px;background:#fff;font:400 13px/28px Inter;color:#1a1030;z-index:40}
+html.shl.shp #nzchip{display:flex}
+@media(min-width:1440px){
+html.shl.shp #shs{display:flex!important;position:fixed;left:0;top:0;bottom:0;width:256px;z-index:20;box-shadow:none}
+html.shl.shp #shm:before{left:256px}
+html.shl.shp #pjtop{left:256px!important}
+html.shl.shp #pjtop>.ib:first-child{display:none}
+html.shl.shp #pjtop .tabs{left:auto!important;right:0;transform:none!important}
+html.shl.shp #shp .shch{left:256px!important;max-width:none!important}
+html.shl.shp #shp .shpv{left:830px!important}
+html.shl.shp.nzc0 #shp .shpv{left:256px!important}
+html.shl.shp .b{left:268px!important}
+html.shl.shp #nzchip{left:280px}
+}
+</style>
+<script id="sb2js">
+(function(){var c=document.createElement('div');c.id='nzchip';c.textContent='\u2248 ';document.body.appendChild(c);
+setInterval(function(){var cm=document.getElementById('shcm');if(!cm)return;var n=document.querySelector('#pjtop .nmb');c.textContent='\u2248 '+(n?n.textContent.replace(/[\u25be\u25bc]/g,'').trim():'Project');
+var u=cm.querySelector('.shbu.u');if(u&&!u.dataset.sm){u.dataset.sm=1;if(u.scrollHeight>108){u.classList.add('clamp');var b=document.createElement('button');b.className='nzsm';b.textContent='Show more';b.onclick=function(){var cl=u.classList.toggle('clamp');b.textContent=cl?'Show more':'Show less'};u.after(b)}}},1000)})();
+</script>
 </body></html>
