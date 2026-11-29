@@ -214,3 +214,11 @@ setInterval(function(){try{var has=!!localStorage.getItem('nz_live');var bs=[].s
 setInterval(function(){try{var has=!!localStorage.getItem('nz_live');[].slice.call(document.querySelectorAll('#nzsb *,aside *,nav *,div,li,a,button')).forEach(function(x){if(x.children.length==0&&/^\s*Plan a month of posts\s*$/.test(x.textContent)&&x.closest&&!x.closest('#nzob')){var t=x.closest('li,a,button')||x;if(!has)t.style.setProperty('display','none','important');else t.style.removeProperty('display')}})}catch(e){}},700);
 setInterval(function(){try{[].slice.call(document.querySelectorAll('div,span,small,p')).forEach(function(x){if(x.children.length==0&&/^\s*build\s+b\d+-\d+\s*$/i.test(x.textContent))x.style.setProperty('display','none','important')})}catch(e){}},900);
 })();
+
+;(function(){
+function add(){try{var p=document.getElementById('nzp2');if(!p||!p.classList.contains('on'))return;var h=p.querySelector('h1');if(!h||h.textContent.trim()!=='Privacy and security'||p.querySelector('#nzexp'))return;var card=p.querySelector('.cardx');if(!card)return;
+var r=document.createElement('div');r.className='rx';r.id='nzexp';r.innerHTML='<div><b>Export my projects</b><span>Downloads one file with your projects from this device. Nothing is sent anywhere.</span></div><button class="btn o" id="nzexb">Export</button>';card.appendChild(r);
+r.querySelector('#nzexb').onclick=function(){var o={app:'Noorizq preview',exported:new Date().toISOString(),note:'Preview export. Saved on this device only.'};['nz_live','nz_past','nz_archive_v1','nz_onb','nz_chats'].forEach(function(k){var v=localStorage.getItem(k);if(v){try{o[k]=JSON.parse(v)}catch(e){o[k]=v}}});
+var b=new Blob([JSON.stringify(o,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='noorizq-projects-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+var t=document.createElement('div');t.textContent='Saved a file to your downloads.';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#1a0d3a;color:#fff;padding:10px 16px;border-radius:99px;font:480 14px Inter,system-ui,sans-serif';document.body.appendChild(t);setTimeout(function(){t.remove()},2500)}}catch(e){}}
+setInterval(add,500)})();
