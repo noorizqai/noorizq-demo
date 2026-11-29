@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b285-1302">
+</style></head><body data-build="b286-1304">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b285-1302';
+var BUILD='b286-1304';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b285-1302</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b286-1304</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b285-1302',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b286-1304',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -2977,7 +2977,7 @@ function toast(a,b){if(window.nzToast)window.nzToast(a+'<small>'+b+'</small>')}
 function pick(text){var cards=[].slice.call(D.querySelectorAll('.shpc[data-id]'));var h='<div class="bx"><h4>Which project is this for?</h4><p>Your words go into that project\'s chat box. You tap send.</p>';cards.forEach(function(c){var n=(c.querySelector('b')||{}).textContent||'Project';h+='<button data-id="'+c.dataset.id+'" data-n="'+n.replace(/"/g,'')+'">'+n+'</button>'});h+='<button data-id="new" data-n="my business">Start something new</button><button class="cn" data-id="x">Cancel</button></div>';K.innerHTML=h;K.dataset.t=text;K.classList.add('on')}
 function put(id,name){var text=K.dataset.t.replace('{p}',name);K.classList.remove('on');P.classList.remove('on');
  if(id==='new'){var t=D.querySelector('#typer');if(t){t.value=text;t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()}toast('PROMPT READY','It is in the box on Home. Tap the arrow to start. Preview: nothing is made yet.');return}
- var c=D.querySelector('.shpc[data-id="'+id+'"]');if(c)c.click();var n=0;var iv=setInterval(function(){n++;var ta=[].slice.call(D.querySelectorAll('textarea')).filter(function(x){return x.offsetParent!==null&&x.id!=='typer'})[0];if(ta||n>20){clearInterval(iv);if(ta){ta.value=text;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();toast('PROMPT READY','It is in the chat box of '+name+'. Tap send. Preview: nothing is made or charged yet.')}}},250)}
+ var c=D.querySelector('.shpc[data-id="'+id+'"]');if(c)c.click();var n=0;var iv=setInterval(function(){n++;var ta=[].slice.call(D.querySelectorAll('textarea')).filter(function(x){return x.offsetParent!==null})[0];if(ta||n>20){clearInterval(iv);if(ta){ta.value=text;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();toast('PROMPT READY','It is in the chat box of '+name+'. Tap send. Preview: nothing is made or charged yet.')}}},250)}
 window.addEventListener('click',function(e){var t=e.target;
  var g=t.closest&&t.closest('.nzgc button');if(g){e.stopImmediatePropagation();e.preventDefault();var k=g.dataset.g;D.querySelectorAll('.nzgc button').forEach(function(b){b.classList.toggle('on',b===g&&P.dataset.k!==k)});if(k==='app'){P.classList.remove('on');var ty=D.querySelector('#typer');if(ty){ty.focus()}return}if(P.classList.contains('on')&&P.dataset.k===k){P.classList.remove('on');g.classList.remove('on');return}panel(k,g.parentElement);return}
  var it=t.closest&&t.closest('#nzgp .it');if(it){e.stopImmediatePropagation();e.preventDefault();var L=P.dataset.k==='img'?IMG:VID;pick(L[+it.dataset.i][2]);return}
