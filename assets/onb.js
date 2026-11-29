@@ -182,4 +182,5 @@ window.nzobStart=start;
 function eligible(){var t=document.getElementById('typer');if(!t||!t.offsetWidth)return null;if(L.getItem('nz_live'))return null;var v=t.value.trim();return v.length>=3?v:null}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sendb');if(!b)return;var v=eligible();if(!v)return;e.stopImmediatePropagation();e.preventDefault();var t=document.getElementById('typer');t.value='';start(v)},true);
 document.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.shiftKey||!e.target||e.target.id!=='typer')return;var v=eligible();if(!v)return;e.stopImmediatePropagation();e.preventDefault();e.target.value='';start(v)},true);
+document.addEventListener('click',function(e){var o=document.getElementById('nzcn');if(!o||e.target!==o||!o.classList.contains('on')||e.clientX>260||e.__fw)return;var x=e.clientX,y=e.clientY;e.stopImmediatePropagation();e.preventDefault();o.classList.remove('on');setTimeout(function(){var t=document.elementFromPoint(x,y);if(t&&t!==o){var ev=new MouseEvent('click',{bubbles:true,clientX:x,clientY:y});ev.__fw=1;t.dispatchEvent(ev)}},60)},true);
 })();
