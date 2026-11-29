@@ -38,7 +38,7 @@ function cat(t){for(var i=0;i<ORDER.length;i++)if(CATS[ORDER[i]].re.test(t))retu
 function cap(s){return s.replace(/\b\w/g,function(c){return c.toUpperCase()})}
 function bname(idea,c){var m=idea.match(/(?:called|named)\s+([A-Za-z][\w'& -]{2,28}?)(?:[.,;]|$|\s+(?:and|for|that|in)\b)/i);if(m)return cap(m[1].trim());
  if(/^https?:\/\//i.test(idea.trim())){try{var h=new URL(idea.trim()).hostname.replace(/^www\./,'').split('.')[0];return cap(h.replace(/[-_]/g,' '))}catch(e){}}
- var stop=/^(sell|selling|open|opening|start|starting|make|making|build|run|running|launch|a|an|the|my|our|for|to|and|of|in|on|with|eid|ramadan|new|small|home|halal|business|online|i|want|would|like|service|shop|store|from)$/i;
+ var stop=/^(sell|selling|open|opening|start|starting|make|making|build|run|running|launch|a|an|the|my|our|for|to|and|of|in|on|with|eid|ramadan|new|small|home|halal|business|online|i|want|would|like|service|services|shop|store|from|teach|teaching|learn|learning|classes|class|lessons|lesson|tutor|tutoring|course|courses|create|help|provide|offer|sell|that|will|can|get|buy)$/i;
  var w=idea.replace(/[^A-Za-z ]/g,' ').split(/\s+/).filter(function(x){return x.length>2&&!stop.test(x)}).slice(0,1);
  var core=w.length?cap(w[0]):'';var nm=core?'Barakah '+core:'Barakah';return core&&c.word&&!new RegExp(core,'i').test(c.word)&&c.word!=='Co.'?nm:(nm+' '+c.word).replace(/\s+/g,' ')}
 function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
