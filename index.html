@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b135-0250">
+</style></head><body data-build="b136-0300">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b135-0250';
+var BUILD='b136-0300';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b135-0250</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b136-0300</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b135-0250',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b136-0300',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -862,84 +862,7 @@ async function adPng(){var ad=(A2()||{}).ad||{};var c=document.createElement('ca
  return new Promise(function(r){c.toBlob(r,'image/png')})}
 /* ---------- real documents / site (openable files) ---------- */
 function docHtml(title,sub,blocks){var k=cols();var logo=(S.logos&&S.logos[selLogo])?'<img src="'+S.logos[selLogo]+'" style="height:64px;border-radius:12px;background:#fff">':'';
- return '<!doctype html><html><head><meta charset="utf-8"><title>'+esc(title)+' - '+esc(cname())+'</title><style>@page{size:A4;margin:16mm}body{font:15px/1.6 Georgia,serif;color:#241a3a;margin:0}.cv{background:'+k[0]+';color:#fff;padding:36px 40px}.cv h1{margin:14px 0 4px;font-size:34px}.cv p{margin:0;opacity:.85}main{padding:24px 40px}h2{color:'+k[0]+';border-bottom:2px solid '+k[1]+';padding-bottom:4px;margin-top:26px}li{margin:6px 0}.n{font:12px Arial;color:#776;border-top:1px solid #ddd;margin-top:30px;padding-top:10px}</style></head><body><div class="cv">'+logo+'<h1>'+esc(title)+'</h1><p>'+esc(cname())+' &middot; '+esc(sub)+'</p></div><main>'+blocks+'<div class="n">Written by AI from the idea you typed. Check facts and prices yourself before relying on them. Made '+new Date().toLocaleDateString('en-GB')+'.</div></main><style id="litecss">
-#shs{background:#f5f2fa!important;border-right:1px solid #e6e0f2!important;color:#1a1030!important}
-#shs,#shs *{color:#1a1030}
-#shs [class*="lbl"],#shs .g2,#shs small{color:#7b7194!important}
-#shs button,#shs div[role=button]{color:#1a1030!important}
-#shs .on,#shs [aria-current],#shs #shhome{background:#e9e4f3!important}
-#shs #acb,#shs #acb *{color:#1a1030!important}
-html.shl.shp .b .main{background:#fff!important;border:1px solid #ddd5ee!important;box-shadow:0 1px 3px rgba(30,10,80,.08)!important}
-html.shl.shp .b .main #typer,html.shl.shp .b .main #typer *{color:#1a1030!important}
-html.shl.shp .b .main #plus,html.shl.shp .b .main button{color:#1a1030!important}
-</style>
-<style id="thcss">
-html.shl.shp .shth{margin:8px 0 12px}
-html.shl.shp .shth>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font:400 14px/21px Inter;color:#7b7194}
-html.shl.shp .shth>button i{font-style:normal;transition:transform .15s}
-html.shl.shp .shth.c>button i{transform:rotate(-90deg)}
-html.shl.shp .shth.c .shts{display:none}
-html.shl.shp .shts{margin:8px 0 0 7px;border-left:1px solid #ddd5ee;padding-left:16px}
-html.shl.shp .shts h4{margin:0 0 4px;font:600 14px/21px Inter;color:#1a1030}
-html.shl.shp .shts p{margin:0 0 14px;font:400 14px/21px Inter;color:#4a4360}
-html.shl.shp .shts em{display:block;font:400 12px/18px Inter;color:#7b7194;font-style:normal;margin-top:-8px;margin-bottom:12px}
-</style>
-<script id="thjs">
-(function(){var T=[[/^Got your idea/i,'Reading your idea','I am reading what you wrote so I understand what you want to build and who it is for.'],[/^Read your idea/i,'Understanding your business',null],[/^Suggested/i,'Choosing products and prices',null],[/^Drafted/i,'Writing your first posts',null],[/^Drew/i,'Drawing logo options',null]];
-var busy=false;function run(){if(busy)return;var cm=document.getElementById('shcm');if(!cm||!document.documentElement.classList.contains('shp'))return;
-var els=[].filter.call(cm.children,function(e){return e.classList.contains('shbu')&&!e.classList.contains('u')&&!e.classList.contains('bad')&&!e.dataset.th});
-if(!els.length||cm.querySelector('.shth'))return;busy=true;
-var wrap=document.createElement('div');wrap.className='shth';var n=els.length;
-var hd=document.createElement('button');hd.innerHTML='<i>\u25be</i><span>Worked on your idea \u00b7 '+n+' step'+(n>1?'s':'')+'</span>';
-var st=document.createElement('div');st.className='shts';
-els.forEach(function(e){var tx=e.textContent.replace(/^\s*Noor|^[A-Za-z]+ \u00b7 [0-9:]+/,'').trim();var ti='Working on it',p=tx;T.forEach(function(r){if(r[0].test(tx))ti=r[1]});if(ti==='Working on it')ti=tx.split(' ').slice(0,4).join(' ');
-st.insertAdjacentHTML('beforeend','<h4></h4><p></p>');var h=st.querySelectorAll('h4'),pp=st.querySelectorAll('p');h[h.length-1].textContent=ti;pp[pp.length-1].textContent=p;e.dataset.th=1;e.style.display='none'});
-wrap.appendChild(hd);wrap.appendChild(st);cm.insertBefore(wrap,els[0]);hd.onclick=function(){wrap.classList.toggle('c')};if(!document.querySelector('.shbu .shdots'))wrap.classList.add('c');busy=false}
-new MutationObserver(function(){setTimeout(run,0)}).observe(document.body,{childList:true,subtree:true});setInterval(run,1200)})();
-</script>
-<style id="th2css">
-html.shl.shp .shts h4{font:480 16px/24px Inter!important;position:relative}
-html.shl.shp .shts p{font:400 16px/25.6px Inter!important;margin:0 0 20px!important}
-html.shl.shp .shts{padding-left:20px!important;margin-left:9px!important}
-html.shl.shp .shts h4:first-child:before{content:"";position:absolute;left:-36px;top:3px;width:14px;height:17px;background:#f5f2fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b7194' stroke-width='2'%3E%3Cpath d='M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.800 1-2.300A7 7 0 0 0 12 2z'/%3E%3C/svg%3E") center/14px no-repeat}
-.nzrx{display:flex;gap:4px;margin:6px 0 14px;position:relative}
-.nzrx button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#7b7194}
-.nzrx button:hover{background:#ece7f5}
-.nzrx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#nzmn{position:fixed;display:none;width:260px;box-sizing:border-box;background:#fff;border:1px solid #e6e0f2;border-radius:12px;padding:6px;z-index:95;box-shadow:0 18px 40px -12px rgba(30,10,80,.35);font:400 14px/21px Inter}
-#nzmn.on{display:block}#nzmn div{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;color:#1a1030}
-#nzmn .cl{cursor:pointer}#nzmn .cl:hover{background:#f3effa}#nzmn hr{border:0;border-top:1px solid #ece7f5;margin:4px 0}
-#nzmn b{font:480 12px/18px Inter;background:#e7e0f7;color:#3b1f7a;border-radius:99px;padding:1px 10px}
-#nzdn{position:fixed;display:none;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #ddd5ee;box-shadow:0 2px 8px rgba(30,10,80,.15);z-index:60;cursor:pointer;place-items:center;color:#1a1030;font-size:16px}
-#nzdn.on{display:grid}
-</style>
-<script id="th2js">
-(function(){var cl='<div class="cl" id="nzcp">Copy message link<span>\u29c9</span></div><hr><div>Time taken<span id="nzt">a few seconds</span></div><div>Cost<b>Free preview</b></div>';
-var m=document.createElement('div');m.id='nzmn';m.innerHTML=cl;document.body.appendChild(m);
-var d=document.createElement('button');d.id='nzdn';d.textContent='\u2193';d.title='Scroll down';document.body.appendChild(d);
-var I={u:'<path d="M7 11v9H4v-9zM7 11l4-8c1.500 0 2.500 1 2.500 2.500L13 9h6a2 2 0 0 1 2 2.300l-1 6A2 2 0 0 1 18 19H7"/>',dn:'<path d="M7 13V4H4v9zM7 13l4 8c1.500 0 2.500-1 2.500-2.500L13 15h6a2 2 0 0 0 2-2.300l-1-6A2 2 0 0 0 18 5H7"/>',c:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',m:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
-function btn(k,t){return '<button data-k="'+k+'" title="'+t+'"><svg viewBox="0 0 24 24">'+I[k]+'</svg></button>'}
-function run(){var cm=document.getElementById('shcm');if(!cm||!document.documentElement.classList.contains('shp')){d.classList.remove('on');return}
-[].forEach.call(cm.querySelectorAll('.shbu:not(.u):not([data-th])'),function(e){if(e.nextElementSibling&&e.nextElementSibling.classList.contains('nzrx'))return;var r=document.createElement('div');r.className='nzrx';r.innerHTML=btn('u','Good')+btn('dn','Not good')+btn('c','Copy')+btn('m','More');e.after(r)});
-var sc=cm.scrollHeight-cm.scrollTop-cm.clientHeight>40;var b=cm.getBoundingClientRect();d.style.left=(b.left+b.width/2-16)+'px';d.style.top=(b.bottom-44)+'px';d.classList.toggle('on',sc)}
-d.onclick=function(){var cm=document.getElementById('shcm');if(cm)cm.scrollTo({top:cm.scrollHeight,behavior:'smooth'})};
-document.addEventListener('click',function(e){var b=e.target.closest('.nzrx button');if(!b){if(!e.target.closest('#nzmn'))m.classList.remove('on');return}
-var k=b.dataset.k;if(k==='m'){var r=b.getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=(r.bottom+6)+'px';m.classList.toggle('on')}else if(k==='c'){var t=b.parentNode.previousElementSibling;if(t&&navigator.clipboard)navigator.clipboard.writeText(t.textContent).catch(function(){});if(window.nzToast)window.nzToast('Copied')}else if(window.nzToast)window.nzToast('PREVIEW ONLY<small>Feedback is not saved yet.</small>')});
-document.getElementById('nzcp').onclick=function(){if(window.nzToast)window.nzToast('PREVIEW ONLY<small>Message links are not built yet.</small>');m.classList.remove('on')};
-setInterval(run,800)})();
-</script>
-<style id="th3css">
-.nzch{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
-.nzch button{all:unset;cursor:pointer;box-sizing:border-box;height:36px;padding:0 16px;border-radius:99px;border:1px solid #ddd5ee;background:linear-gradient(#fff,#f7f4fb);font:400 14px/34px Inter;color:#1a1030}
-.nzch button:hover{background:#efeaf8}
-</style>
-<script id="th3js">
-(function(){var C=['Write a post for Friday','Make a new logo','Check my prices'];
-setInterval(function(){var cm=document.getElementById('shcm');if(!cm||!document.documentElement.classList.contains('shp'))return;
-if(cm.querySelector('.shdots')||cm.querySelector('.nzch'))return;if(!cm.querySelector('.shvc'))return;
-var d=document.createElement('div');d.className='nzch';C.forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){var ty=document.getElementById('typer');if(ty){ty.focus();if('value' in ty)ty.value=t;else ty.textContent=t;ty.dispatchEvent(new Event('input',{bubbles:true}))}};d.appendChild(b)});cm.appendChild(d)},1000)})();
-</script>
-</body></html>'}
+ return '<!doctype html><html><head><meta charset="utf-8"><title>'+esc(title)+' - '+esc(cname())+'</title><style>@page{size:A4;margin:16mm}body{font:15px/1.6 Georgia,serif;color:#241a3a;margin:0}.cv{background:'+k[0]+';color:#fff;padding:36px 40px}.cv h1{margin:14px 0 4px;font-size:34px}.cv p{margin:0;opacity:.85}main{padding:24px 40px}h2{color:'+k[0]+';border-bottom:2px solid '+k[1]+';padding-bottom:4px;margin-top:26px}li{margin:6px 0}.n{font:12px Arial;color:#776;border-top:1px solid #ddd;margin-top:30px;padding-top:10px}</style></head><body><div class="cv">'+logo+'<h1>'+esc(title)+'</h1><p>'+esc(cname())+' &middot; '+esc(sub)+'</p></div><main>'+blocks+'<div class="n">Written by AI from the idea you typed. Check facts and prices yourself before relying on them. Made '+new Date().toLocaleDateString('en-GB')+'.</div></main></body></html>'}
 function notesDoc(){var a=A2()||{},r=S.read||{};return docHtml('Market notes','competitors and first customer','<h2>Your idea</h2><p>'+esc(r.offer||S.idea)+'</p><h2>Who else serves this audience</h2><p>'+esc(a.competitor_analysis||'')+'</p><h2>Your ideal first customer</h2><p>'+esc(a.audience_profile||'')+'</p><h2>How this was made</h2><p>AI-written from general knowledge. Not checked against live websites or sales data.</p>')}
 function planDoc(){var a=A1()||{},b=A2()||{};var ph=(a.plan_phases||[]).map(function(p){return '<li><b>'+esc(p.title)+'.</b> '+esc(p.detail)+'</li>'}).join('');var wk=(b.weekly_plan||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');return docHtml('90-day plan','from the idea you typed','<h2>The 90-day aim</h2><p>'+esc(a.plan_summary||'')+'</p><h2>Three phases</h2><ul>'+ph+'</ul><h2>Week one, day by day</h2><ul>'+wk+'</ul>')}
 function siteHtml(){var a=A1()||{},r=S.read||{},k=cols();var P=k[0],AC=k[1]||'#d9b25f',BG='#fbf7ee';var N=cname();
@@ -1978,4 +1901,81 @@ document.addEventListener('click',function(e){if(!e.target.closest('#pjpg'))pg.c
 document.addEventListener('click',function(e){var b=e.target.closest('.shvc button');if(!b)return;if(b.dataset.vp){var t=document.querySelector('#pjtop .tabs button[data-t=p]');if(t)t.click()}else if(window.nzToast)window.nzToast('PREVIEW ONLY<small>Version details are not built yet.</small>')});
 })();</script>
 <script id="updjs">(function(){var BV0=(document.documentElement.innerHTML.match(/BUILD='([^']*)'/)||[])[1];function ck(){fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.b||j.b===BV0||document.getElementById('nzupd'))return;var d=document.createElement('div');d.id='nzupd';d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:999;background:#1a0d3a;color:#fff;font:480 14px/21px Inter,system-ui,sans-serif;padding:10px 16px;border-radius:99px;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)';d.textContent='A new version is ready. Tap to refresh.';d.onclick=function(){location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)};document.body.appendChild(d)}).catch(function(){})}setInterval(ck,45000);setTimeout(ck,5000)})();</script>
+<style id="litecss">
+#shs{background:#f5f2fa!important;border-right:1px solid #e6e0f2!important;color:#1a1030!important}
+#shs,#shs *{color:#1a1030}
+#shs [class*="lbl"],#shs .g2,#shs small{color:#7b7194!important}
+#shs button,#shs div[role=button]{color:#1a1030!important}
+#shs .on,#shs [aria-current],#shs #shhome{background:#e9e4f3!important}
+#shs #acb,#shs #acb *{color:#1a1030!important}
+html.shl.shp .b .main{background:#fff!important;border:1px solid #ddd5ee!important;box-shadow:0 1px 3px rgba(30,10,80,.08)!important}
+html.shl.shp .b .main #typer,html.shl.shp .b .main #typer *{color:#1a1030!important}
+html.shl.shp .b .main #plus,html.shl.shp .b .main button{color:#1a1030!important}
+</style>
+<style id="thcss">
+html.shl.shp .shth{margin:8px 0 12px}
+html.shl.shp .shth>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font:400 14px/21px Inter;color:#7b7194}
+html.shl.shp .shth>button i{font-style:normal;transition:transform .15s}
+html.shl.shp .shth.c>button i{transform:rotate(-90deg)}
+html.shl.shp .shth.c .shts{display:none}
+html.shl.shp .shts{margin:8px 0 0 7px;border-left:1px solid #ddd5ee;padding-left:16px}
+html.shl.shp .shts h4{margin:0 0 4px;font:600 14px/21px Inter;color:#1a1030}
+html.shl.shp .shts p{margin:0 0 14px;font:400 14px/21px Inter;color:#4a4360}
+html.shl.shp .shts em{display:block;font:400 12px/18px Inter;color:#7b7194;font-style:normal;margin-top:-8px;margin-bottom:12px}
+</style>
+<script id="thjs">
+(function(){var T=[[/^Got your idea/i,'Reading your idea','I am reading what you wrote so I understand what you want to build and who it is for.'],[/^Read your idea/i,'Understanding your business',null],[/^Suggested/i,'Choosing products and prices',null],[/^Drafted/i,'Writing your first posts',null],[/^Drew/i,'Drawing logo options',null]];
+var busy=false;function run(){if(busy)return;var cm=document.getElementById('shcm');if(!cm||!document.documentElement.classList.contains('shp'))return;
+var els=[].filter.call(cm.children,function(e){return e.classList.contains('shbu')&&!e.classList.contains('u')&&!e.classList.contains('bad')&&!e.dataset.th});
+if(!els.length||cm.querySelector('.shth'))return;busy=true;
+var wrap=document.createElement('div');wrap.className='shth';var n=els.length;
+var hd=document.createElement('button');hd.innerHTML='<i>\u25be</i><span>Worked on your idea \u00b7 '+n+' step'+(n>1?'s':'')+'</span>';
+var st=document.createElement('div');st.className='shts';
+els.forEach(function(e){var tx=e.textContent.replace(/^\s*Noor|^[A-Za-z]+ \u00b7 [0-9:]+/,'').trim();var ti='Working on it',p=tx;T.forEach(function(r){if(r[0].test(tx))ti=r[1]});if(ti==='Working on it')ti=tx.split(' ').slice(0,4).join(' ');
+st.insertAdjacentHTML('beforeend','<h4></h4><p></p>');var h=st.querySelectorAll('h4'),pp=st.querySelectorAll('p');h[h.length-1].textContent=ti;pp[pp.length-1].textContent=p;e.dataset.th=1;e.style.display='none'});
+wrap.appendChild(hd);wrap.appendChild(st);cm.insertBefore(wrap,els[0]);hd.onclick=function(){wrap.classList.toggle('c')};if(!document.querySelector('.shbu .shdots'))wrap.classList.add('c');busy=false}
+new MutationObserver(function(){setTimeout(run,0)}).observe(document.body,{childList:true,subtree:true});setInterval(run,1200)})();
+</script>
+<style id="th2css">
+html.shl.shp .shts h4{font:480 16px/24px Inter!important;position:relative}
+html.shl.shp .shts p{font:400 16px/25.6px Inter!important;margin:0 0 20px!important}
+html.shl.shp .shts{padding-left:20px!important;margin-left:9px!important}
+html.shl.shp .shts h4:first-child:before{content:"";position:absolute;left:-36px;top:3px;width:14px;height:17px;background:#f5f2fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b7194' stroke-width='2'%3E%3Cpath d='M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.800 1-2.300A7 7 0 0 0 12 2z'/%3E%3C/svg%3E") center/14px no-repeat}
+.nzrx{display:flex;gap:4px;margin:6px 0 14px;position:relative}
+.nzrx button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#7b7194}
+.nzrx button:hover{background:#ece7f5}
+.nzrx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nzmn{position:fixed;display:none;width:260px;box-sizing:border-box;background:#fff;border:1px solid #e6e0f2;border-radius:12px;padding:6px;z-index:95;box-shadow:0 18px 40px -12px rgba(30,10,80,.35);font:400 14px/21px Inter}
+#nzmn.on{display:block}#nzmn div{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;color:#1a1030}
+#nzmn .cl{cursor:pointer}#nzmn .cl:hover{background:#f3effa}#nzmn hr{border:0;border-top:1px solid #ece7f5;margin:4px 0}
+#nzmn b{font:480 12px/18px Inter;background:#e7e0f7;color:#3b1f7a;border-radius:99px;padding:1px 10px}
+#nzdn{position:fixed;display:none;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #ddd5ee;box-shadow:0 2px 8px rgba(30,10,80,.15);z-index:60;cursor:pointer;place-items:center;color:#1a1030;font-size:16px}
+#nzdn.on{display:grid}
+</style>
+<script id="th2js">
+(function(){var cl='<div class="cl" id="nzcp">Copy message link<span>\u29c9</span></div><hr><div>Time taken<span id="nzt">a few seconds</span></div><div>Cost<b>Free preview</b></div>';
+var m=document.createElement('div');m.id='nzmn';m.innerHTML=cl;document.body.appendChild(m);
+var d=document.createElement('button');d.id='nzdn';d.textContent='\u2193';d.title='Scroll down';document.body.appendChild(d);
+var I={u:'<path d="M7 11v9H4v-9zM7 11l4-8c1.500 0 2.500 1 2.500 2.500L13 9h6a2 2 0 0 1 2 2.300l-1 6A2 2 0 0 1 18 19H7"/>',dn:'<path d="M7 13V4H4v9zM7 13l4 8c1.500 0 2.500-1 2.500-2.500L13 15h6a2 2 0 0 0 2-2.300l-1-6A2 2 0 0 0 18 5H7"/>',c:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',m:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
+function btn(k,t){return '<button data-k="'+k+'" title="'+t+'"><svg viewBox="0 0 24 24">'+I[k]+'</svg></button>'}
+function run(){var cm=document.getElementById('shcm');if(!cm||!document.documentElement.classList.contains('shp')){d.classList.remove('on');return}
+[].forEach.call(cm.querySelectorAll('.shbu:not(.u):not([data-th])'),function(e){if(e.nextElementSibling&&e.nextElementSibling.classList.contains('nzrx'))return;var r=document.createElement('div');r.className='nzrx';r.innerHTML=btn('u','Good')+btn('dn','Not good')+btn('c','Copy')+btn('m','More');e.after(r)});
+var sc=cm.scrollHeight-cm.scrollTop-cm.clientHeight>40;var b=cm.getBoundingClientRect();d.style.left=(b.left+b.width/2-16)+'px';d.style.top=(b.bottom-44)+'px';d.classList.toggle('on',sc)}
+d.onclick=function(){var cm=document.getElementById('shcm');if(cm)cm.scrollTo({top:cm.scrollHeight,behavior:'smooth'})};
+document.addEventListener('click',function(e){var b=e.target.closest('.nzrx button');if(!b){if(!e.target.closest('#nzmn'))m.classList.remove('on');return}
+var k=b.dataset.k;if(k==='m'){var r=b.getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=(r.bottom+6)+'px';m.classList.toggle('on')}else if(k==='c'){var t=b.parentNode.previousElementSibling;if(t&&navigator.clipboard)navigator.clipboard.writeText(t.textContent).catch(function(){});if(window.nzToast)window.nzToast('Copied')}else if(window.nzToast)window.nzToast('PREVIEW ONLY<small>Feedback is not saved yet.</small>')});
+document.getElementById('nzcp').onclick=function(){if(window.nzToast)window.nzToast('PREVIEW ONLY<small>Message links are not built yet.</small>');m.classList.remove('on')};
+setInterval(run,800)})();
+</script>
+<style id="th3css">
+.nzch{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.nzch button{all:unset;cursor:pointer;box-sizing:border-box;height:36px;padding:0 16px;border-radius:99px;border:1px solid #ddd5ee;background:linear-gradient(#fff,#f7f4fb);font:400 14px/34px Inter;color:#1a1030}
+.nzch button:hover{background:#efeaf8}
+</style>
+<script id="th3js">
+(function(){var C=['Write a post for Friday','Make a new logo','Check my prices'];
+setInterval(function(){var cm=document.getElementById('shcm');if(!cm||!document.documentElement.classList.contains('shp'))return;
+if(cm.querySelector('.shdots')||cm.querySelector('.nzch'))return;if(!cm.querySelector('.shvc'))return;
+var d=document.createElement('div');d.className='nzch';C.forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){var ty=document.getElementById('typer');if(ty){ty.focus();if('value' in ty)ty.value=t;else ty.textContent=t;ty.dispatchEvent(new Event('input',{bubbles:true}))}};d.appendChild(b)});cm.appendChild(d)},1000)})();
+</script>
 </body></html>
