@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b132-0220">
+</style></head><body data-build="b133-0230">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b132-0220';
+var BUILD='b133-0230';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b132-0220</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b133-0230</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b132-0220',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b133-0230',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -873,6 +873,30 @@ html.shl.shp .b .main{background:#fff!important;border:1px solid #ddd5ee!importa
 html.shl.shp .b .main #typer,html.shl.shp .b .main #typer *{color:#1a1030!important}
 html.shl.shp .b .main #plus,html.shl.shp .b .main button{color:#1a1030!important}
 </style>
+<style id="thcss">
+html.shl.shp .shth{margin:8px 0 12px}
+html.shl.shp .shth>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font:400 14px/21px Inter;color:#7b7194}
+html.shl.shp .shth>button i{font-style:normal;transition:transform .15s}
+html.shl.shp .shth.c>button i{transform:rotate(-90deg)}
+html.shl.shp .shth.c .shts{display:none}
+html.shl.shp .shts{margin:8px 0 0 7px;border-left:1px solid #ddd5ee;padding-left:16px}
+html.shl.shp .shts h4{margin:0 0 4px;font:600 14px/21px Inter;color:#1a1030}
+html.shl.shp .shts p{margin:0 0 14px;font:400 14px/21px Inter;color:#4a4360}
+html.shl.shp .shts em{display:block;font:400 12px/18px Inter;color:#7b7194;font-style:normal;margin-top:-8px;margin-bottom:12px}
+</style>
+<script id="thjs">
+(function(){var T=[[/^Got your idea/i,'Reading your idea','I am reading what you wrote so I understand what you want to build and who it is for.'],[/^Read your idea/i,'Understanding your business',null],[/^Suggested/i,'Choosing products and prices',null],[/^Drafted/i,'Writing your first posts',null],[/^Drew/i,'Drawing logo options',null]];
+var busy=false;function run(){if(busy)return;var cm=document.getElementById('shcm');if(!cm||!document.documentElement.classList.contains('shp'))return;
+var els=[].filter.call(cm.children,function(e){return e.classList.contains('shbu')&&!e.classList.contains('u')&&!e.classList.contains('bad')&&!e.dataset.th});
+if(!els.length||cm.querySelector('.shth'))return;busy=true;
+var wrap=document.createElement('div');wrap.className='shth';var n=els.length;
+var hd=document.createElement('button');hd.innerHTML='<i>\u25be</i><span>Worked on your idea \u00b7 '+n+' step'+(n>1?'s':'')+'</span>';
+var st=document.createElement('div');st.className='shts';
+els.forEach(function(e){var tx=e.textContent.replace(/^\s*Noor|^[A-Za-z]+ \u00b7 [0-9:]+/,'').trim();var ti='Working on it',p=tx;T.forEach(function(r){if(r[0].test(tx))ti=r[1]});if(ti==='Working on it')ti=tx.split(' ').slice(0,4).join(' ');
+st.insertAdjacentHTML('beforeend','<h4></h4><p></p>');var h=st.querySelectorAll('h4'),pp=st.querySelectorAll('p');h[h.length-1].textContent=ti;pp[pp.length-1].textContent=p;e.dataset.th=1;e.style.display='none'});
+wrap.appendChild(hd);wrap.appendChild(st);cm.insertBefore(wrap,els[0]);hd.onclick=function(){wrap.classList.toggle('c')};if(!document.querySelector('.shbu .shdots'))wrap.classList.add('c');busy=false}
+new MutationObserver(function(){setTimeout(run,0)}).observe(document.body,{childList:true,subtree:true});setInterval(run,1200)})();
+</script>
 </body></html>'}
 function notesDoc(){var a=A2()||{},r=S.read||{};return docHtml('Market notes','competitors and first customer','<h2>Your idea</h2><p>'+esc(r.offer||S.idea)+'</p><h2>Who else serves this audience</h2><p>'+esc(a.competitor_analysis||'')+'</p><h2>Your ideal first customer</h2><p>'+esc(a.audience_profile||'')+'</p><h2>How this was made</h2><p>AI-written from general knowledge. Not checked against live websites or sales data.</p>')}
 function planDoc(){var a=A1()||{},b=A2()||{};var ph=(a.plan_phases||[]).map(function(p){return '<li><b>'+esc(p.title)+'.</b> '+esc(p.detail)+'</li>'}).join('');var wk=(b.weekly_plan||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');return docHtml('90-day plan','from the idea you typed','<h2>The 90-day aim</h2><p>'+esc(a.plan_summary||'')+'</p><h2>Three phases</h2><ul>'+ph+'</ul><h2>Week one, day by day</h2><ul>'+wk+'</ul>')}
