@@ -2272,7 +2272,7 @@ Steps:function(a,r){return'<ol class="oL">'+list(a[0],r).map(function(x){return'
 Checklist:function(a,r){return'<ul class="oX">'+list(a[0],r).map(function(x){return'<li><span class="oB"></span>'+E(x)+'</li>'}).join('')+'</ul>'},
 Table:function(a,r){var h=list(a[0],r),rows=(a[1]&&a[1].t==='a'?a[1].v:[]).map(function(x){return list(x,r)});return'<table class="oY"><tr>'+h.map(function(x){return'<th>'+E(x)+'</th>'}).join('')+'</tr>'+rows.map(function(x){return'<tr>'+x.map(function(y){return'<td>'+E(y)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'},
 Buttons:function(a,r){return'<div class="oR">'+kids(a[0],r)+'</div>'},
-Button:function(a,r){var ac=a[1]&&a[1].t==='c'?a[1]:null,fn='',arg='';if(ac&&ac.n==='Action'&&ac.a[0]&&ac.a[0].t==='a'){var f=ac.a[0].v[0];if(f&&f.t==='c'){fn=f.n;arg=val(f.a[0],r)}}
+Button:function(a,r){var ac=a[1]&&a[1].t==='c'?a[1]:null,fn='',arg='';if(ac&&ac.n==='Action'&&ac.a[0]&&ac.a[0].t==='a'){var f=ac.a[0].v[0];if(f&&f.t==='c'){fn=f.n.replace(/^@/,'');arg=val(f.a[0],r)}}
 return'<button class="oN" data-fn="'+E(fn)+'" data-arg="'+E(arg)+'">'+E(val(a[0],r))+'</button>'}};
 function val(x,r){if(!x)return'';if(x.t==='v')return x.v;if(x.t==='r'&&r.defs[x.n])return val(r.defs[x.n],r);return''}
 function list(x,r){if(x&&x.t==='r')x=r.defs[x.n];return x&&x.t==='a'?x.v.map(function(y){return val(y,r)}):[]}
