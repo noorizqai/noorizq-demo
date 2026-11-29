@@ -144,8 +144,15 @@ var F=[];function addF(n,b){F=F.filter(function(x){return x[0]!==n});F.push([n,b
 async function run(idea,nov){
  state={};F=[];B=build(idea,nov);you(idea);await sleep(500);
  var link=/^https?:\/\//i.test(idea.trim());
- noor(link?'Got your link. In this preview I can\'t read live websites yet, so I am using the name in the link. I am building your starter kit now.':'Got it. I am building your starter kit now. It takes about a minute. You can download everything.');
- var s=stat('Reading your idea with AI');var okR=await aiRead(B,idea);s.ok(okR?'Read your idea (AI)':'AI is busy, so I used my templates for this part');
+ noor(link?'Got your link. I am reading your website now. If I can\'t read it, I will ask you for one sentence instead.':'Got it. I am building your starter kit now. It takes about a minute. You can download everything.');
+ var s=stat(link?'Reading your website with AI':'Reading your idea with AI');var okR=await aiRead(B,idea);
+ if(link){var rd=B.rd||{};
+  if(!okR||rd.fallback||!rd.company){s.ok('I could not read that website');noor((rd.reply&&clean(rd.reply))||'I could not read that website. Some sites only load with JavaScript. Tell me in one sentence what you sell and who to, and I will build from that.');state.wait=1;var ib=root&&root.querySelector('.in');if(ib)ib.style.display='';return}
+  var keep=B.rd,who=B.who;B=build(clean(rd.offer||rd.company),false);B.rd=keep;B.ai=true;if(who)B.who=who;B.name=clean(rd.company).slice(0,40)||B.name;
+  s.ok('Read your website (AI): '+B.name);
+  var fx=(rd.facts||[]).map(function(f){return '<li>'+esc(clean(f))+'</li>'}).join('');
+  card({t:'What I read on your website',m:'AI read your pages. Check it is right. Nothing was changed on your site.',h:'<ul style="margin:8px 0 0 18px;padding:0;font-size:14px;line-height:1.6">'+fx+'</ul>'+(rd.colours&&rd.colours.length?'<p style="font-size:13px;margin:8px 0 0">Colours I saw: '+esc(rd.colours.slice(0,4).join(', '))+'</p>':'')});
+ }else{s.ok(okR?'Read your idea (AI)':'AI is busy, so I used my templates for this part')}
  s=stat('Choosing a name, prices and plan');var ok1=okR&&await aiS1(B,nov);await sleep(300);s.ok(ok1?'Name, prices and plan written by AI. Working name: '+B.name:'Working name: '+B.name+' (template)');
  s=stat('Writing your posts, ad and research');var ok2=ok1&&await aiS2(B);await sleep(300);s.ok(ok2?'Posts, ad and research written by AI':'Used templates for posts, ad and research');
  var AIT=ok2?'AI-written':(ok1?'Part AI':'Template');state.ai=[okR,ok1,ok2];
@@ -202,7 +209,7 @@ function start(idea){if(root)return;var st=el('style',{id:'nzobcss'},css);docume
  root=el('div',{id:'nzob'},'<div class="bar"><div class="av" style="width:28px;height:28px;border-radius:50%;background:#2a1655;color:#d9b05a;display:grid;place-items:center;font-weight:700">N</div><b>Noor</b><span class="pv">PREVIEW: nothing is sent, published or charged</span><button id="nzobx">Close</button></div><div class="sc"><div class="col"></div></div><div class="in" style="display:none"><textarea placeholder="Give your team a job..."></textarea><button class="bt">Send</button></div>');
  document.body.appendChild(root);col=root.querySelector('.col');sc=root.querySelector('.sc');inp=root.querySelector('textarea');
  root.querySelector('#nzobx').onclick=function(){root.remove();root=null;st.remove()};
- function send(){var v=inp.value.trim();if(!v)return;inp.value='';you(v);setTimeout(function(){job(v)},500)}
+ function send(){var v=inp.value.trim();if(!v)return;inp.value='';you(v);if(state&&state.wait){state.wait=0;root.querySelector('.in').style.display='none';setTimeout(function(){run(v,false)},400);return}setTimeout(function(){job(v)},500)}
  root.querySelector('.in .bt').onclick=send;inp.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
  run(idea)}
 window.nzobStart=start;
