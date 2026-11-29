@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b223-1228">
+</style></head><body data-build="b224-1235">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b223-1228';
+var BUILD='b224-1235';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b223-1228</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b224-1235</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b223-1228',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b224-1235',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -2628,7 +2628,7 @@ function rename(orig){var n=orig||cur();if(!n)return;var shown=ren()[n]||n;var b
 var i=b.querySelector('input');function ok(){var v=i.value.trim();if(!v)return;var m=ren();m[n]=v;localStorage.setItem('nz_ren',JSON.stringify(m));md.classList.remove('on');apply();toast('Renamed to '+v)}
 b.querySelector('[data-ok]').onclick=ok;b.querySelector('[data-x]').onclick=function(){md.classList.remove('on')};i.onkeydown=function(e){if(e.key==='Enter')ok();if(e.key==='Escape')md.classList.remove('on')}}
 function hist(){var l=J('nz_live',{}).log||[];var h=l.slice().reverse().slice(0,30).map(function(x){return'<div class="hi"><b>'+esc(x.who||'Crew')+'</b> <small style="display:inline">'+esc(x.t||'')+'</small><small>'+esc(x.x||'')+'</small></div>'}).join('')||'<div class="hi">No changes yet.</div>';var b=dlg('<h3>Your changes</h3><p>Everything your crew did on this project, newest first.</p><div class="hl">'+h+'</div><div class="nt">Preview: going back to an older version is not built yet. Nothing here changes your project.</div><div class="ac"><button class="pr" data-x>Close</button></div>');b.querySelector('[data-x]').onclick=function(){md.classList.remove('on')}}
-function dup(){var n=cur();var l=localStorage.getItem('nz_live');if(!l||!n){toast('Nothing to copy yet');return}var p=J('nz_past',[]);var nm=(ren()[n]||n)+' (copy)';p.push({id:Date.now(),name:nm,S:JSON.parse(l)});localStorage.setItem('nz_past',JSON.stringify(p));toast('Copy added: '+nm+'. Reopen your project list to see it.')}
+function dup(){var n=cur();var l=localStorage.getItem('nz_live');if(!l||!n){toast('Nothing to copy yet');return}var p=J('nz_past',[]);var nm=(ren()[n]||n)+' (copy)';p.push({id:Date.now(),name:nm,S:JSON.parse(l)});localStorage.setItem('nz_past',JSON.stringify(p));toast('Copy added: '+nm);setTimeout(function(){location.reload()},1300)}
 function del(n){var b=dlg('<h3>Delete this project?</h3><p>To confirm, type <b>'+esc(n)+'</b> below.</p><input placeholder="'+esc(n)+'"><div class="nt">PREVIEW. Deleting is switched off. Pressing Delete here does nothing and nothing is ever removed.</div><div class="ac"><button data-x>Cancel</button><button class="dg" data-ok disabled>Delete</button></div>');var i=b.querySelector('input'),o=b.querySelector('[data-ok]');i.oninput=function(){o.disabled=i.value.trim()!==n};b.querySelector('[data-x]').onclick=function(){md.classList.remove('on')};o.onclick=function(){md.classList.remove('on');toast('Preview only. Nothing was deleted.')}}
 D.addEventListener('click',function(e){var b=e.target.closest('#pjnm button');if(b){var t=b.textContent.trim();var f=t==='Rename project'?rename:/^Your changes/.test(t)?hist:t==='Duplicate project'?dup:null;if(f){e.stopImmediatePropagation();e.preventDefault();var m=$('#pjnm');if(m)m.classList.remove('on');f()}return}
 if(e.target.closest('#tphi')){e.stopImmediatePropagation();e.preventDefault();hist();return}
@@ -2642,4 +2642,6 @@ vis.querySelector('select').onchange=function(){toast('Preview: nothing goes onl
 var dl=D.createElement('div');dl.className='rx';dl.innerHTML='<div><b>Delete project</b><span>Preview only. Deleting is switched off.</span></div><button class="nzbtn dg" data-nz="del">Delete\u2026</button>';card.appendChild(dl);
 var pv=p.querySelector('.pvn');if(pv)pv.textContent='PREVIEW. You can rename this project. Web address, visibility and delete are shown but switched off. Nothing here can delete your project.'}
 setInterval(function(){patch();apply()},500)})()</script>
+<style id='pg50'>#pjtop #tpnm{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pjtop #tpn{overflow:hidden;text-overflow:ellipsis}</style>
+<script id='pg50js'>(function(){try{if(localStorage.nz_ws==='My workspace')localStorage.nz_ws="Noorizq's workspace"}catch(e){}})()</script>
 </body></html>
