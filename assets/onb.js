@@ -4,12 +4,12 @@ if(window.__nzob)return;window.__nzob=1;
 var L=localStorage,BASE=location.origin+location.pathname.replace(/[^\/]*$/,'');
 var CATS={
 food:{re:/bak|cake|sweet|baklava|dessert|catering|kitchen|food|cook|meal|date|coffee|qahwa|snack|chocolate|biryani|samosa|restaurant|box/i,word:'Bakes',tag:'Fresh, homemade and halal. Made to order.',
- photos:['cater1','cater2','cater3','cater4','th-baklava','th-dates-co','th-halal-kitchen','th-qahwa'],
+ photos:['p/1','p/3','p/5','p/8'],
  items:[['Classic box (12 pieces)',12],['Duo box (2 x 12 pieces)',20],['Gift box with card',35],['Office tray (30 pieces)',45]],
  who:'Families, gift-givers and community groups, mostly around Eid and Ramadan.',gap:'Supermarket boxes are cheap but not fresh. Shop bakeries cost more and rarely deliver. Fresh, homemade, delivered, with a personal note is the gap.',
  cta:'Order your box',ad:'Fresh, homemade and halal. Order for Eid before slots fill.'},
 fashion:{re:/abaya|modest|fashion|cloth|dress|hijab|scarf|jilbab|wear|boutique|thread|sew/i,word:'Modest',tag:'Modest, well made, easy to wear.',
- photos:['fash3','th-abaya-studio','th-sisters-fit','th-noor-thread'],
+ photos:['p/41','p/44','p/46','p/49'],
  items:[['Everyday abaya',55],['Occasion abaya',95],['Hijab and underscarf set',18],['Custom fitting',25]],
  who:'Working women and students who want modest clothes that look smart and last.',gap:'High street ranges are limited and fit badly. Premium labels are expensive. Good fabric at a fair price with proper fit is the gap.',
  cta:'Shop the collection',ad:'Modest clothes with a proper fit. New collection now open.'},
@@ -19,17 +19,17 @@ kids:{re:/kid|child|children|nursery|toy|baby|school|story|play/i,word:'Little S
  who:'Parents who want trusted, faith-friendly activities for their children.',gap:'Many options are far away or not faith-friendly. Local, trusted and well run is the gap.',
  cta:'Book a place',ad:'Trusted, faith-friendly activities for your child. Places are limited.'},
 quran:{re:/quran|tajweed|tutor|teach|lesson|academy|class|course|arabic|learn|madrasa|islamic/i,word:'Academy',tag:'Gentle, patient teaching, one step at a time.',
- photos:['quran1','quran2','quran3','quran4','th-huda-academy'],
+ photos:['p/31','p/34','p/35','p/36'],
  items:[['One-to-one lesson (30 min)',12],['Monthly plan (8 lessons)',85],['Family group (up to 4)',140],['Free first lesson',0]],
  who:'Parents and adults who want a patient, qualified teacher at home times that fit.',gap:'Big platforms feel impersonal and teachers change often. One named teacher and a clear progress plan is the gap.',
  cta:'Book a free lesson',ad:'Learn with a patient, qualified teacher. First lesson is free.'},
 gift:{re:/gift|hamper|oud|perfume|fragrance|attar|henna|candle|hamper|eid/i,word:'Gifts',tag:'Thoughtful gifts for the people you love.',
- photos:['th-eid-gifts','th-oud-house','th-henna','th-dates-co'],
+ photos:['p/154','p/156','p/157','p/159'],
  items:[['Small gift box',25],['Eid hamper',45],['Premium hamper',70],['Corporate gift (per box)',60]],
  who:'Families and workplaces who want a thoughtful, halal gift without the stress.',gap:'Generic gift sets feel impersonal. Personal notes, good packaging and local delivery is the gap.',
  cta:'Order a gift',ad:'Thoughtful halal gifts, beautifully boxed. Order early for Eid.'},
 other:{re:/./,word:'Co.',tag:'Honest work, done well, for our community.',
- photos:['th-masjid-hub','th-d-logo','th-d-social','th-halal-kitchen'],
+ photos:['p/22','p/24','p/27','p/29'],
  items:[['Starter package',30],['Standard package',60],['Premium package',120],['Free consultation',0]],
  who:'Muslim families and professionals who prefer a business they can trust.',gap:'Many providers are impersonal and slow to reply. Fast, friendly and clear pricing is the gap.',
  cta:'Get in touch',ad:'Trusted, friendly and clear pricing. Message us today.'}};
@@ -93,7 +93,7 @@ async function mkPost(B,im,i){var c=cv(1080,1080),g=c.getContext('2d');cover(g,i
 function site(B){var u=BASE+P(B.photos[0]);return '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>'+esc(B.name)+'</title><style>body{margin:0;font:16px/1.6 Arial,sans-serif;color:#1a0e38}.h{min-height:70vh;background:linear-gradient(rgba(26,14,56,.55),rgba(26,14,56,.8)),url('+u+') center/cover;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:8vw}h1{font:700 clamp(36px,7vw,72px)/1.1 Georgia,serif;margin:0 0 12px}.b{display:inline-block;background:#d9b05a;color:#1a0e38;padding:14px 26px;border-radius:30px;font-weight:700;text-decoration:none;margin-top:20px;width:max-content}section{padding:48px 8vw;max-width:900px}li{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0;list-style:none}ul{padding:0}footer{background:#2a1655;color:#cbb;padding:24px 8vw;font-size:13px}</style><div class=h><h1>'+esc(B.name)+'</h1><p>'+esc(B.c.tag)+'</p><a class=b href="#order">'+esc(B.c.cta)+'</a></div><section><h2>Prices</h2><ul>'+B.items.map(function(i){return '<li><span>'+esc(i[0])+'</span><b>'+(i[1]?'\u00a3'+i[1]:'Free')+'</b></li>'}).join('')+'</ul></section><section id=order><h2>Order or ask a question</h2><p>Message us and we will reply within a day. 100% halal.</p></section><footer>Preview made by Noorizq. Prices are an AI estimate. Edit before you publish.</footer>'}
 
 function build(idea){var c=cat(idea),nm=bname(idea,c);var B={idea:idea,c:c,name:nm,items:c.items,photos:c.photos};
- if(c===CATS.food&&/bak|sweet|cake|dessert|baklava|chocolate/i.test(idea))B.photos=['cater1','th-baklava','th-eid-gifts','th-dates-co'];
+ if(c===CATS.food&&/bak|sweet|cake|dessert|baklava|chocolate/i.test(idea))B.photos=['p/84','p/87','p/88','p/82'];
  B.posts=[{h:'Meet '+nm+'.',cap:'Assalamu alaikum! Say hello to '+nm+'. '+c.tag+' '+c.cta+' - link in bio. #halal #muslimowned #smallbusiness'},
  {h:c.items[0][0]+' from \u00a3'+c.items[0][1],cap:'Our most popular: '+c.items[0][0]+' at \u00a3'+c.items[0][1]+'. Message us to order. #halal #muslimowned'},
  {h:'Why people choose '+nm,cap:'Honest prices, careful work and a personal touch. That is how we run '+nm+'. Tell us what you need. #halal #muslimowned #community'}];
