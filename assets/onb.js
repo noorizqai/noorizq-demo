@@ -117,7 +117,7 @@ function slug(){return B.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/
 
 
 var SBU='https://kaeyvypzqmoziprdddyh.supabase.co';
-function clean(t){return String(t||'').replace(/#\w*20\d\d\b/g,'').replace(/\blow-capital,?\s*/gi,'').replace(/\bLeverage\b/g,'Use').replace(/\s*\(working (name|title)\)/ig,'').replace(/\s{2,}/g,' ').trim()}
+function clean(t){return String(t||'').replace(/#\w*20\d\d\b/g,'').replace(/\blow-capital,?\s*/gi,'').replace(/\bLeverage\b/g,'Use').replace(/\s*\(working (name|title)\)/ig,'').replace(/^\s*working (name|title)\s*[:\-]\s*/i,'').replace(/\s{2,}/g,' ').trim()}
 var _ak=null,_tok=null;
 async function token(){var gate=L.getItem('nz_gate');if(!gate)throw new Error('gate');if(!_ak){_ak=(document.documentElement.innerHTML.match(/AK='([^']+)'/)||[])[1]}
  if(_tok)return[gate,_tok];var s=null;try{s=JSON.parse(L.getItem('nz_sess')||'null')}catch(e){}
