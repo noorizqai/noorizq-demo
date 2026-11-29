@@ -149,7 +149,29 @@ svg{display:block}
 .po .bd.pv{background:linear-gradient(180deg,#7a5cff,#4b2fd0)!important}
 .ptt{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase;font-size:40px!important;letter-spacing:.01em;color:transparent!important;background:linear-gradient(180deg,#fff8d0 8%,#ffd24a 45%,#ff8a1f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.5px #2a0f3a;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 14px #ff9a3c)}
 .pl .ph .gr,.po .ph .gr{display:none}
-</style><link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&display=swap" rel="stylesheet"></head><body>
+
+.fs{margin:6px 0 22px}.fs>b{display:block;font-size:15px;margin-bottom:4px}.fs>span{display:block;font-size:12px;color:#9a8cbc;margin-bottom:10px;line-height:1.4}
+.fst{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.fst::-webkit-scrollbar{display:none}
+.ft{position:relative;flex:0 0 62px;height:84px;border-radius:9px;overflow:hidden;background:#1c0f38}
+.ft .fi{position:absolute;inset:0;background:var(--pi) 0 0/cover;filter:saturate(1.2) brightness(.7)}
+.ft.lk .fi{filter:saturate(.7) brightness(.4) blur(1px)}
+.ft i{position:absolute;left:0;right:0;top:34px;text-align:center;font-style:normal;font-weight:700;font-size:13px;text-shadow:0 1px 6px #000}
+.ft em{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.08em;color:#ffd24a}
+.ft .lki{position:absolute;left:50%;bottom:6px;margin-left:-8px;width:16px;height:16px}
+.ft:hover{outline:2px solid #f5b441}
+#rg{display:flex;gap:16px}#rg button{font-size:15px;color:#a799c6;font-weight:600}#rg button.on{color:#fff;border-bottom:2px solid #f5b441}
+.eg button.lk{background:#ffffff0d;color:#a799c6}.eg button.lk .lki{width:11px;height:11px;margin-left:4px;vertical-align:-1px;opacity:.7}
+.eg button.fr{background:#ffffff1c}.eg button.fr:before{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#37d67a}
+/* kids storybook covers */
+.kid .po{border-radius:10px 14px 14px 10px;box-shadow:0 10px 28px #0008,inset 4px 0 0 #fff3}
+.kid .po:before{background:linear-gradient(180deg,#2a0f5acc 0%,#2a0f5a00 30%),linear-gradient(0deg,#2a0f5a99,#0000 28%)!important}
+.kid .po:after{inset:6px;border:2.5px solid #ffd24a;border-radius:8px;mix-blend-mode:normal;opacity:1;background:none!important;z-index:4;pointer-events:none;box-shadow:inset 0 0 0 1.5px #ffffff55}
+.kid .pt{top:14px!important;bottom:auto!important;padding:0 14px!important}
+.kid .pt b{font-size:25px!important;line-height:1!important;color:#fff!important;-webkit-text-stroke:0;text-shadow:0 2px 0 #7a2a00,0 0 14px #ff9a3c,0 3px 8px #0008!important;font-family:'Baloo 2',cursive!important;font-weight:800!important}
+.kid .po .nb{top:auto!important;bottom:12px;right:12px}
+.kid .po:last-child{}
+.kid .cm:after{content:"";}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 4% 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:0 0 auto;padding:8px 16px;border-radius:99px;background:#ffffff14;color:#e6dcff;font-weight:600;font-size:14px;border:1px solid #ffffff1f}.chips button:hover{background:#f5b44133;color:#fff}</style><link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&display=swap" rel="stylesheet"></head><body>
 <div id="nav"><a class="wm" href="#/" id="wm"><span class="mk">N</span><span><i>Noor</i><b>flix</b></span><span class="pv">PREVIEW</span></a>
 <div class="mn"><a href="#/" class="on" id="mh">Home</a><span class="dd" id="dd"><button id="cat">Categories</button><div class="ddm" id="ddm"></div></span><button id="brand">Noorizq</button></div>
 <div class="sp"></div>
@@ -169,7 +191,7 @@ var $=function(s,e){return (e||document).querySelector(s)},$$=function(s,e){retu
 var ALL=[],SEED=11;
 NFSHELVES.forEach(function(sh){sh.items.forEach(function(it,i){var o={id:ALL.length,shelf:sh.id,kids:!!sh.kids,t:it[0],scene:it[1],pal:it[2],g:it[3],syn:it[4],seed:SEED++};o.eps=20+(o.id*7%41);o.type=sh.kids?(it[3]=='Cartoon'?'Cartoon':'Series'):(o.eps>45?'Series':'Series');o.tags=[sh.kids?'Kids':'All Ages',it[3],sh.kids?'Halal':'Halal'];ALL.push(o)})});
 function toast(m){var t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2600)}
-var SOON='Coming soon. Noorflix is a preview, no videos are made yet.';
+var SOON='Coming soon. Noorflix is a preview, no videos are made yet.',FREE=6,LOCKED='Locked in this preview. Later episodes could unlock with a Noorflix pass. No pass or payment exists yet and nothing is charged.',LOCK='<svg class="lki" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#fff"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="#fff" stroke-width="2"/></svg>';
 function poster(o,w,h){return NFPH.poster(o,w,h)||NFArt.svg(o.scene,o.pal,o.seed,w||300,h||400,o.kids)}
 function inkOf(o){return NFPH[o.id]?'#fff6e2':NFArt.ink(o.pal,o.kids)}
 function heroArt(o,i){return NFPH.hero(o,i)||NFArt.svg(o.scene,[0,2,1,5,4][i],o.seed+500,1600,720,false,true)}
@@ -183,7 +205,7 @@ $$('#hero .th button[data-i]').forEach(function(b){b.onclick=function(){go(+b.da
 function rst(){clearInterval(ht);ht=setInterval(function(){if(!document.hidden&&$('#home').style.display!='none')go(hi+1)},6500)}rst()}
 function buildRows(){var h='';NFSHELVES.forEach(function(sh){var its=ALL.filter(function(o){return o.shelf==sh.id});
 h+='<section class="row'+(sh.rank?' rk':'')+'" id="r_'+sh.id+'"><div class="rh"><h2>'+sh.name+(sh.kids?' &#127752;':'')+'</h2><button data-v="'+sh.id+'">View all &rsaquo;</button></div><div class="sc-w"><button class="arw l" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sr">'+its.map(function(o,i){return card(o,i,sh.rank)}).join('')+'</div><button class="arw r" aria-label="More"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>'});
-$('#rows').innerHTML=h;
+$('#rows').innerHTML='<div class="chips">'+NFSHELVES.map(function(x){return '<button data-s="'+x.id+'">'+x.name.replace('Our top 10 to start with','Top 10')+'</button>'}).join('')+'</div>'+h;$$('.chips button').forEach(function(b){b.onclick=function(){var e=$('#r_'+b.dataset.s);if(e)window.scrollTo({top:e.offsetTop-70,behavior:'smooth'})}});
 $$('.row').forEach(function(r){var s=$('.sr',r),L=$('.arw.l',r),R=$('.arw.r',r);R.onclick=function(){s.scrollBy({left:s.clientWidth*.8,behavior:'smooth'})};L.onclick=function(){s.scrollBy({left:-s.clientWidth*.8,behavior:'smooth'})};
 s.addEventListener('scroll',function(){L.style.display=s.scrollLeft>20?'grid':'none';R.style.display=s.scrollLeft+s.clientWidth>=s.scrollWidth-20?'none':'grid'});
 $('.rh button',r).onclick=function(){r.classList.toggle('all');this.innerHTML=r.classList.contains('all')?'Show less &lsaquo;':'View all &rsaquo;'}});
@@ -193,11 +215,14 @@ function title(id){var o=ALL[id];if(!o)return;var n=o.eps,t1=Math.min(50,n);
 var h='<a class="bk" href="#/" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a><div class="tpw"><div class="pl">'+poster(o,360,640)+'<span class="wmk">N</span><div class="ct"><span class="pb"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span><b>Coming soon</b><small>This is a preview. The film for this title is not made yet.</small></div><div class="ptt" style="'+(o.kids?"font-family:'Baloo 2',cursive!important;text-transform:none;font-size:34px!important;color:#fff!important;background:none;-webkit-text-stroke:0;filter:none":'')+'">'+o.t+'</div></div>';
 h+='<div class="pn"><div class="bc"><a href="#/">Home</a><span>/</span><a href="#/">'+shName(o.shelf)+'</a><span>/</span><span>Episode 1</span></div><h1>Episode 1 - '+o.t+' Full Movie</h1><h4>Plot of Episode 1</h4><p id="pp">'+o.syn+'</p><div class="tags">'+o.tags.map(function(x){return '<span class="tg">'+x+'</span>'}).join('')+'<span class="tg">'+o.type+'</span><span class="tg">Preview</span></div>';
 h+='<div class="ac"><button data-m="Saved to your list in the real app. This is a preview."><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 5.800-8 11-8 11z"/></svg>Like</button><button data-m="Saved to your list in the real app. This is a preview."><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>Save</button><button data-m="Sharing is switched off in the preview."><svg viewBox="0 0 24 24"><path d="M14 4l8 7-8 7v-4.500c-7 0-10 2-12 6 1-7 4-11.500 12-12.500z"/></svg>Share</button></div>';
-h+='<div class="et"><div>'+(n>50?'<button class="on" data-r="0">1 - 50</button><button data-r="1">51 - '+n+'</button>':'<button class="on">1 - '+n+'</button>')+'</div><span class="al">All Episodes &rsaquo;</span></div><div class="eg" id="eg"></div><div class="note">Preview only. No episodes are filmed. Tap any number and Noorflix will say so, honestly. The picture is a free stock photo (or drawn art for kids), not a film still.</div></div></div>';
+h+='<div class="fs"><b>Full Episodes of '+o.t+' &middot; '+n+'</b><span>Episodes 1 to '+FREE+' are free. Episode '+(FREE+1)+' onwards is locked (preview of how it could work, nothing is charged).</span><div class="fst">'+Array.apply(null,{length:Math.min(n,16)}).map(function(_,i){var lk=i>=FREE;return '<button class="ft'+(lk?' lk':'')+'" data-e="'+(i+1)+'" data-l="'+(lk?1:0)+'"><span class="fi" style="background-position:'+((i*37)%100)+'% '+(20+(i*17)%60)+'%"></span><i>Ep '+(i+1)+'</i>'+(lk?LOCK:'<em>FREE</em>')+'</button>'}).join('')+'</div></div>';
+h+='<div class="et"><div id="rg"></div><span class="al" id="alb">All Episodes &rsaquo;</span></div><div class="eg" id="eg"></div><div class="note">Preview only. No episodes are filmed. Tap any number and Noorflix will say so, honestly. Locks show how paid episodes could look later. The picture is a free stock photo, AI art or drawn art, not a film still.</div></div></div>';
 h+='<div id="more"><div class="rh"><h2>More like this</h2></div><div class="sr">'+ALL.filter(function(x){return x.shelf==o.shelf&&x.id!=o.id}).concat(ALL.filter(function(x){return x.g==o.g&&x.shelf!=o.shelf})).slice(0,10).map(function(x,i){return card(x,i)}).join('')+'</div></div>';
-$('#tp').innerHTML=h;var pn=$('#pp');if(o.syn.length>150){pn.innerHTML=o.syn.slice(0,140)+'... <b id="mr">More</b>';$('#mr').onclick=function(){pn.textContent=o.syn}}
-function eps(r){var a=r?51:1,b=r?n:t1,s='';for(var i=a;i<=b;i++)s+='<button class="'+(i==1?'on':'')+'" data-e="'+i+'">'+i+'</button>';$('#eg').innerHTML=s;$$('#eg button').forEach(function(x){x.onclick=function(){toast(SOON)}})}eps(0);
-$$('.et button[data-r]').forEach(function(b){b.onclick=function(){$$('.et button').forEach(function(x){x.classList.toggle('on',x===b)});eps(+b.dataset.r)}});
+$('#tp').innerHTML=h;var _pi=$('#tp .pl img');if(_pi)$('#tp').style.setProperty('--pi','url("'+_pi.src+'")');var pn=$('#pp');if(o.syn.length>150){pn.innerHTML=o.syn.slice(0,140)+'... <b id="mr">More</b>';$('#mr').onclick=function(){pn.textContent=o.syn}}
+function eps(r){var g=30,a=r*g+1,b=Math.min(n,a+g-1),s='';for(var i=a;i<=b;i++){var lk=i>FREE;s+='<button class="'+(lk?'lk':'fr')+'" data-e="'+i+'" data-l="'+(lk?1:0)+'">'+i+(lk?LOCK:'')+'</button>'}$('#eg').innerHTML=s;$$('#rg button').forEach(function(x,k){x.classList.toggle('on',k==r)});$$('#eg button').forEach(function(x){x.onclick=function(){toast(+x.dataset.l?LOCKED:SOON)}})}
+var R=$('#rg'),rh='';for(var r0=0;r0*30<n;r0++){rh+='<button data-r="'+r0+'">'+(r0*30+1)+' - '+Math.min(n,r0*30+30)+'</button>'}R.innerHTML=rh;eps(0);
+$$('#rg button').forEach(function(b){b.onclick=function(){eps(+b.dataset.r)}});$('#alb').onclick=function(){toast('All '+n+' episodes are listed below. 1 to '+FREE+' free, the rest locked in this preview.')};
+$$('.fst .ft').forEach(function(x){x.onclick=function(){toast(+x.dataset.l?LOCKED:SOON)}});
 $$('.ac button').forEach(function(b){b.onclick=function(){toast(b.dataset.m)}});$('.pb').onclick=$('.ct').onclick=function(){toast(SOON)};
 document.title=o.t+' - Noorflix (preview)'}
 function shName(id){for(var i=0;i<NFSHELVES.length;i++)if(NFSHELVES[i].id==id)return NFSHELVES[i].name;return ''}
