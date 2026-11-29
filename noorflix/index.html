@@ -28,7 +28,7 @@ svg{display:block}
 #hero{position:relative;height:min(78vh,720px);min-height:480px;overflow:hidden}
 .hs{position:absolute;inset:0;opacity:0;transition:opacity .8s}.hs.on{opacity:1}
 .hs svg{position:absolute;inset:0;width:100%;height:100%}
-.hs:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0618e6 0%,#0c061899 35%,#0c061800 65%),linear-gradient(0deg,#0c0618 0%,#0c061800 38%)}
+.hs:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0618d9 0%,#0c061888 32%,#0c061800 62%),linear-gradient(0deg,#0c0618 0%,#0c061800 30%)}
 .hc{position:absolute;left:90px;bottom:23%;max-width:560px;z-index:3}
 .hc h1{font-family:'Playfair Display',serif;font-weight:800;font-size:56px;line-height:1.05;letter-spacing:-.5px;text-shadow:0 4px 24px #000a}
 .tags{display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
@@ -105,7 +105,7 @@ svg{display:block}
 #ts{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(30px);background:#f5c971;color:#2a1052;font-weight:700;padding:12px 22px;border-radius:99px;z-index:99;opacity:0;pointer-events:none;transition:.3s;font-size:14px;box-shadow:0 10px 30px #0008;max-width:92vw;text-align:center}
 #ts.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:900px){
-#nav{padding:0 14px;gap:10px;height:56px}.mn{display:none}.wm{font-size:21px}.pv{display:none}.lang,.ic.hi{display:none}.join{padding:8px 14px;font-size:13px}
+#nav{padding:0 14px;gap:10px;height:56px}.mn{display:none}.wm{font-size:21px}.pv{display:none}.lang,.ic.hi{display:none!important}.join{padding:8px 14px;font-size:13px;white-space:nowrap}.av{width:30px;height:30px;flex:0 0 30px}.wm{margin-right:auto}.sp{display:none}
 #hero{height:62vh;min-height:430px}.hc{left:18px;right:18px;bottom:15%;max-width:none}.hc h1{font-size:34px}.hc p{font-size:14px;-webkit-line-clamp:3}.th{display:none}
 .play{padding:12px 34px;font-size:18px}
 .rh{padding:0 18px;margin:22px 0 10px}.rh h2{font-size:21px}.sr{padding:4px 18px 8px;gap:12px}
@@ -122,7 +122,7 @@ svg{display:block}
 <div class="sp"></div>
 <button class="ic" id="sb" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 <button class="ic hi" id="hist" title="History"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
-<span class="lang hi" style="display:flex"><svg class="ic" style="width:20px;height:20px;padding:0" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>English</span>
+<span class="lang hi" ><svg class="ic" style="width:20px;height:20px;padding:0" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>English</span>
 <span class="av">Z</span><button class="join" id="jn">Join Noorflix</button></div>
 <div id="home"><div id="hero"></div><div id="rows"></div></div>
 <div id="tp"></div>
@@ -141,7 +141,7 @@ function poster(o,w,h){return NFArt.svg(o.scene,o.pal,o.seed,w||300,h||400,o.kid
 function card(o,i,rk){return '<a class="cd'+(o.kids?' kid':'')+'" href="#/t/'+o.id+'"><div class="po">'+poster(o)+'<span class="nb">N</span>'+(i<2&&!rk&&o.shelf=='new'?'<span class="bd">New</span>':'')+'<div class="pt"><b style="color:'+NFArt.ink(o.pal,o.kids)+'">'+o.t+'</b></div></div>'+(rk?'<span class="nm">'+(i+1)+'</span>':'')+'<div class="cn">'+o.t+'</div><div class="cm">'+o.tags[0]+'<span>|</span>'+o.type+'<span>|</span>'+o.g+'</div></a>'}
 var HERO=[0,1,2,25,21].map(function(i){return ALL[i]});HERO=[ALL[0],ALL[1],ALL[2],ALL[4],ALL[9]];
 var hi=0,ht;
-function buildHero(){var h='';HERO.forEach(function(o,i){h+='<div class="hs'+(i?'':' on')+'" data-i="'+i+'">'+NFArt.svg(o.scene,o.pal,o.seed+500,1600,720,false)+'<div class="hc"><h1>'+o.t+'</h1><div class="tags"><span class="tg h">Preview</span><span class="tg">'+o.g+'</span><span class="tg">All Ages</span></div><p>'+o.syn+'</p><a class="play" href="#/t/'+o.id+'"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>Play</a></div></div>'});
+function buildHero(){var h='';HERO.forEach(function(o,i){h+='<div class="hs'+(i?'':' on')+'" data-i="'+i+'">'+NFArt.svg(o.scene,[0,2,1,5,4][i],o.seed+500,1600,720,false,true)+'<div class="hc"><h1>'+o.t+'</h1><div class="tags"><span class="tg h">Preview</span><span class="tg">'+o.g+'</span><span class="tg">All Ages</span></div><p>'+o.syn+'</p><a class="play" href="#/t/'+o.id+'"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>Play</a></div></div>'});
 h+='<div class="th">';HERO.forEach(function(o,i){h+='<button data-i="'+i+'" class="'+(i?'':'on')+'" aria-label="'+o.t+'">'+poster(o)+'</button>'});h+='<button class="nx" id="hn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>';$('#hero').innerHTML=h;
 function go(i){hi=(i+HERO.length)%HERO.length;$$('#hero .hs').forEach(function(e,k){e.classList.toggle('on',k==hi)});$$('#hero .th button[data-i]').forEach(function(e,k){e.classList.toggle('on',k==hi)})}
 $$('#hero .th button[data-i]').forEach(function(b){b.onclick=function(){go(+b.dataset.i);rst()}});$('#hn').onclick=function(){go(hi+1);rst()};

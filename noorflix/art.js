@@ -82,9 +82,9 @@ o+='<path d="M0 '+H*.86+' Q'+W*.3+' '+H*.78+' '+W*.5+' '+H*.86+' T'+W+' '+H*.84+
 S.kforest=function(r,W,H,p,id){var o=cloud(W*.3,H*.15,W*.1)+kstars(r,W,H,6,'#fff6c8');for(var i=0;i<7;i++){var x=W*(i/6),h=H*lerp(.35,.55,r());o+='<path d="M'+(x-W*.09)+' '+H*.8+' L'+x+' '+(H*.8-h)+' L'+(x+W*.09)+' '+H*.8+'Z" fill="'+p[4]+'" opacity="'+(.5+r()*.3).toFixed(2)+'"/>'}o+='<rect y="'+H*.78+'" width="'+W+'" height="'+H*.22+'" fill="'+p[4]+'"/>';o+=blob(W*.3,H*.62,Math.min(W,H)*.13,BC[1],p[5],r)+blob(W*.62,H*.66,Math.min(W,H)*.1,BC[2],p[5],r)+blob(W*.8,H*.7,Math.min(W,H)*.07,BC[4],p[5],r);return o};
 var KS=['khills','kspace','kunder','kforest'];
 window.NFArt={scenes:Object.keys(S),pal:P,kpal:KP,
-svg:function(scene,pi,seed,W,H,kids){var r=rng(seed*7919+13);var p=kids?KP[pi%KP.length]:P[pi%P.length];H_=H;var id=(seed+'_'+W+'_'+Math.floor(Math.random()*1e6)).replace(/\W/g,'');
+svg:function(scene,pi,seed,W,H,kids,nf){var r=rng(seed*7919+13);var p=kids?KP[pi%KP.length]:P[pi%P.length];H_=H;var id=(seed+'_'+W+'_'+Math.floor(Math.random()*1e6)).replace(/\W/g,'');
 var bg=kids?'<rect width="'+W+'" height="'+H+'" fill="url(#s'+id+')"/>':'<rect width="'+W+'" height="'+H+'" fill="url(#s'+id+')"/>';
 var body=(S[scene]||S.dunes)(r,W,H,p,id);
-return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+defs(id,p,W,H,kids)+bg+body+(kids?'':'<rect width="'+W+'" height="'+H+'" fill="url(#f'+id+')"/>')+'</svg>'},
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+defs(id,p,W,H,kids)+bg+body+((kids||nf)?'':'<rect width="'+W+'" height="'+H+'" fill="url(#f'+id+')"/>')+'</svg>'},
 ink:function(pi,kids){return (kids?KP[pi%KP.length][5]:P[pi%P.length][5])}};
 })();
