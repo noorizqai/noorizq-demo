@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noorflix (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;800;900&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:#0c0618;color:#f3eefc;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+#nav{position:fixed;top:0;left:0;right:0;height:62px;z-index:50;display:flex;align-items:center;gap:30px;padding:0 30px;background:linear-gradient(#0c0618ee,#0c061800);transition:background .25s}
+#nav.sc{background:#0c0618f2;backdrop-filter:blur(8px);box-shadow:0 1px 0 #ffffff12}
+.wm{display:flex;align-items:center;gap:8px;font-weight:800;font-size:25px;letter-spacing:-.8px;cursor:pointer}
+.wm i{font-style:normal;background:linear-gradient(120deg,#ffe9a8,#f5b441 55%,#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm b{color:#fff;font-weight:800}
+.wm .mk{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#7c4dff,#f5b441);display:grid;place-items:center;font-size:18px;color:#fff;letter-spacing:0;box-shadow:0 4px 14px #7c4dff66}
+.pv{font-size:10px;font-weight:700;letter-spacing:.8px;border:1px solid #f5b44199;color:#f5c971;border-radius:99px;padding:2px 7px;margin-left:2px}
+.mn{display:flex;gap:26px;font-weight:600;font-size:16px;color:#e6dcff}
+.mn a,.mn button{opacity:.85;position:relative;padding:6px 0}.mn .on{color:#f5c971;opacity:1}
+.mn a:hover,.mn button:hover{opacity:1}
+.sp{flex:1}
+.ic{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;opacity:.9}.ic:hover{background:#ffffff18}
+.ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lang{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4b2490,#1d0f42);border:1px solid #ffffff30;display:grid;place-items:center;font-weight:700;font-size:13px}
+.join{background:linear-gradient(110deg,#f5b441,#ffdf94 45%,#f5b441);color:#2a1052;font-weight:800;border-radius:99px;padding:10px 20px;font-size:14px;box-shadow:0 6px 20px #f5b44155}
+.dd{position:relative}.ddm{position:absolute;top:36px;left:-20px;width:300px;background:#160a2cf5;border:1px solid #ffffff1f;border-radius:14px;padding:12px;display:none;flex-wrap:wrap;gap:8px;box-shadow:0 20px 50px #000a;z-index:60}
+.dd.o .ddm{display:flex}.ddm button{font-size:13px;padding:8px 12px;border-radius:99px;background:#ffffff12;font-weight:600;opacity:1}.ddm button:hover{background:#7c4dff}
+/* hero */
+#hero{position:relative;height:min(78vh,720px);min-height:480px;overflow:hidden}
+.hs{position:absolute;inset:0;opacity:0;transition:opacity .8s}.hs.on{opacity:1}
+.hs svg{position:absolute;inset:0;width:100%;height:100%}
+.hs:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0618e6 0%,#0c061899 35%,#0c061800 65%),linear-gradient(0deg,#0c0618 0%,#0c061800 38%)}
+.hc{position:absolute;left:90px;bottom:23%;max-width:560px;z-index:3}
+.hc h1{font-family:'Playfair Display',serif;font-weight:800;font-size:56px;line-height:1.05;letter-spacing:-.5px;text-shadow:0 4px 24px #000a}
+.tags{display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
+.tg{font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;background:#ffffff26}.tg.h{background:linear-gradient(110deg,#f5b441,#ff9a3c);color:#2a1052}
+.hc p{font-size:15.5px;line-height:1.55;color:#ddd3f2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.play{margin-top:24px;background:#fff;color:#16092e;font-weight:800;font-size:20px;border-radius:99px;padding:14px 44px;display:inline-flex;gap:10px;align-items:center;box-shadow:0 10px 30px #0008}
+.play:hover{background:#ffe9b8}
+.play svg{width:18px;height:18px;fill:#16092e}
+.th{position:absolute;right:70px;bottom:23%;display:flex;gap:12px;z-index:3;align-items:center}
+.th button{width:84px;height:112px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.8;transition:.2s;position:relative}
+.th button.on{border-color:#fff;opacity:1;transform:translateY(-4px)}.th button svg{width:100%;height:100%}
+.th .nx{width:34px;height:34px;border-radius:50%;background:#ffffff22;display:grid;place-items:center;border:0;opacity:1}
+/* rows */
+.row{padding:0 0 10px;margin-top:6px}
+.rh{display:flex;align-items:baseline;justify-content:space-between;padding:0 90px;margin:26px 0 14px}
+.rh h2{font-size:28px;font-weight:700;letter-spacing:-.3px}
+.rh button{font-size:14px;font-weight:600;color:#b9a8dc}.rh button:hover{color:#fff}
+.sc-w{position:relative}
+.sr{display:flex;gap:20px;overflow-x:auto;padding:4px 90px 8px;scroll-snap-type:x proximity;scrollbar-width:none}.sr::-webkit-scrollbar{display:none}
+.row.all .sr{flex-wrap:wrap;overflow:visible}
+.cd{flex:0 0 200px;width:200px;scroll-snap-align:start;display:block}
+.po{position:relative;width:200px;height:267px;border-radius:12px;overflow:hidden;background:#1c0f38;box-shadow:0 8px 24px #0006;transition:transform .25s,box-shadow .25s}
+.cd:hover .po{transform:translateY(-6px) scale(1.03);box-shadow:0 18px 40px #000a,0 0 0 2px #f5b44199}
+.po svg{position:absolute;inset:0;width:100%;height:100%}
+.pt{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 14px;background:linear-gradient(0deg,#000000cc,#00000000);text-align:left}
+.pt b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:21px;line-height:1.05;letter-spacing:-.2px;text-shadow:0 2px 10px #000b}
+.kid .pt b{font-family:'Baloo 2',cursive;font-weight:800;font-size:22px;text-shadow:none;color:#fff;-webkit-text-stroke:0}
+.kid .pt{background:linear-gradient(0deg,#00000066,#00000000)}
+.bd{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:7px;background:linear-gradient(110deg,#f5b441,#ff9a3c);color:#2a1052}
+.nb{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#7c4dff,#f5b441);display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;box-shadow:0 3px 10px #0007}
+.es{position:absolute;right:8px;bottom:10px;font-size:11px;font-weight:700;background:#000a;border-radius:6px;padding:2px 6px;display:none}
+.cn{margin-top:12px;font-size:16px;font-weight:500;line-height:1.3;min-height:21px;color:#f3eefc}
+.cm{margin-top:6px;font-size:13px;color:#a799c6}.cm span{margin:0 6px;opacity:.5}
+.rk .cd{flex-basis:240px;width:240px;position:relative}.rk .po{margin-left:34px;width:200px}
+.rk .nm{position:absolute;left:-2px;bottom:70px;font-size:130px;font-weight:900;line-height:.8;color:#0c0618;-webkit-text-stroke:3px #ffffff;z-index:3;font-family:Inter;letter-spacing:-8px;text-shadow:0 0 18px #0009}
+.rk .cn,.rk .cm{margin-left:34px}
+.arw{position:absolute;top:110px;width:44px;height:44px;border-radius:50%;background:#000b;border:1px solid #ffffff44;display:grid;place-items:center;z-index:5;opacity:0;transition:.2s}
+.sc-w:hover .arw{opacity:1}.arw.r{right:30px}.arw.l{left:30px;display:none}.arw svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}
+/* title page */
+#tp{display:none;padding-top:62px;min-height:100vh}
+.tpw{display:grid;grid-template-columns:1fr minmax(260px,430px) 1fr;gap:0;min-height:calc(100vh - 62px)}
+.bk{position:absolute;left:24px;top:84px;width:48px;height:48px;border-radius:50%;background:#ffffff1c;display:grid;place-items:center;z-index:5}
+.bk svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pl{grid-column:2;position:relative;height:calc(100vh - 62px);min-height:560px;background:#000;overflow:hidden}
+.pl svg{position:absolute;inset:0;width:100%;height:100%}
+.pl:after{content:"";position:absolute;inset:0;background:radial-gradient(#0000,#000a)}
+.ct{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px}
+.pb{width:84px;height:84px;border-radius:50%;background:#ffffffd9;display:grid;place-items:center;box-shadow:0 10px 40px #000a}.pb svg{width:34px;height:34px;fill:#16092e;margin-left:5px;position:static}
+.ct b{font-size:22px;font-weight:800;text-shadow:0 2px 14px #000}.ct small{font-size:13px;color:#e6dcff;max-width:260px;line-height:1.5}
+.ptt{position:absolute;left:0;right:0;bottom:22px;z-index:3;text-align:center;font-family:'Playfair Display',serif;font-weight:900;font-size:30px;padding:0 20px;text-shadow:0 3px 16px #000}
+.wmk{position:absolute;left:14px;top:14px;z-index:4;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#7c4dff,#f5b441);display:grid;place-items:center;font-weight:800;color:#fff;font-size:20px;opacity:.9}
+.pn{grid-column:3;padding:28px 34px 40px 40px;max-width:560px}
+.bc{font-size:14px;color:#a799c6;display:flex;gap:8px;flex-wrap:wrap}.bc a:hover{color:#fff}.bc span:last-child{color:#f3eefc}
+.pn h1{font-size:24px;font-weight:700;line-height:1.3;margin:18px 0 22px}
+.pn h4{font-size:16px;font-weight:600;margin-bottom:8px}
+.pn p{font-size:15px;line-height:1.6;color:#b4a6d4}.pn p b{color:#f5c971;cursor:pointer;margin-left:6px;font-weight:600}
+.pn .tags{margin:18px 0 22px}.pn .tg{background:#ffffff14;font-weight:500;color:#e6dcff}
+.ac{display:flex;justify-content:space-around;border-top:1px solid #ffffff1c;border-bottom:1px solid #ffffff1c;padding:16px 0;margin-bottom:22px}
+.ac button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#cfc2ee}.ac svg{width:28px;height:28px;fill:#cfc2ee}
+.ac button:hover{color:#fff}.ac button:hover svg{fill:#f5c971}
+.et{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}.et div{display:flex;gap:18px}.et button{font-size:16px;color:#a799c6;font-weight:600}.et button.on{color:#fff;font-weight:800}.et .al{font-size:14px;color:#b9a8dc}
+.eg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.eg button{height:44px;border-radius:9px;background:#ffffff14;font-weight:600;font-size:15px;position:relative}.eg button:hover{background:#ffffff26}
+.eg button.on{background:linear-gradient(135deg,#7c4dff66,#f5b44155);box-shadow:inset 0 0 0 1.5px #f5b441}
+.note{margin-top:22px;font-size:12.5px;color:#9a8cbc;line-height:1.5;border:1px dashed #f5b44166;border-radius:10px;padding:10px 12px}
+#more{padding-bottom:10px}
+/* footer, search, toast */
+#ft{margin-top:50px;padding:40px 90px 60px;border-top:1px solid #ffffff14;color:#8f80b3;font-size:13.5px;line-height:1.7;background:#08040f}
+#ft .wm{font-size:22px;margin-bottom:10px}
+#sx{position:fixed;inset:0;background:#0c0618f7;z-index:90;display:none;padding:90px 90px 40px;overflow:auto}
+#sx input{width:100%;max-width:700px;font:inherit;font-size:22px;background:#ffffff14;border:1px solid #ffffff33;border-radius:99px;color:#fff;padding:14px 26px;outline:0}
+#sx .cl{position:absolute;right:30px;top:24px;font-size:30px}
+#sr{display:flex;flex-wrap:wrap;gap:20px;margin-top:30px}
+#ts{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(30px);background:#f5c971;color:#2a1052;font-weight:700;padding:12px 22px;border-radius:99px;z-index:99;opacity:0;pointer-events:none;transition:.3s;font-size:14px;box-shadow:0 10px 30px #0008;max-width:92vw;text-align:center}
+#ts.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){
+#nav{padding:0 14px;gap:10px;height:56px}.mn{display:none}.wm{font-size:21px}.pv{display:none}.lang,.ic.hi{display:none}.join{padding:8px 14px;font-size:13px}
+#hero{height:62vh;min-height:430px}.hc{left:18px;right:18px;bottom:15%;max-width:none}.hc h1{font-size:34px}.hc p{font-size:14px;-webkit-line-clamp:3}.th{display:none}
+.play{padding:12px 34px;font-size:18px}
+.rh{padding:0 18px;margin:22px 0 10px}.rh h2{font-size:21px}.sr{padding:4px 18px 8px;gap:12px}
+.cd{flex-basis:138px;width:138px}.po{width:138px;height:184px;border-radius:10px}.pt b{font-size:15px}.pt{padding:24px 9px 9px}.cn{font-size:14px;margin-top:9px}.cm{font-size:12px}
+.rk .cd{flex-basis:168px;width:168px}.rk .po{margin-left:30px;width:138px}.rk .nm{font-size:92px;bottom:56px;-webkit-text-stroke:2.5px #fff}.rk .cn,.rk .cm{margin-left:30px}
+.arw{display:none!important}
+.tpw{display:block}.pl{height:74vh;min-height:0;max-height:640px}.bk{top:70px;left:12px;width:40px;height:40px}.pn{padding:18px 18px 10px;max-width:none}.pn h1{font-size:20px;margin:12px 0 16px}
+.eg{grid-template-columns:repeat(5,1fr)}
+#ft{padding:30px 18px 50px}#sx{padding:70px 18px 30px}#sx input{font-size:18px}
+}
+</style></head><body>
+<div id="nav"><a class="wm" href="#/" id="wm"><span class="mk">N</span><span><i>Noor</i><b>flix</b></span><span class="pv">PREVIEW</span></a>
+<div class="mn"><a href="#/" class="on" id="mh">Home</a><span class="dd" id="dd"><button id="cat">Categories</button><div class="ddm" id="ddm"></div></span><button id="brand">Noorizq</button></div>
+<div class="sp"></div>
+<button class="ic" id="sb" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+<button class="ic hi" id="hist" title="History"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+<span class="lang hi" style="display:flex"><svg class="ic" style="width:20px;height:20px;padding:0" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>English</span>
+<span class="av">Z</span><button class="join" id="jn">Join Noorflix</button></div>
+<div id="home"><div id="hero"></div><div id="rows"></div></div>
+<div id="tp"></div>
+<div id="ft"><div class="wm"><span class="mk">N</span><span><i>Noor</i><b>flix</b></span></div>Noorflix is a preview of an idea from Noorizq: halal micro dramas, short films and cartoons for the whole family.<br>Nothing here is filmed yet. Every picture is drawn art made for this preview. Every title and story is an idea.<br>No music, no scenes you would not watch with your parents.<br><span style="opacity:.7">© Noorizq. Preview only.</span></div>
+<div id="sx"><button class="cl" id="sxc">&times;</button><input id="si" placeholder="Search titles, for example Eid or bakery"><div id="sr"></div></div>
+<div id="ts"></div>
+<script src="art.js"></script><script src="data.js"></script>
+<script>
+(function(){
+var $=function(s,e){return (e||document).querySelector(s)},$$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};
+var ALL=[],SEED=11;
+NFSHELVES.forEach(function(sh){sh.items.forEach(function(it,i){var o={id:ALL.length,shelf:sh.id,kids:!!sh.kids,t:it[0],scene:it[1],pal:it[2],g:it[3],syn:it[4],seed:SEED++};o.eps=20+(o.id*7%41);o.type=sh.kids?(it[3]=='Cartoon'?'Cartoon':'Series'):(o.eps>45?'Series':'Series');o.tags=[sh.kids?'Kids':'All Ages',it[3],sh.kids?'Halal':'Halal'];ALL.push(o)})});
+function toast(m){var t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2600)}
+var SOON='Coming soon. Noorflix is a preview, no videos are made yet.';
+function poster(o,w,h){return NFArt.svg(o.scene,o.pal,o.seed,w||300,h||400,o.kids)}
+function card(o,i,rk){return '<a class="cd'+(o.kids?' kid':'')+'" href="#/t/'+o.id+'"><div class="po">'+poster(o)+'<span class="nb">N</span>'+(i<2&&!rk&&o.shelf=='new'?'<span class="bd">New</span>':'')+'<div class="pt"><b style="color:'+NFArt.ink(o.pal,o.kids)+'">'+o.t+'</b></div></div>'+(rk?'<span class="nm">'+(i+1)+'</span>':'')+'<div class="cn">'+o.t+'</div><div class="cm">'+o.tags[0]+'<span>|</span>'+o.type+'<span>|</span>'+o.g+'</div></a>'}
+var HERO=[0,1,2,25,21].map(function(i){return ALL[i]});HERO=[ALL[0],ALL[1],ALL[2],ALL[4],ALL[9]];
+var hi=0,ht;
+function buildHero(){var h='';HERO.forEach(function(o,i){h+='<div class="hs'+(i?'':' on')+'" data-i="'+i+'">'+NFArt.svg(o.scene,o.pal,o.seed+500,1600,720,false)+'<div class="hc"><h1>'+o.t+'</h1><div class="tags"><span class="tg h">Preview</span><span class="tg">'+o.g+'</span><span class="tg">All Ages</span></div><p>'+o.syn+'</p><a class="play" href="#/t/'+o.id+'"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>Play</a></div></div>'});
+h+='<div class="th">';HERO.forEach(function(o,i){h+='<button data-i="'+i+'" class="'+(i?'':'on')+'" aria-label="'+o.t+'">'+poster(o)+'</button>'});h+='<button class="nx" id="hn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>';$('#hero').innerHTML=h;
+function go(i){hi=(i+HERO.length)%HERO.length;$$('#hero .hs').forEach(function(e,k){e.classList.toggle('on',k==hi)});$$('#hero .th button[data-i]').forEach(function(e,k){e.classList.toggle('on',k==hi)})}
+$$('#hero .th button[data-i]').forEach(function(b){b.onclick=function(){go(+b.dataset.i);rst()}});$('#hn').onclick=function(){go(hi+1);rst()};
+function rst(){clearInterval(ht);ht=setInterval(function(){if(!document.hidden&&$('#home').style.display!='none')go(hi+1)},6500)}rst()}
+function buildRows(){var h='';NFSHELVES.forEach(function(sh){var its=ALL.filter(function(o){return o.shelf==sh.id});
+h+='<section class="row'+(sh.rank?' rk':'')+'" id="r_'+sh.id+'"><div class="rh"><h2>'+sh.name+(sh.kids?' &#127752;':'')+'</h2><button data-v="'+sh.id+'">View all &rsaquo;</button></div><div class="sc-w"><button class="arw l" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sr">'+its.map(function(o,i){return card(o,i,sh.rank)}).join('')+'</div><button class="arw r" aria-label="More"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>'});
+$('#rows').innerHTML=h;
+$$('.row').forEach(function(r){var s=$('.sr',r),L=$('.arw.l',r),R=$('.arw.r',r);R.onclick=function(){s.scrollBy({left:s.clientWidth*.8,behavior:'smooth'})};L.onclick=function(){s.scrollBy({left:-s.clientWidth*.8,behavior:'smooth'})};
+s.addEventListener('scroll',function(){L.style.display=s.scrollLeft>20?'grid':'none';R.style.display=s.scrollLeft+s.clientWidth>=s.scrollWidth-20?'none':'grid'});
+$('.rh button',r).onclick=function(){r.classList.toggle('all');this.innerHTML=r.classList.contains('all')?'Show less &lsaquo;':'View all &rsaquo;'}});
+$('#ddm').innerHTML=NFSHELVES.map(function(s){return '<button data-s="'+s.id+'">'+s.name+'</button>'}).join('');
+$$('#ddm button').forEach(function(b){b.onclick=function(){$('#dd').classList.remove('o');location.hash='#/';setTimeout(function(){var e=$('#r_'+b.dataset.s);if(e)window.scrollTo({top:e.offsetTop-70,behavior:'smooth'})},60)}})}
+function title(id){var o=ALL[id];if(!o)return;var n=o.eps,t1=Math.min(50,n);
+var h='<a class="bk" href="#/" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a><div class="tpw"><div class="pl">'+poster(o,360,640)+'<span class="wmk">N</span><div class="ct"><span class="pb"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span><b>Coming soon</b><small>This is a preview. The film for this title is not made yet.</small></div><div class="ptt" style="color:'+NFArt.ink(o.pal,o.kids)+';'+(o.kids?"font-family:'Baloo 2',cursive;":'')+'">'+o.t+'</div></div>';
+h+='<div class="pn"><div class="bc"><a href="#/">Home</a><span>/</span><a href="#/">'+shName(o.shelf)+'</a><span>/</span><span>Episode 1</span></div><h1>Episode 1 - '+o.t+' Full Movie</h1><h4>Plot of Episode 1</h4><p id="pp">'+o.syn+'</p><div class="tags">'+o.tags.map(function(x){return '<span class="tg">'+x+'</span>'}).join('')+'<span class="tg">'+o.type+'</span><span class="tg">Preview</span></div>';
+h+='<div class="ac"><button data-m="Saved to your list in the real app. This is a preview."><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 5.800-8 11-8 11z"/></svg>Like</button><button data-m="Saved to your list in the real app. This is a preview."><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>Save</button><button data-m="Sharing is switched off in the preview."><svg viewBox="0 0 24 24"><path d="M14 4l8 7-8 7v-4.500c-7 0-10 2-12 6 1-7 4-11.500 12-12.500z"/></svg>Share</button></div>';
+h+='<div class="et"><div>'+(n>50?'<button class="on" data-r="0">1 - 50</button><button data-r="1">51 - '+n+'</button>':'<button class="on">1 - '+n+'</button>')+'</div><span class="al">All Episodes &rsaquo;</span></div><div class="eg" id="eg"></div><div class="note">Preview only. No episodes are filmed. Tap any number and Noorflix will say so, honestly. The picture is drawn art, not a film still.</div></div></div>';
+h+='<div id="more"><div class="rh"><h2>More like this</h2></div><div class="sr">'+ALL.filter(function(x){return x.shelf==o.shelf&&x.id!=o.id}).concat(ALL.filter(function(x){return x.g==o.g&&x.shelf!=o.shelf})).slice(0,10).map(function(x,i){return card(x,i)}).join('')+'</div></div>';
+$('#tp').innerHTML=h;var pn=$('#pp');if(o.syn.length>150){pn.innerHTML=o.syn.slice(0,140)+'... <b id="mr">More</b>';$('#mr').onclick=function(){pn.textContent=o.syn}}
+function eps(r){var a=r?51:1,b=r?n:t1,s='';for(var i=a;i<=b;i++)s+='<button class="'+(i==1?'on':'')+'" data-e="'+i+'">'+i+'</button>';$('#eg').innerHTML=s;$$('#eg button').forEach(function(x){x.onclick=function(){toast(SOON)}})}eps(0);
+$$('.et button[data-r]').forEach(function(b){b.onclick=function(){$$('.et button').forEach(function(x){x.classList.toggle('on',x===b)});eps(+b.dataset.r)}});
+$$('.ac button').forEach(function(b){b.onclick=function(){toast(b.dataset.m)}});$('.pb').onclick=$('.ct').onclick=function(){toast(SOON)};
+document.title=o.t+' - Noorflix (preview)'}
+function shName(id){for(var i=0;i<NFSHELVES.length;i++)if(NFSHELVES[i].id==id)return NFSHELVES[i].name;return ''}
+function route(){var m=location.hash.match(/^#\/t\/(\d+)/);var tp=$('#tp'),hm=$('#home');
+if(m){hm.style.display='none';tp.style.display='block';title(+m[1]);window.scrollTo(0,0);$('#mh').classList.remove('on')}else{tp.style.display='none';hm.style.display='block';$('#mh').classList.add('on');document.title='Noorflix (preview)'}}
+window.addEventListener('hashchange',route);
+window.addEventListener('scroll',function(){$('#nav').classList.toggle('sc',scrollY>30)});
+$('#cat').onclick=function(e){e.stopPropagation();$('#dd').classList.toggle('o')};document.addEventListener('click',function(){$('#dd').classList.remove('o')});
+$('#brand').onclick=function(){if(parent!==window)parent.postMessage({noorflix:'close'},'*');else location.href='../'};
+$('#jn').onclick=function(){toast('Joining is not switched on. This is a preview.')};$('#hist').onclick=function(){toast('Your watch history will show here. This is a preview.')};
+function srch(q){q=q.toLowerCase().trim();var r=q?ALL.filter(function(o){return (o.t+' '+o.g+' '+o.syn+' '+o.shelf).toLowerCase().indexOf(q)>-1}):ALL.slice(0,12);$('#sr').innerHTML=r.length?r.map(function(o,i){return card(o,i)}).join(''):'<p style="color:#a799c6">No titles match. Try Eid, bakery, family or desert.</p>';$$('#sr .cd').forEach(function(a){a.onclick=function(){$('#sx').style.display='none'}})}
+$('#sb').onclick=function(){$('#sx').style.display='block';srch('');$('#si').value='';$('#si').focus()};$('#sxc').onclick=function(){$('#sx').style.display='none'};$('#si').oninput=function(){srch(this.value)};
+document.addEventListener('keydown',function(e){if(e.key=='Escape'){$('#sx').style.display='none'}});
+buildHero();buildRows();route();
+})();
+</script></body></html>
