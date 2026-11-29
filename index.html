@@ -234,7 +234,35 @@ var best=null,bs=-1;c.forEach(function(x){var sc=JSON.stringify(x.S).length+(/ba
 var rest=c.filter(function(x){return x!==best}).map(function(x){return{id:x.id,name:x.name,S:x.S}});
 L.setItem('nz_archive_v1',JSON.stringify(rest));L.setItem('nz_live',JSON.stringify(best.S));L.setItem('nz_past','[]');L.setItem('nz_one_done','1');
 window.__nzOne={kept:best.name||'your project',n:rest.length}}catch(e){}})();
-document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var o=window.__nzOne;if(!o)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#1a1030;color:#fff;border-radius:14px;padding:12px 16px;font:400 14px/20px Inter,system-ui;box-shadow:0 12px 40px rgba(20,8,50,.35);max-width:92vw;display:flex;gap:14px;align-items:center';d.innerHTML='<span>One project kept: <b>'+String(o.kept).replace(/[<&]/g,'')+'</b>. '+o.n+' others are archived, not deleted.</span><a href="?restore=1" style="color:#c9b8ff;font-weight:600;white-space:nowrap">Undo</a><button style="all:unset;cursor:pointer;color:#bbb;font-size:18px" onclick="this.parentNode.remove()">\u00d7</button>';document.body.appendChild(d);setTimeout(function(){d.remove()},20000)},1500)});</script></head><body data-build="b307-1722">
+document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var o=window.__nzOne;if(!o)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#1a1030;color:#fff;border-radius:14px;padding:12px 16px;font:400 14px/20px Inter,system-ui;box-shadow:0 12px 40px rgba(20,8,50,.35);max-width:92vw;display:flex;gap:14px;align-items:center';d.innerHTML='<span>One project kept: <b>'+String(o.kept).replace(/[<&]/g,'')+'</b>. '+o.n+' others are archived, not deleted.</span><a href="?restore=1" style="color:#c9b8ff;font-weight:600;white-space:nowrap">Undo</a><button style="all:unset;cursor:pointer;color:#bbb;font-size:18px" onclick="this.parentNode.remove()">\u00d7</button>';document.body.appendChild(d);setTimeout(function(){d.remove()},20000)},1500)});</script><style id='cf1'>
+#shp .shcm .shbu[data-th="1"]:not(:has(button)){display:none!important}
+#shp .shcm .shbu.nzfx{background:#fff7ed!important;border:1px solid #f3dcc2!important;border-radius:14px!important;padding:12px 14px!important;margin:8px 0!important;color:#5a3a12!important}
+#shp .shcm .shbu.nzfx b{display:block;font-weight:600;color:#7a3f08;margin-bottom:2px}
+#shp .shcm .shbu.nzfx span{display:block;font-size:13px;line-height:19px;color:#6b4a22}
+#shp .shcm .shbu.nzfx button{all:unset;cursor:pointer;margin-top:10px;display:inline-block;height:30px;line-height:30px;padding:0 14px;border-radius:99px;background:#2a1650;color:#fff;font:500 13px/30px Inter,system-ui}
+#shp .shth .shts{max-height:none!important;overflow:visible!important;margin:6px 0 4px!important;padding:2px 0 2px 14px!important;border-left:2px solid #e4dcf5!important;display:block}
+#shp .shth .shts h4{font:500 13px/20px Inter,system-ui!important;margin:6px 0 0!important;color:#2a1650!important;display:flex;gap:8px;align-items:center}
+#shp .shth .shts h4:before{content:"\2713";display:inline-flex;width:16px;height:16px;border-radius:50%;background:#e9f7ee;color:#1f8a4c;font-size:10px;align-items:center;justify-content:center;flex:none}
+#shp .shth .shts p{display:none!important}
+#shp .shth button{white-space:nowrap}
+#shp .nzvx{display:flex!important;justify-content:flex-end;gap:2px;margin:-2px 0 6px!important;opacity:.6}
+#shp .nzrx{opacity:.5;margin:0 0 6px!important;transform:scale(.9);transform-origin:left center}
+#shp .nzrx.nzhide{display:none!important}
+#shp .shvc{max-width:100%!important;box-sizing:border-box!important;overflow:hidden}
+#shp .shcm,#shp .shch{min-width:0;max-width:100%;overflow-wrap:anywhere}
+</style><script id='cf1js'>(function(){var FM={'photo':'The photo maker is busy for today.','logos':'The logo maker is busy right now.','names, prices and plan':'I could not finish your names, prices and plan.','posts, ad and notes':'I could not finish your posts, ad and notes.'};
+function proj(){try{var r=JSON.parse(localStorage.getItem('nz_live')||'{}');return ((r.read&&r.read.company)||'').replace(/\s*\((working name|working title)\)\s*/i,'').trim()}catch(e){return''}}
+function retryNth(i){var f=document.querySelectorAll('.failx');var n=f[i]||f[0];if(n)n.click();else if(window.nzToast)window.nzToast('Nothing to retry right now.')}
+function fix(){var cm=document.getElementById('shcm');if(!cm)return;
+var bad=cm.querySelectorAll('.shbu.bad:not(.nzfx)');bad.forEach(function(b){var t=b.textContent,m=/Could not finish:\s*([^(]+?)\s*\(/.exec(t);var nm=m?m[1].trim():'';var who=(b.querySelector('b')||{}).textContent||'';var idx=[].indexOf.call(cm.querySelectorAll('.shbu.bad'),b);var msg=FM[nm]||(nm?('I could not finish your '+nm+' this time.'):'Something did not finish this time.');b.classList.add('nzfx');b.innerHTML='<b>'+msg.replace(/[<&]/g,'')+'</b><span>Nothing was lost. You can try again now, or later.</span><button type="button">Retry</button>';b.querySelector('button').onclick=function(){retryNth(idx)}});
+cm.querySelectorAll('.shts').forEach(function(l){if(l.dataset.nzt)return;l.dataset.nzt=1;var seen=0;[].slice.call(l.querySelectorAll('h4')).forEach(function(h){var tx=h.textContent;if(/^Waiting for your OK/.test(tx)){seen++;if(seen>1||0){var pp=h.nextElementSibling;if(pp&&pp.tagName==='P')pp.remove();h.remove()}else{h.textContent='Waiting for your OK on a few things';}}else if(/^Review$/.test(tx)){var p2=h.nextElementSibling;if(p2&&p2.tagName==='P')p2.remove();h.remove()}})});
+cm.querySelectorAll('.shbu:not(.u) > b+*,.shbu').forEach(function(b){if(/^All done for now\./.test((b.textContent||'').replace(/^Noor/,'').trim())&&!b.dataset.nza){b.dataset.nza=1;var bb=b.querySelector('b');if(bb){b.innerHTML='';b.appendChild(bb);b.appendChild(document.createTextNode('All set. Ask me for anything else, like "write a post for Friday".'))}}});
+var rx=cm.querySelectorAll('.nzrx');rx.forEach(function(r,i){r.classList.toggle('nzhide',i<rx.length-1)})}
+var pend=0,mo=new MutationObserver(function(){if(pend)return;pend=1;setTimeout(function(){pend=0;mo.disconnect();try{fix()}catch(e){}go()},120)});
+function go(){var sp=document.getElementById('shp');if(sp)mo.observe(sp,{childList:true,subtree:true})}
+go();
+setInterval(function(){var sp=document.getElementById('shp'),ty=document.getElementById('typer');if(!sp||!ty||!sp.classList.contains('on'))return;var n=proj();if(!n)return;var want='Ask Noor about '+n+', or give a job\u2026';if(ty.placeholder!==want)ty.placeholder=want},900);
+})();</script></head><body data-build="b307-1722">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
