@@ -218,7 +218,7 @@ html[data-st="3"] .node.forming{background:linear-gradient(135deg,rgba(79,123,25
 html[data-st="3"] .bs,html[data-st="3"] #res button,html[data-st="3"] #apb button[data-ok]{background:linear-gradient(135deg,#4f7bff,#8b3ff0)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 18px -6px rgba(79,123,255,.8)!important}
 html[data-st="3"] .forming .nlbl,html[data-st="3"] #res .brief .lb{color:#f6dc9a!important}html[data-st="3"] .forming{color:#fff!important}
 html[data-st="3"] #apb .it2.nd{background:#fff4f4!important}
-</style></head><body data-build="b263-1258">
+</style></head><body data-build="b264-1260">
 <div style="position:fixed;inset:0;z-index:0;background:url(assets/hero-backdrop-nolady.jpg) center/cover"></div><div style="position:fixed;inset:0;z-index:1;background:linear-gradient(160deg,rgba(122,53,232,.66),rgba(42,16,98,.76) 78%)"></div>
 <div class="logo"><img src="assets/noorizq-logo-crisp.png" alt="Noorizq"></div>
 <div id="hd" style="height:0"></div>
@@ -463,10 +463,10 @@ document.addEventListener('click',()=>p.classList.remove('o'));
 window._actAdd=o=>{feed.unshift(o);draw();};const _go=window.go;window.go=function(t){t=(t||'').trim();if(t){feed.unshift({me:1,t:'just now',x:'You: "'+t+'"',w:'',u:0});draw();}return _go(t);};
 })();
 
-var BUILD='b263-1258';
+var BUILD='b264-1260';
 fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/data-build="([^"]+)"/);if(m&&m[1]!==BUILD&&location.search.indexOf(m[1])<0)location.replace(location.pathname+'?v='+m[1]);}).catch(()=>{});
 </script>
-<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b263-1258</div>
+<div id="bld" style="position:fixed;left:10px;bottom:4px;z-index:40;font:600 9px Sora;color:rgba(255,255,255,.55);pointer-events:none">build b264-1260</div>
 
 <script>
 document.querySelectorAll('.ag').forEach(e=>{const r=e.dataset.r;e.querySelector('.avs').outerHTML=AV(r,30);e.querySelector('b').textContent=CREW[r].n;});
@@ -805,7 +805,7 @@ body.lv #sg1,body.lv #sg2{display:none!important}
 @media(max-width:640px){#nzmute{top:20px;left:128px}}
 @media(max-width:640px){.node:has(.pp){min-height:200px!important;height:200px}}
 @media(max-width:640px){.canvas>.node:nth-child(4){top:8px!important}}
-</style><script>(function(){var BV='b263-1258',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
+</style><script>(function(){var BV='b264-1260',errs=[];window.addEventListener('error',function(e){errs.push(String(e.message||e.type).slice(0,120))});
 try{fetch('version.json?x='+Date.now()+Math.random(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BV&&sessionStorage.getItem('nzr')!==j.b){sessionStorage.setItem('nzr',j.b);location.replace(location.pathname+'?v='+j.b+'&r='+Date.now()+location.hash)}}).catch(function(){})}catch(e){}
 try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 setTimeout(function(){if(window.__nzlive)return;var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1b0d3d;color:#fff;font:16px/1.5 system-ui;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML='<div style="max-width:420px"><b style="font-size:20px">This page did not load properly</b><p>You are seeing an old or broken copy (build '+BV+'). Nothing was lost.</p><p>1. Open the invite link again in a <b>new private tab</b>.<br>2. If it still fails, tell us the code below.</p><p style="font:12px monospace;opacity:.7">'+(errs[0]||'no error captured')+'</p><button onclick="location.href=location.pathname+\'?r=\'+Date.now()+location.hash" style="padding:12px 22px;border:0;border-radius:99px;background:#f2d795;font-weight:700">Reload fresh</button></div>';document.body.appendChild(d)},5000)})();</script>
@@ -2853,4 +2853,29 @@ if(!wn.dataset.g){var bt={};[].forEach.call(wn.querySelectorAll('button'),functi
 wn.innerHTML='';wn.appendChild(h('Workspace'));wn.appendChild(bt['Workspace']);wn.appendChild(bt['Plans and credits']);wn.appendChild(h('Access'));wn.appendChild(bt['People']);wn.appendChild(h('Security'));wn.appendChild(bt['Privacy and security'])}}
 var h1=document.querySelector('#nzp2 .ws h1');var pg=h1&&h1.parentElement;
 if(h1&&h1.textContent==='Workspace'&&pg&&!pg.querySelector('.nzx')){var x=document.createElement('div');x.className='nzx';x.innerHTML='<h3>Member defaults</h3><p>Set default limits for workspace members.</p><div class="cardx"><div class="rx"><div><b>Default monthly member credit limit</b><span>Preview only. Nothing is limited or charged.</span></div><input class="t" disabled placeholder="No limit"></div></div><h3>Workspace access</h3><p>Who owns and can leave this workspace.</p><div class="cardx"><div class="rx"><div><b>Transfer primary ownership</b><span>Not available in the preview.</span></div><button disabled>Transfer</button></div></div><h3>Danger zone</h3><div class="cardx danger"><div class="rx"><div><b>Delete workspace</b><span>Not available in the preview. Nothing is deleted from here.</span></div><button disabled>Delete workspace</button></div></div>';pg.appendChild(x)}}
-new MutationObserver(ap).observe(document.documentElement,{subtree:true,childList:true});setInterval(ap,600)})()</script></body></html>
+new MutationObserver(ap).observe(document.documentElement,{subtree:true,childList:true});setInterval(ap,600)})()</script><style id='pg84'>#nzacc{position:fixed;inset:0;z-index:320;background:rgba(20,10,40,.45);display:none;align-items:center;justify-content:center;padding:20px}
+#nzacc.on{display:flex}
+#nzacc .bx{width:min(960px,100%);height:min(640px,90vh);background:#fff;border-radius:18px;display:flex;overflow:hidden;box-shadow:0 20px 70px rgba(10,4,30,.4);position:relative;font-family:Inter,system-ui}
+#nzacc .nv{width:220px;flex:none;background:#f6f2fd;padding:16px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+#nzacc .nv h6{margin:14px 10px 4px;font:500 13px Inter;color:#8a80a3}#nzacc .nv h6:first-child{margin-top:0}
+#nzacc .nv button{border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:10px;font:500 14px Inter;color:#2a1650;cursor:pointer}
+#nzacc .nv button.on{background:#e8dffa}
+#nzacc .nv .ws{margin-top:auto;border:1px solid #ddd5ee;background:#fff;text-align:center}
+#nzacc .ct{flex:1;overflow:auto;padding:28px 34px}
+#nzacc .ct h2{margin:0 0 4px;font:600 20px Inter;color:#1a1030}#nzacc .ct p.s{margin:0 0 14px;color:#7b7192;font:400 14px Inter}
+#nzacc .cd{border:1px solid #e4dcf3;border-radius:14px;padding:0 18px;margin-bottom:22px}
+#nzacc .rw{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid #eee8f7}#nzacc .rw:last-child{border:0}
+#nzacc .rw b{display:block;font:600 14px Inter;color:#1a1030}#nzacc .rw span.d{font:400 13px Inter;color:#7b7192}
+#nzacc .rw input{border:1px solid #ddd5ee;border-radius:9px;height:34px;padding:0 10px;font:400 14px Inter;min-width:180px}
+#nzacc .av{width:40px;height:40px;border-radius:50%;background:#7a35e8;color:#fff;display:flex;align-items:center;justify-content:center;font:600 17px Inter}
+#nzacc .x{position:absolute;right:14px;top:12px;border:0;background:transparent;font-size:20px;cursor:pointer;color:#5b5072}
+#nzacc .pv{color:#7b7192;font:400 12px Inter}
+@media(max-width:700px){#nzacc .bx{flex-direction:column}#nzacc .nv{width:auto;flex-direction:row;overflow:auto;padding:10px}#nzacc .nv h6,#nzacc .nv .ws{display:none}#nzacc .ct{padding:18px}}</style><script id='pg84js'>(function(){var D=document;var m=D.createElement('div');m.id='nzacc';D.body.appendChild(m);
+var P={Profile:'<h2>Profile</h2><p class="s">Control how you appear in Noorizq.</p><div class="cd"><div class="rw"><div><b>Avatar</b><span class="d">Your picture. Preview only.</span></div><div class="av">N</div></div><div class="rw"><div><b>Name</b><span class="d">Your full name, as visible to others.</span></div><input value="Noorizq" disabled></div><div class="rw"><div><b>Email</b><span class="d">Not connected in this preview.</span></div><span class="pv">Preview</span></div><div class="rw"><div><b>Profile visibility</b><span class="d">Who can see your profile. Nothing is shared from the preview.</span></div><span class="pv">Private</span></div></div>',
+Preferences:'<h2>Preferences</h2><p class="s">How Noorizq looks and sounds for you.</p><div class="cd"><div class="rw"><div><b>Language</b><span class="d">Plain words, no code.</span></div><span class="pv">English</span></div><div class="rw"><div><b>Appearance</b><span class="d">Light. Dark mode is in the user menu.</span></div><span class="pv">Light</span></div><div class="rw"><div><b>Audio</b><span class="d">Voices only, never music.</span></div><span class="pv">Halal audio</span></div></div>',
+Security:'<h2>Security</h2><p class="s">How you sign in on this device.</p><div class="cd"><div class="rw"><div><b>Sign in</b><span class="d">By private invite link, one use each, 24 hours.</span></div><span class="pv">Invite link</span></div><div class="rw"><div><b>Passwords and codes</b><span class="d">None are stored or asked for in the preview.</span></div><span class="pv">Not used</span></div></div>'};
+function show(k){m.querySelector('.ct').innerHTML=P[k];[].forEach.call(m.querySelectorAll('.nv [data-k]'),function(b){b.classList.toggle('on',b.dataset.k===k)})}
+m.innerHTML='<div class="bx"><button class="x" aria-label="Close">\u2715</button><div class="nv"><h6>Account settings</h6><button data-k="Profile" class="on">Noorizq</button><button data-k="Preferences">Preferences</button><button data-k="Security">Security</button><button class="ws" data-ws="1">Workspace settings</button></div><div class="ct"></div></div>';
+m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.x'))m.classList.remove('on');var b=e.target.closest('[data-k]');if(b)show(b.dataset.k);if(e.target.closest('[data-ws]')){m.classList.remove('on');var w=D.querySelector('#nzws');if(w)w.click();setTimeout(function(){var x=[].find.call(D.querySelectorAll('#nzwm .wb'),function(q){return /Workspace settings/.test(q.textContent)});if(x)x.click()},200)}});
+window.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('#nzam .r');if(r&&r.textContent.trim()==='Account settings'){e.stopImmediatePropagation();e.preventDefault();var a=D.querySelector('#nzam');if(a)a.classList.remove('on');show('Profile');m.classList.add('on')}},true);
+D.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('on')})})()</script></body></html>
