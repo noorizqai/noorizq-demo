@@ -319,7 +319,7 @@ function makeProject(lc,pim){try{var rd=B.rd||{};var sm=cv(600,600);sm.getContex
  var rdd={company:B.name,offer:rd.offer||B.pitch||B.tag||'',audience:B.who||rd.audience||'',tone:rd.tone||'',reflection:rd.reflection||'',colours:rd.colours||[],facts:rd.facts||[]};
  var lg2=(B.steps||[]).slice().reverse().map(function(x){return{who:'Noor',t:'now',x:x}});if(!lg2.length)lg2=[{who:'Noor',t:'now',x:'Starter kit built in onboarding.'}];
  var S={idea:B.idea,at:Date.now(),log:lg2,fl:{},step:'',read:rdd,a1:a1,a2:a2,logos:[logo],sel:0,lv:false,lk:false,fromOnb:1};
- var ph=null;try{if(pim){var pc=cv(640,640);cover(pc.getContext('2d'),pim,0,0,640,640);ph=pc.toDataURL('image/jpeg',.8)}}catch(e){}
+ var ph=null;try{if(pim){var pc=cv(1200,900);cover(pc.getContext('2d'),pim,0,0,1200,900);ph=pc.toDataURL('image/jpeg',.8)}}catch(e){}
  if(ph)S.photo=ph;else S.fl.photo=1;
  var prev=null;try{prev=JSON.parse(L.getItem('nz_live')||'null')}catch(e){}
  if(!B.rid)B.rid=Date.now();S.rid=B.rid;
