@@ -214,10 +214,13 @@ async function run(idea,ck){
  B.aud=aud;ANS.aud=aud;B.btype=/shops|businesses|founders|offices/i.test(aud)?'b2b':'b2c';if(!B.rd||!B.rd.audience)B.who=aud;B.steps.push('First customers picked by you: '+aud);ckp();
  noor('Lovely. Watch your brand come together - every piece lands below, made for '+esc(B.name)+'.');
  s=stat('Finding free photos that match your idea');var qw=(B.idea.replace(/[^A-Za-z ]/g,' ').split(/\s+/).filter(function(x){return x.length>2&&!/^(sell|selling|open|opening|start|starting|make|making|build|run|running|launch|the|and|for|with|from|want|business|online|halal|new|small|home|shop|store)$/i.test(x)}).slice(0,3).join(' '))||B.c.word;
- B.pims=await stockImgs(qw,4);
- if(B.pims.length){B.psrc='Free stock photos matched to your idea';s.ok('Found '+B.pims.length+' free stock photos for "'+qw+'"')}
+ B.pims=await stockImgs(qw,4);var nstock=B.pims.length;
+ if(nstock){B.psrc='Free stock photos matched to your idea';s.ok('Found '+nstock+' free stock photos for "'+qw+'"')}
  else{B.pims=[mkBrand(B,0),mkBrand(B,1),mkBrand(B,2)];B.psrc='Brand-colour artwork, no stock photo matched';s.ok('No stock photo matched, so I used your brand colours')}
  B.steps.push(B.psrc);
+ var aiH=null;try{s=stat('Making your hero photo with free AI');var purl='https://image.pollinations.ai/prompt/'+encodeURIComponent(qw+', professional photo, warm light')+'?width=768&height=768&seed='+(1000+Math.floor(Math.random()*9000));aiH=await Promise.race([imgU('https://images.weserv.nl/?url='+encodeURIComponent(purl.replace(/^https?:\/\//,''))+'&w=1200&h=900&fit=cover'),new Promise(function(r){setTimeout(function(){r(null)},45000)})])}catch(e){}
+ if(aiH&&aiH.width>200){B.pims.unshift(aiH);B.pims=B.pims.slice(0,4);B.psrc='Hero photo made by free AI (pollinations.ai). Posts: '+(nstock?'free stock photos matched to your idea':'brand-colour artwork')+'.';B.steps[B.steps.length-1]=B.psrc;s.ok('Hero photo made by free AI - labelled on the website')}
+ else{s.ok('Free AI busy, kept '+(nstock?'stock photos':'brand colours')+' for the hero')}
  s=stat('Writing your posts, ad and research');var ok2=ok1&&(RESUME&&B.s2?true:await aiS2(B));await sleep(200);ckp();s.ok(ok2?'Posts, ad and research written by AI':'Used templates for posts, ad and research');
  B.steps.push(ok2?'Posts, ad and research written by AI':'Posts, ad and research from templates');
  var AIT=ok2?'AI-written':(ok1?'Part AI':'Template');state.ai=[okR,ok1,ok2];
