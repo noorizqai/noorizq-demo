@@ -228,7 +228,7 @@ async function aiS2(B){try{var b=await genesis({action:'assets',stage:2});if(!b|
 var F=[];
 function addF(n,b){F=F.filter(function(x){return x[0]!==n});F.push([n,b]);folderUpd(1)}
 function folderUpd(create){if(!fcard){if(!create)return;fcard=card({t:'Your files',tag:'Live',m:'Each file lands here as it is made. Nothing is sent or published.',h:'<ul class="pr"></ul>',b:[['Download everything (ZIP)',async function(){dl(await zip(F),slug()+'-starter-kit.zip')}]]})}var u=fcard.querySelector('ul.pr');if(!u)return;u.innerHTML=F.map(function(f,i){return '<li><span>'+esc(f[0])+'</span><a data-i="'+i+'" href="#" style="color:#5b3aa8;font-size:13px">'+kb(f[1])+' \u00b7 Download</a></li>'}).join('');u.querySelectorAll('a[data-i]').forEach(function(a){a.onclick=function(e){e.preventDefault();var f=F[+a.getAttribute('data-i')];dl(f[1],f[0])}})}
-function ckp(extra){try{var o={v:1,rid:B.rid,idea:B.idea,ans:ANS,B:{name:B.name,tag:B.tag,items:B.items,who:B.who,cta:B.cta,adH:B.adH,adT:B.adT,posts:B.posts,pitch:B.pitch,plan:B.plan,research:B.research,audit:B.audit,icp:B.icp,s1plan:B.s1plan,a1:B.a1,a2:B.a2,rd:B.rd,ai:B.ai,s1:B.s1,s2:B.s2,energy:B.energy,aud:B.aud,btype:B.btype,logoStyle:B.logoStyle,psrc:B.psrc,steps:B.steps,link:B.link},fin:0};if(extra)for(var k in extra)o[k]=extra[k];L.setItem('nz_onbrun',JSON.stringify(o))}catch(e){}}
+function ckp(extra){try{if(B){if(B.name&&!ANS.name)ANS.name=B.name;if(B.energy&&!ANS.energy)ANS.energy=B.energy;if(B.aud&&!ANS.aud)ANS.aud=B.aud;if(B.logoStyle!=null&&ANS.logo==null)ANS.logo=B.logoStyle}var o={v:1,rid:B.rid,idea:B.idea,ans:ANS,B:{name:B.name,tag:B.tag,items:B.items,who:B.who,cta:B.cta,adH:B.adH,adT:B.adT,posts:B.posts,pitch:B.pitch,plan:B.plan,research:B.research,audit:B.audit,icp:B.icp,s1plan:B.s1plan,a1:B.a1,a2:B.a2,rd:B.rd,ai:B.ai,s1:B.s1,s2:B.s2,energy:B.energy,aud:B.aud,btype:B.btype,logoStyle:B.logoStyle,psrc:B.psrc,steps:B.steps,link:B.link},fin:0};if(extra)for(var k in extra)o[k]=extra[k];L.setItem('nz_onbrun',JSON.stringify(o))}catch(e){}}
 /* ---------- minimal DOCX via zip() ---------- */
 function docx(title,paras){
  function xp(t,b){return '<w:p><w:r>'+(b?'<w:rPr><w:b/></w:rPr>':'')+'<w:t xml:space="preserve">'+String(t).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</w:t></w:r></w:p>'}
@@ -238,9 +238,10 @@ function docx(title,paras){
  var dc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'</w:body></w:document>';
  return zip([['[Content_Types].xml',new Blob([ct],{type:'application/xml'})],['_rels/.rels',new Blob([rl],{type:'application/xml'})],['word/document.xml',new Blob([dc],{type:'application/xml'})]])}
 async function run(idea,ck){
- state={};F=[];fcard=null;RESUME=!!ck;FAST=!!ck;ANS=(ck&&ck.ans)||{};
+ state={};F=[];fcard=null;RESUME=!!ck;FAST=!!ck;ANS=(ck&&ck.ans)||{};var FIN=!!(ck&&ck.fin);
  B=build(idea,false);if(ck&&ck.B)Object.assign(B,ck.B);
  B.idea=idea;if(!B.rid)B.rid=Date.now();
+ if(ck&&ck.B){if(/^undefined$/i.test(String(B.name||'')))B.name='';if(!ANS.name&&B.name)ANS.name=B.name;if(!ANS.energy&&B.energy)ANS.energy=B.energy;if(!ANS.aud&&B.aud)ANS.aud=B.aud;if(ANS.logo==null&&B.logoStyle!=null)ANS.logo=B.logoStyle}
  if(!ck){earlyProject();try{if(window.nzSh){nzSh.setS(JSON.parse(L.getItem('nz_live')||'null'));nzSh.toProject()}}catch(e){}mount()}
  if(ck){try{if(window.nzSh)nzSh.toProject()}catch(e){}setTimeout(mount,400)}
  you(idea);await sleep(400);
@@ -335,16 +336,16 @@ async function run(idea,ck){
  if(saved){done0=true;ckp();try{if(window.nzSh){nzSh.setS(JSON.parse(L.getItem('nz_live')||'null'));nzSh.toProject();setTimeout(mount,200)}}catch(e){}
   noor('Saved to your workspace. Your project is in the sidebar, and your website preview and files are on the right. Everything is a preview - nothing switches on its own.')}
  noor('Your starter kit is ready. One last step: the <b>Touchless check</b>. You approve with a nod and skip with a shake of the head, no typing. The camera is off in this preview, so tap instead.');
- if(RESUME&&ANS.goal!=null){goal(ANS.goal)}else{FAST=false;card({t:'Touchless check',tag:'PREVIEW',m:'Camera is off. Tap to try it. Nothing is recorded.',b:[['Nod (approve)',function(){ANS.goal=true;ckp();goal(true)}],['Shake (not now)',function(){ANS.goal=false;ckp();goal(false)},1]]})}
+ if(RESUME&&(ANS.goal!=null||FIN)){goal(ANS.goal!=null?ANS.goal:true)}else{FAST=false;card({t:'Touchless check',tag:'PREVIEW',m:'Camera is off. Tap to try it. Nothing is recorded.',b:[['Nod (approve)',function(){ANS.goal=true;ckp();goal(true)}],['Shake (not now)',function(){ANS.goal=false;ckp();goal(false)},1]]})}
  function goal(ok){noor((ok?'Approved. ':'OK, noted. ')+'Meet your <b>AI employee</b> - the same Noor you have been talking to. It works for '+esc(B.name)+' around the clock, and everything you just saw land was its first shift, not a demo reel.');
   card({t:'Meet your AI employee',tag:'PREVIEW',m:'What to send it: type like you would message a real employee - "write a post for Friday", "check my prices", "reply to a customer". Voice notes work too in the live version. Nothing is sent or posted without your yes.',b:[['What can you do?',function(){job('what can you do?')},1]]});
   setTimeout(plan90,700)}
  function plan90(){noor('Your <b>90-day plan</b> for '+esc(B.name)+' is ready (PDF above). Happy with it? Every morning I will ask before I do anything. In this preview nothing runs by itself.');
-  if(RESUME&&ANS.plan){you(ANS.plan);if(/^Start/.test(ANS.plan))day1();else{noor('Tell me what to change in the plan and I will redo that part.');fin()}return}
+  if(RESUME&&(ANS.plan||FIN)){you(ANS.plan||'Start Day 1');if(/^Start/.test(ANS.plan||'Start'))day1();else{noor('Tell me what to change in the plan and I will redo that part.');fin()}return}
   FAST=false;chips(['Start Day 1','Change the plan'],function(x){you(x);ANS.plan=x;ckp();if(/^Start/.test(x))day1();else{noor('Tell me what to change in the plan and I will redo that part.');fin()}})}
  function day1(){var wk=(B.plan&&B.plan[0]&&B.plan[0][1]&&B.plan[0][1][0])?B.plan[0][1][0]:'Finish your logo, photos and price list.';
   state.goal='Start Day 1';
-  if(RESUME&&ANS.day1){setTimeout(fin,500);return}
+  if(RESUME&&(ANS.day1||FIN)){setTimeout(fin,500);return}
   noor('Here is your <b>Day 1 task</b> - and I have already done it for you:');
   card({t:'Day 1 task - done for you',tag:'PREVIEW',m:'Done by Noor, your AI employee. In the live version I check with you before anything goes out.',h:'<p style="font-size:14px;margin:8px 0 0">'+esc(wk)+'</p>',b:[['Great - what is next?',function(){ANS.day1='Done';ckp();fin()}],['Change it',function(){ANS.day1='Skip';ckp();noor('Tell me what to change and I will redo that part.');fin()},1]]})}
  function fin(){noor('You are all set. <b>Your next steps:</b><br>1. Download your files above - logo, price list, website, posts, documents.<br>2. Check the prices against your costs - they are AI estimates.<br>3. Post your first post this week - it is written and designed for you.<br><br>Your AI employee team: <b>Noor</b> (lead), <b>Mira</b> (writing), <b>Layla</b> (design), <b>Farah</b> (prices and money), <b>Sami</b> (customers). Want me to change anything? Type it below. Nothing is sent or posted without your yes.');job(state.opt||'say hello to my new customers',true);done=true;inp.parentNode.style.display='flex';inp.focus();FAST=false;ckp({fin:1});try{if(window.nzSh){nzSh.setS(JSON.parse(L.getItem('nz_live')||'null'));nzSh.toProject();setTimeout(mount,200)}}catch(e){}}
