@@ -46,7 +46,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 var FAST=false;function sleep(ms){return new Promise(function(r){setTimeout(r,FAST?Math.min(ms,35):ms)})}
 function img(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
 function imgU(u){return new Promise(function(res){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=u})}
-async function aiImgsP(qw,n){var out=[];for(var i=0;i<n;i++){if(i>0)await new Promise(function(r){setTimeout(r,46000)});var im=null;try{var purl='https://image.pollinations.ai/prompt/'+encodeURIComponent(qw+(i===0?', professional hero photo, warm light':', professional photo for instagram, no text'))+'?width=768&height=768&seed='+(1000+Math.floor(Math.random()*90000));im=await Promise.race([imgU('https://images.weserv.nl/?url='+encodeURIComponent(purl.replace(/^https?:\/\//,''))+'&w=1200&h=900&fit=cover'),new Promise(function(r){setTimeout(function(){r(null)},60000)})])}catch(e){}if(im&&im.width>200)out.push(im);else break}return out}
+function subjPh(idea){var w=String(idea||'').toLowerCase();var fem=/women|woman|ladies|female|sisters?|girls?/.test(w);var mus=/muslim|islam|hijab|modest|halal/.test(w);var men=/\bmen\b|\bman\b|brothers?|boys?/.test(w);if(fem&&mus)return 'Muslim woman wearing a hijab and modest sportswear, face not visible';if(fem)return 'woman';if(men)return 'man';return ''}
+async function aiImgsP(qw,n,idea){var subj=subjPh(idea);var out=[];for(var i=0;i<n;i++){if(i>0)await new Promise(function(r){setTimeout(r,46000)});var im=null;try{var pr=qw+(subj?', '+subj:'')+(i===0?', professional hero photo, warm light, photorealistic':', professional photo for instagram, no text');var purl='https://image.pollinations.ai/prompt/'+encodeURIComponent(pr)+'?width=1216&height=832&seed='+(1000+Math.floor(Math.random()*90000));im=await Promise.race([imgU('https://images.weserv.nl/?url='+encodeURIComponent(purl.replace(/^https?:\/\//,''))+'&w=1216&h=832&fit=cover'),new Promise(function(r){setTimeout(function(){r(null)},60000)})])}catch(e){}if(im&&im.width>=700)out.push(im);else break}return out}
 async function stockImgs(q,n){var out=[];n=n||4;
  function viaW(u){return 'https://images.weserv.nl/?url='+encodeURIComponent(String(u).replace(/^https?:\/\//,''))+'&w=1200&h=900&fit=cover'}
  var kws=q.toLowerCase().split(/\s+/).filter(function(x){return x.length>2});
@@ -223,7 +224,7 @@ async function run(idea,ck){
  if(nstock){B.psrc='Free stock photos matched to your idea';s.ok('Found '+nstock+' free stock photos for "'+qw+'"')}
  else{B.pims=[mkBrand(B,0),mkBrand(B,1),mkBrand(B,2)];B.psrc='Brand-colour artwork, no stock photo matched';s.ok('No stock photo matched, so I used your brand colours')}
  B.steps.push(B.psrc);
- var aiPr=aiImgsP(qw,4);
+ var aiPr=aiImgsP(qw,4,B.idea);
  s=stat('Writing your posts, ad and research');var ok2=ok1&&(RESUME&&B.s2?true:await aiS2(B));await sleep(200);ckp();s.ok(ok2?'Posts, ad and research written by AI':'Used templates for posts, ad and research');
  B.steps.push(ok2?'Posts, ad and research written by AI':'Posts, ad and research from templates');
  var AIT=ok2?'AI-written':(ok1?'Part AI':'Template');state.ai=[okR,ok1,ok2];
