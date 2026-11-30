@@ -178,9 +178,6 @@ function docx(title,paras){
  return zip([['[Content_Types].xml',new Blob([ct],{type:'application/xml'})],['_rels/.rels',new Blob([rl],{type:'application/xml'})],['word/document.xml',new Blob([dc],{type:'application/xml'})]])}
 async function run(idea,nov){
  state={};F=[];B=build(idea,nov);you(idea);await sleep(400);
- var btype=await new Promise(function(res){noor('Assalamu alaikum! Quick one first: do you sell to everyday <b>people</b>, or to other <b>businesses</b>?');
-  chips(['People (B2C)','Businesses (B2B)'],function(x){you(x);res(/^Businesses/.test(x)?'b2b':'b2c')})});
- B.btype=btype;
  var um=idea.match(/(https?:\/\/[^\s]+|(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|co\.uk|org\.uk|org|net|io|uk|shop|store|co|app|ae|pk)(?:\/[^\s]*)?)(?=\s|$)/i);var link=!!um;var lurl=um?(/^https?:/i.test(um[0])?um[0]:'https://'+um[0]):idea;
  var s=stat(link?'Reading your website with AI':'Reading your idea with AI');var okR=await aiRead(B,link?lurl:idea);
  if(link){var rd=B.rd||{};
@@ -193,16 +190,15 @@ async function run(idea,nov){
  s=stat('Writing your names, prices and plan');var ok1=okR&&await aiS1(B,nov);await sleep(200);s.ok(ok1?'Names, prices and plan written by AI':'Used my templates for this part');
  prog(1);earlyProject();B.steps=[ok1?'Name, prices and plan written by AI. Working name: '+B.name:'Working name: '+B.name+' (template)'];
  if(!link){var nopts=((B.a1&&B.a1.name_options)||[]).map(clean).filter(function(x){return x&&x.length>1&&x.length<40});if(B.name&&nopts.indexOf(B.name)<0)nopts.unshift(B.name);nopts=nopts.slice(0,3);
-  if(nopts.length>=2){var picked=await new Promise(function(res){noor('I came up with a few names. Pick one, or type your own:');chips(nopts.concat(['Type my own']),function(x){you(x);res(x)})});
+  if(nopts.length>=2){var picked=await new Promise(function(res){noor('First, a name. I drafted a few from your idea - take one, or write your own:');chips(nopts.concat(['Type my own']),function(x){you(x);res(x)})});
    if(picked==='Type my own'){var nm2=await new Promise(function(res){card({t:'Your name for it',m:'Type the name you want and tap the button. I rebuild everything with it.',h:'<input id="nzobnm2" placeholder="Type your name" style="width:100%;margin-top:8px;border:1px solid #d9cdee;border-radius:12px;padding:9px 12px;font:inherit">',b:[['Use this name',function(){var v=document.getElementById('nzobnm2').value.trim();if(v.length>1){you(v);res(v)}}]]})});
     B.name=cap(nm2)}else B.name=picked;
    if(okR)await aiS1(B,B.name);B.steps.push('Name picked by you: '+B.name)}}
- var energy=await new Promise(function(res){noor('Pick your brand\u2019s energy:');chips(['Bold and modern','Premium and minimal','Friendly and warm','Playful and colourful','Classic and trusted'],function(x){you(x);res(x)})});
+ var energy=await new Promise(function(res){noor('And the feel of your brand?');chips(['Bold and confident','Calm and premium','Warm and friendly','Fun and colourful','Classic and trusted'],function(x){you(x);res(x)})});
  B.energy=energy;B.steps.push('Brand energy picked by you: '+energy);
- var auds=btype==='b2b'?['Local shops','Online businesses','Busy founders','Offices and teams','Other businesses']:['Local shoppers','Online shoppers','Busy professionals','Parents and families','Students and young adults'];
- var aud=await new Promise(function(res){noor('Who should pay you first? Starting where wins come fastest is usually best.');chips(auds,function(x){you(x);res(x)})});
- B.aud=aud;if(!B.rd||!B.rd.audience)B.who=aud;B.steps.push('First customers picked by you: '+aud);
- noor('That\u2019s everything. I am building your brand now: logo, website, audit, client profile, documents, posts and ads. They land here one by one.');
+ var aud=await new Promise(function(res){noor('Who do you want as your first customers? One clear group makes the first sales easiest.');chips(['Parents and families','Local shoppers','Online shoppers','Busy professionals','Local shops','Other businesses'],function(x){you(x);res(x)})});
+ B.aud=aud;B.btype=/shops|businesses|founders|offices/i.test(aud)?'b2b':'b2c';if(!B.rd||!B.rd.audience)B.who=aud;B.steps.push('First customers picked by you: '+aud);
+ noor('Lovely. Watch your brand come together - every piece lands below, made for '+esc(B.name)+'.');
  s=stat('Finding free photos that match your idea');var qw=(B.idea.replace(/[^A-Za-z ]/g,' ').split(/\s+/).filter(function(x){return x.length>2&&!/^(sell|selling|open|opening|start|starting|make|making|build|run|running|launch|the|and|for|with|from|want|business|online|halal|new|small|home|shop|store)$/i.test(x)}).slice(0,3).join(' '))||B.c.word;
  B.pims=await stockImgs(qw,4);
  if(B.pims.length){B.psrc='Free stock photos matched to your idea';s.ok('Found '+B.pims.length+' free stock photos for "'+qw+'"')}
@@ -269,7 +265,7 @@ async function run(idea,nov){
  if(saved){done0=true;var gob=function(){location.href=location.pathname+'?open=1'};var sc2=card({t:'Saved to your workspace',tag:'PREVIEW',m:'Your project is in Projects and the sidebar, with the logo, prices, website, posts, ad and plan. The downloads stay in the folder above.',h:'<p class="cdn" style="font-size:13px;color:#6f6490;margin:8px 0 0">Tap Open my project when you are ready. Nothing switches on its own.</p>',b:[['Open my project',function(){gob()}],['Stay here',function(){var q2=sc2.querySelector('.cdn');if(q2)q2.textContent='OK, staying here. Open it any time from Projects.'},1]]});await sleep(300)}
  noor('Your starter kit is ready. One last step: the <b>Touchless check</b>. You approve with a nod and skip with a shake of the head, no typing. The camera is off in this preview, so tap instead.');
  card({t:'Touchless check',tag:'PREVIEW',m:'Camera is off. Tap to try it. Nothing is recorded.',b:[['Nod (approve)',function(){goal(true)}],['Shake (not now)',function(){goal(false)},1]]});
- function goal(ok){noor((ok?'Approved. ':'OK, noted. ')+'Meet your <b>AI employee</b>: the same Noor you have been chatting with. It works for '+esc(B.name)+' around the clock - no shifts, no days off. It just built your brand, your documents and your posts. That was not a demo reel - that was it working.');
+ function goal(ok){noor((ok?'Approved. ':'OK, noted. ')+'Meet your <b>AI employee</b> - the same Noor you have been talking to. It works for '+esc(B.name)+' around the clock, and everything you just saw land was its first shift, not a demo reel.');
   card({t:'Meet your AI employee',tag:'PREVIEW',m:'What to send it: type like you would message a real employee - "write a post for Friday", "check my prices", "reply to a customer". Voice notes work too in the live version. Nothing is sent or posted without your yes.',b:[['What can you do?',function(){job('what can you do?')},1]]});
   setTimeout(plan90,700)}
  function plan90(){noor('Your <b>90-day plan</b> for '+esc(B.name)+' is ready (PDF above). Happy with it? Every morning I will ask before I do anything. In this preview nothing runs by itself.');
