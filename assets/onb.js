@@ -47,6 +47,37 @@ var FAST=false;function sleep(ms){return new Promise(function(r){setTimeout(r,FA
 function img(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
 function imgU(u){return new Promise(function(res){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=u})}
 function subjPh(idea){var w=String(idea||'').toLowerCase();var fem=/women|woman|ladies|female|sisters?|girls?/.test(w);var mus=/muslim|islam|hijab|modest|halal/.test(w);var men=/\bmen\b|\bman\b|brothers?|boys?/.test(w);if(fem&&mus)return 'Muslim woman wearing a flowing loose abaya and hijab, modest loose clothing fully covering arms and legs';if(fem)return 'woman wearing modest loose clothing fully covering arms and legs';if(men)return 'man fully clothed in a long-sleeve top and trousers, never topless';return ''}
+var LIB='assets/lib/';
+var LIBMAP=[
+[/baklava|baker|cake|dessert|sweet|pastry|cupcake|chocolat/i,['bakery-CHK8lO53.webp','the-first-ten-customers-C5FcAsxS.webp','pop-fb1-BZg96R09.webp','pop-ad2-Bic8vcae.webp']],
+[/cater|food|restaurant|biryani|meal|kitchen|cook/i,['catering-BJpMzIoZ.webp','wow-cater-CnpHdFla.webp','pop-fb1-BZg96R09.webp','pop-ad2-Bic8vcae.webp']],
+[/coach|mentor|tutor/i,['coaching-ChxYGVb-.webp','edu-Cbpwf3gJ.webp','work-AG8iFHHH.webp']],
+[/teach|school|educat|course|learn|quran|study/i,['edu-Cbpwf3gJ.webp','coaching-ChxYGVb-.webp','geometry-Cg0dA68_.jpg']],
+[/career|cv|resume|\bjob/i,['career-B0AXnWbv.webp','work-AG8iFHHH.webp','hr-DnNt8kRP.webp']],
+[/community|group|club/i,['community-O0bXY6x6.webp','closers-founders-B4-3FW_C.webp']],
+[/\bapp\b|digital|tech|saas|software|website/i,['digital-EMPmSsbs.webp','operations-kZs0T6We.webp','marketing-G7yzH_OC.webp']],
+[/event|wedding|party|venue|decor/i,['events-CB9CeQl3.webp','launch-week-jxy9Lq0g.webp','flowers-CfrGVhZN.jpg']],
+[/flower|florist|bouquet/i,['flowers-CfrGVhZN.jpg','events-CB9CeQl3.webp']],
+[/game|gaming|esport/i,['games-DoAR3pYi.webp']],
+[/henna|mehndi/i,['henna-3WuE1dB_.webp','events-CB9CeQl3.webp']],
+[/recruit|staff|\bhr\b/i,['hr-DnNt8kRP.webp','work-AG8iFHHH.webp']],
+[/invest|financ|trading/i,['investors-Cc0IJPE7.webp','geometry-Cg0dA68_.jpg']],
+[/market|brand|advert|agenc|social media/i,['marketing-G7yzH_OC.webp','digital-EMPmSsbs.webp']],
+[/abaya|modest|hijab|fashion|clothing|boutique|dress|outfit/i,['modest-D3QNNR6R.webp','silk-MkhfJINu.jpg','shopping-D2Y5-rPY.webp','entre-DLv8iRlM.webp']],
+[/jewel|gem|diamond|gold|accessor|watch/i,['diamonds-CnsihFR4.jpg','rubies-Bi5GdUZE.jpg']],
+[/skin|beauty|cosmetic|makeup|perfume|scent|fragrance/i,['wow-skin-pK0Dx_1U.webp','rubies-Bi5GdUZE.jpg','silk-MkhfJINu.jpg']],
+[/shop|store|sell|ecommerce|product/i,['sales-CS9jJ5vU.webp','shopping-D2Y5-rPY.webp']],
+[/talent|model|actor/i,['talent-CIBDk-Yo.webp']],
+[/logistic|operation|supply|clean|laundr/i,['operations-kZs0T6We.webp','work-AG8iFHHH.webp']],
+[/art|calligraph|paint|design|craft|print/i,['art-CEhOoShq.webp','geometry-Cg0dA68_.jpg','biz-poster-mtp92yIf.jpg']],
+[/gift|hamper/i,['pop-fb2-CwwipF48.webp','pop-ad2-Bic8vcae.webp','pop-ig1-DyCJjMjr.webp']],
+[/photo|camera|video/i,['pop-ad1-BQiWMb-e.webp','marketing-G7yzH_OC.webp']],
+[/lantern|ramadan|\beid\b/i,['lantern-Bl30g2gW.jpg','pop-fb2-CwwipF48.webp','pop-fb1-BZg96R09.webp']]
+];
+async function libPick(idea){var files=[],i,j;for(i=0;i<LIBMAP.length;i++){if(LIBMAP[i][0].test(idea)){var m=LIBMAP[i][1];for(j=0;j<m.length;j++){if(files.indexOf(m[j])<0)files.push(m[j]);if(files.length>=4)break}}if(files.length>=4)break}
+ if(files.length<2)return null;
+ var imgs=[];for(j=0;j<files.length&&imgs.length<4;j++){var im=await imgU(LIB+files[j]);if(im)imgs.push(im)}
+ return imgs.length?imgs:null}
 async function aiImgsP(qw,n,idea){var subj=subjPh(idea);if(subj)return [];var out=[];for(var i=0;i<n;i++){if(i>0)await new Promise(function(r){setTimeout(r,46000)});var im=null;try{var pr=qw+(subj?', '+subj:'')+(i===0?', editorial photograph, shot on 85mm lens, warm natural light, high detail, photorealistic':', editorial photo for instagram, high detail, no text');var base='https://image.pollinations.ai/prompt/'+encodeURIComponent(pr)+'?width=1216&height=832&seed='+(1000+Math.floor(Math.random()*90000));im=await Promise.race([imgU('https://images.weserv.nl/?url='+encodeURIComponent((base+'&model=flux').replace(/^https?:\/\//,''))+'&w=1216&h=832&fit=cover'),new Promise(function(r){setTimeout(function(){r(null)},75000)})]);if(!im||im.width<700)im=await Promise.race([imgU('https://images.weserv.nl/?url='+encodeURIComponent(base.replace(/^https?:\/\//,''))+'&w=1216&h=832&fit=cover'),new Promise(function(r){setTimeout(function(){r(null)},45000)})])}catch(e){}if(im&&im.width>=700)out.push(im);else break}return out}
 async function stockImgs(q,n){var out=[];n=n||4;
  function viaW(u){return 'https://images.weserv.nl/?url='+encodeURIComponent(String(u).replace(/^https?:\/\//,''))+'&w=1200&h=900&fit=cover'}
@@ -219,12 +250,12 @@ async function run(idea,ck){
  if(RESUME&&ANS.aud){aud=ANS.aud;you(aud)}else{FAST=false;aud=await new Promise(function(res){noor('Who do you want as your first customers? One clear group makes the first sales easiest.');chips(['Parents and families','Local shoppers','Online shoppers','Busy professionals','Local shops','Other businesses'],function(x){you(x);res(x)})})}
  B.aud=aud;ANS.aud=aud;B.btype=/shops|businesses|founders|offices/i.test(aud)?'b2b':'b2c';if(!B.rd||!B.rd.audience)B.who=aud;B.steps.push('First customers picked by you: '+aud);ckp();
  noor('Lovely. Watch your brand come together - every piece lands below, made for '+esc(B.name)+'.');
- s=stat('Finding free photos that match your idea');var qw=(B.idea.replace(/[^A-Za-z ]/g,' ').split(/\s+/).filter(function(x){return x.length>2&&!/^(sell|selling|open|opening|start|starting|make|making|build|run|running|launch|the|and|for|with|from|want|business|online|halal|new|small|home|shop|store)$/i.test(x)}).slice(0,3).join(' '))||B.c.word;
- B.pims=await stockImgs(qw,4);var nstock=B.pims.length;
- if(nstock){B.psrc='Free stock photos matched to your idea';s.ok('Found '+nstock+' free stock photos for "'+qw+'"')}
- else{B.pims=[mkBrand(B,0),mkBrand(B,1),mkBrand(B,2)];B.psrc='Brand-colour artwork, no stock photo matched';s.ok('No stock photo matched, so I used your brand colours')}
+ s=stat('Picking premium photos from the Noorizq library');
+ var qw=(B.idea.replace(/[^A-Za-z ]/g,' ').split(/\s+/).filter(function(x){return x.length>2&&!/^(sell|selling|open|opening|start|starting|make|making|build|run|running|launch|the|and|for|with|from|want|business|online|halal|new|small|home|shop|store)$/i.test(x)}).slice(0,3).join(' '))||B.c.word;
+ B.pims=await libPick(B.idea);
+ if(B.pims){B.psrc='Premium photos from the Noorizq curated library (people-free, on-brand)';s.ok('Picked '+B.pims.length+' premium photos from the library')}
+ else{B.pims=[mkBrand(B,0),mkBrand(B,1),mkBrand(B,2)];B.psrc='Premium branded artwork - no library photo matched this idea';s.ok('No library photo matched, so I made premium branded artwork')}
  B.steps.push(B.psrc);
- var aiPr=aiImgsP(qw,4,B.idea);
  s=stat('Writing your posts, ad and research');var ok2=ok1&&(RESUME&&B.s2?true:await aiS2(B));await sleep(200);ckp();s.ok(ok2?'Posts, ad and research written by AI':'Used templates for posts, ad and research');
  B.steps.push(ok2?'Posts, ad and research written by AI':'Posts, ad and research from templates');
  var AIT=ok2?'AI-written':(ok1?'Part AI':'Template');state.ai=[okR,ok1,ok2];
@@ -245,7 +276,7 @@ async function run(idea,ck){
  card({t:'Logo',tag:B.logoStyle<0?'From your website':'Template design',m:B.logoStyle<0?'PNG, 1200 x 1200. Kept from your website.':'PNG, 1200 x 1200. Style '+(B.logoStyle+1)+' of 5. Free template design, not an AI image.',th:lth,b:[['Download PNG',async function(){dl(await toBlob(lc),slug()+'-logo.png')}],['Open',async function(){open(await toBlob(lc))},1]]});await sleep(400);
  try{var others=((B.a1&&B.a1.name_options)||[]).map(clean).filter(function(x){return x&&x.length>1&&x!==B.name});if(B.rd&&B.rd.company&&clean(B.rd.company)!==B.name)others.push(clean(B.rd.company));function fx(t){if(!t)return t;var s2=String(t);others.forEach(function(o){s2=s2.split(o).join(B.name)});return s2}
   B.tag=fx(B.tag);B.pitch=fx(B.pitch);B.adH=fx(B.adH);B.adT=fx(B.adT);if(B.posts)B.posts=B.posts.map(function(p){return{h:fx(p.h),cap:fx(p.cap)}});if(B.plan)B.plan=B.plan.map(function(p){return[fx(p[0]),(p[1]||[]).map(fx)]});if(B.research)B.research=B.research.map(function(p){return[fx(p[0]),(p[1]||[]).map(fx)]})}catch(e){}
- try{s=stat('Making your photos with free AI - this takes a minute or two for quality');var aiP=await aiPr;if(aiP.length){B.pims=aiP.concat(B.pims).slice(0,4);B.psrc=(aiP.length>=4?'Photos made by free AI (pollinations.ai), labelled on your website':'Hero photo made by free AI (pollinations.ai); other photos: '+(nstock?'free stock photos matched to your idea':'brand-colour artwork'))+'.';B.steps.push(B.psrc);s.ok('Photos made by free AI - labelled on the website')}else{var ppl=!!subjPh(B.idea);B.psrc=ppl?'Premium branded artwork - no AI people photos in this preview':B.psrc;B.steps.push(B.psrc);s.ok(ppl?'People photos are off in this preview, so I made premium branded artwork':'Free AI busy - kept '+(nstock?'matched stock photos':'brand-colour artwork'))}}catch(e){}
+
  s=stat('Writing your price list');await sleep(600);s.ok('Price list ready');prog(3);B.steps.push('Price list: '+B.items.length+' items (AI estimate)');
  var pl=pdf('Price list',B.name,[['Our prices',B.items.map(function(i){return i[0]+':  '+(i[1]?'£'+i[1]:'Free')})],['Notes',['Prices are an AI estimate. Check against your costs before you share them.','Add delivery or postage if it applies.']]],B.name);
  addF(slug()+'-price-list.pdf',pl);card({t:'Price list',tag:'AI estimate',m:'PDF, 1 page. Ready to send to customers once you check the prices.',h:'<ul class="pr">'+B.items.map(function(i){return '<li><span>'+esc(i[0])+'</span><b>'+(i[1]?'£'+i[1]:'Free')+'</b></li>'}).join('')+'</ul>',b:[['Download PDF',function(){dl(pl,slug()+'-price-list.pdf')}],['Open',function(){open(pl)},1]]});await sleep(400);
