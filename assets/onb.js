@@ -48,10 +48,12 @@ function img(src){return new Promise(function(res){var i=new Image();i.onload=fu
 function imgU(u){return new Promise(function(res){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=u})}
 async function stockImgs(q,n){var out=[];n=n||4;
  function viaW(u){return 'https://images.weserv.nl/?url='+encodeURIComponent(String(u).replace(/^https?:\/\//,''))+'&w=1200&h=900&fit=cover'}
- try{var r=await fetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&license_type=commercial&per_page=14',{signal:AbortSignal.timeout(9000)});
-  if(r.ok){var j=await r.json();var rs=j.results||[];for(var i=0;i<rs.length&&out.length<n;i++){var u=rs[i].url;if(!u)continue;var im=await imgU(viaW(u));if(im&&im.width>200)out.push(im)}}}catch(e){}
- if(out.length<2){try{var r2=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=14&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&prop=imageinfo&iiprop=url&iiurlwidth=1200',{signal:AbortSignal.timeout(9000)});
-  if(r2.ok){var j2=await r2.json();var pg=(j2.query&&j2.query.pages)||{};var ks=Object.keys(pg);for(var k=0;k<ks.length&&out.length<n;k++){var ii=(pg[ks[k]].imageinfo||[])[0];if(!ii)continue;var im2=await imgU(viaW(ii.thumburl||ii.url));if(im2&&im2.width>200)out.push(im2)}}}catch(e){}}
+ var kws=q.toLowerCase().split(/\s+/).filter(function(x){return x.length>2});
+ function match(t){if(!kws.length)return true;if(!t)return false;t=String(t).toLowerCase();for(var i=0;i<kws.length;i++){if(t.indexOf(kws[i])>=0)return true}return false}
+ try{var r=await fetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&license_type=commercial&per_page=20',{signal:AbortSignal.timeout(9000)});
+  if(r.ok){var j=await r.json();var rs=j.results||[];for(var i=0;i<rs.length&&out.length<n;i++){var it=rs[i];var u=it.url;if(!u)continue;var txt=(it.title||'')+' '+((it.tags||[]).map(function(t){return t.name||''}).join(' '));if(!match(txt))continue;var im=await imgU(viaW(u));if(im&&im.width>200)out.push(im)}}}catch(e){}
+ if(out.length<2){try{var r2=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&prop=imageinfo&iiprop=url&iiurlwidth=1200',{signal:AbortSignal.timeout(9000)});
+  if(r2.ok){var j2=await r2.json();var pg=(j2.query&&j2.query.pages)||{};var ks=Object.keys(pg);for(var k=0;k<ks.length&&out.length<n;k++){var p2=pg[ks[k]];var ii=(p2.imageinfo||[])[0];if(!ii)continue;if(!match(p2.title||''))continue;var im2=await imgU(viaW(ii.thumburl||ii.url));if(im2&&im2.width>200)out.push(im2)}}}catch(e){}}
  return out}
 function mkBrand(B,i){var c=cv(1200,900),g=c.getContext('2d');var gr=g.createLinearGradient(0,0,1200,900);gr.addColorStop(0,i%2?'#1f5a45':'#2a1655');gr.addColorStop(1,i%2?'#0f3a30':'#4a2a8a');g.fillStyle=gr;g.fillRect(0,0,1200,900);
  for(var k=0;k<6;k++){star8(g,150+k*190,140+(k%2)*620,60,'rgba(217,176,90,'+(k%2?.18:.28)+')')}
