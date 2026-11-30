@@ -33,7 +33,7 @@ function build(){var g=document.querySelector('#nzp2 #p2g');if(!g)return;var f=g
 var tpl=f.cloneNode(true);g.innerHTML='';var n=0;
 rows.forEach(function(r){var id=r.dataset.p,nn=r.querySelector('.nzn'),name=nn?nn.textContent.trim():'Project';if(q&&name.toLowerCase().indexOf(q)<0)return;n++;var S=id==='cur'?live:((past.filter(function(x){return String(x.id)===id})[0]||{}).S||null);var lg=S&&S.logos&&S.logos[0];var c=tpl.cloneNode(true);c.dataset.nzm='1';var th=c.querySelector('.th');if(th){th.dataset.r='1';th.style.background=lg?"url("+lg+") center/contain no-repeat,linear-gradient(135deg,#2a1655,#4a2a8a)":"linear-gradient(135deg,#2a1655,#4a2a8a)";var sm=th.querySelector('small');if(sm)sm.textContent='Draft'}
 var b=c.querySelector('.tx b');if(b)b.textContent=name;var sp=c.querySelector('.tx span');if(sp)sp.textContent=id==='cur'?'Open now':'Saved on this device';var av=c.querySelector('.av');if(av&&!av.textContent){av.removeAttribute('style');av.textContent='N'}
-c.onclick=function(){if(window.nzCloseP2)window.nzCloseP2();r.click()};g.appendChild(c)});
+c.addEventListener('click',function(e){e.stopImmediatePropagation();e.preventDefault();if(window.nzCloseP2)window.nzCloseP2();var p2=document.getElementById('nzp2');if(p2)p2.classList.remove('on');r.click()},true);g.appendChild(c)});
 if(!n)g.innerHTML='<div style="grid-column:1/-1;padding:20px;color:#7b7192">No project matches.</div>'}
 setInterval(build,500);
 document.addEventListener('input',function(e){if(e.target&&e.target.matches&&e.target.matches('#nzp2 .sr'))setTimeout(function(){var f=document.querySelector('#nzp2 #p2g .pc');if(f)delete f.dataset.nzm;},50)});})();
