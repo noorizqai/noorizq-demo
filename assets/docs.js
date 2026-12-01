@@ -219,7 +219,7 @@ function plan90(B,lc){var t=T(B),d=new Doc({B:B,lc:lc,kicker:'90-Day Plan'});
   var wy=qy+24;g.fillStyle=GO;g.font='700 19px '+SANS;ls(g,'4px');g.fillText('WHY',M+92,wy+10);ls(g,'0px');
   g.fillStyle=MUT;g.font='400 25px '+SANS;var ly2=wy+48;whl.forEach(function(l){g.fillText(l,M+92,ly2);ly2+=34});
   g.fillStyle=LINE;g.fillRect(M,ly2+16,W-2*M,2);d.y=ly2+54}
- var DAYW=[['Plan the week: {th}','Write the week {w} plan for {n}. The goal this week: {thl}. Turn it into 3 concrete actions with the person, place or post for each, built around the offer: {top}.','A week written down is a week that happens. Vague plans slip.'],
+ var DAYW=[['Plan the week: {th}','Write {n}\'s one-page plan for week {w}. The goal this week: {thl}. List the 3 actions, and for each: the exact person, place or post it involves, the day it will be done, and the words or materials needed, built around the offer: {top}. End with the single most important task for tomorrow. Ready to approve and follow.','A week written down is a week that happens. Vague plans slip.'],
   null,null,null,
   ['Build the warm outreach list','Write a warm outreach list for {n}: 10 people or places that fit "{who}", with one line on why {top} would genuinely help them. Then write the first short, friendly message for the 3 warmest, each ending with one clear question.','Orders come from conversations. A warm list with a reason per person beats messaging strangers.'],
   ['Prepare this week\'s posts','Write 3 post drafts for {n} about {thl}, each ending with one clear way to order or ask a question, in the voice of a helpful neighbour rather than an advert.','People buy after seeing you a few times. Three ready posts keep the rhythm without daily effort.'],
