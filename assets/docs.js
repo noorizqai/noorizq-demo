@@ -126,29 +126,80 @@ var WK=[
 ['Grow your reach',['Find one local business or community group that fits your values and talk to them.','Share one offer with their audience, with their agreement.','Keep the partner conversation polite and clear.'],'One partner conversation held.'],
 ['Review and plan the next 90 days',['Count enquiries, orders, and which place they came from.','Write what worked, what did not, and what you will stop.','Choose 3 goals for the next 90 days.'],'Next three goals written down.']];
 
-function plan90(B,lc){var t=T(B),d=new Doc({B:B,lc:lc,kicker:'90-Day Plan'});d.cover=Doc.prototype.cover;
- var ph=(B.plan||[]).filter(function(p){return !/12 weeks/i.test(p[0])}),wk=((B.plan||[]).filter(function(p){return /12 weeks/i.test(p[0])})[0]||[0,[]])[1].map(stripWk);
- d.o.inside=['12 week roadmap chart and milestones','Week by week actions with "done when"','Your weekly rhythm and numbers to track','First week checklist and price maths','Risks and simple fixes'];d.o.title='Your 90-Day Plan';d.o.sub='From idea to first customers. Built for '+t.n+'.';d.cover();
- d.soft();d.sec('Overview','Where you are heading');
- d.p((B.pitch||t.tag||'Your plan starts with one clear offer and a few real conversations.'));
- d.quote(t.tag||'One clear offer, a few real conversations, then steady steps.','Your promise in one line');
- d.stats([['12','weeks, 3 phases'],[String(t.items.length||1),'items to sell'],['3','posts a week'],['30-60','min a day (AI estimate)']]);d.h3('Your 12 week roadmap');d.gantt([['Set up and talk to people',1,2,VI3],['First offer and first orders',3,4,GO],['Steady posting rhythm',5,8,'#1f8a5b'],['Referrals and one test',6,7,VI3],['Check prices, write steps',8,9,GO],['Repeat buyers and partners',10,11,'#1f8a5b'],['Review and next 90 days',12,12,VI3]]);d.h3('Four milestones');d.timeline([['Week 2','10 talks','Ten real conversations written down.'],['Week 4','First review','One real review saved.'],['Week 8','Prices set','Price list checked against local sellers.'],['Week 12','Next goals','Three goals for the next 90 days.']]);
- d.h3('The three phases');
- var cols=[VI3,GO,'#1f8a5b'],nm=['Month 1: Foundations','Month 2: Traction','Month 3: Make it steady'],tx=[(ph[0]&&ph[0][1]&&ph[0][1][0])||'Set up, talk to people, make your first offer.',(ph[1]&&ph[1][1]&&ph[1][1][0])||'Post steadily, ask for reviews and referrals, test one change.',(ph[2]&&ph[2][1]&&ph[2][1][0])||'Write your steps down, serve repeat buyers, plan the next quarter.'];
- d.cards2(nm.map(function(m,i){return[m,tx[i],cols[i]]}).concat([['Who it is for',t.who,GO2]]));
- d.p('How to use this plan: do the 3 actions in each week. Tick "Done when" before you move on. If a week slips, repeat it. Slow and steady beats rushed.',{col:MUT,sz:25,lh:38});
- [0,1,2].forEach(function(m){d.soft();d.sec(nm[m].split(':')[0],nm[m].split(': ')[1]||nm[m]);d.p(tx[m]);
-  var rows=[];for(var w=m*4;w<m*4+4;w++){var pb=WK[w],aiStep=wk[w];var acts=[];if(aiStep&&aiStep.length>8)acts.push('Your AI step: '+aiStep);pb[1].forEach(function(a){acts.push(sub(a,t))});
-   rows.push(['Week '+(w+1)+'\n'+pb[0],acts.map(function(a){return '\u2022 '+a}).join('\n'),sub(pb[2],t)])}
-  d.table(['Week','Do this','Done when'],rows,[.19,.55,.26],{boldFirst:true})});
- d.soft();d.sec('Weekly rhythm','A simple week you can repeat');d.table(['Day','Do this','Time'],[['Monday','Reply to messages. Pick this week\'s post and offer.','30 min'],['Tuesday','Post 1. Message 3 people who fit "'+t.who+'".','45 min'],['Wednesday','Follow up with last week\'s enquiries.','30 min'],['Thursday','Post 2. Take one real photo of your work or place.','45 min'],['Friday','Post 3. Thank every buyer. Ask for a review if it fits.','40 min'],['Saturday','Write down the week\'s numbers and one lesson.','20 min'],['Sunday','Rest. Plan nothing. Come back fresh.','0 min']],[.2,.65,.15],{boldFirst:true});d.p('Times are AI estimates. Change them to fit your life, family and prayer times.',{col:MUT,sz:25,lh:38});d.sec('Numbers to track','One line per week');d.table(['Week','Messages sent','Replies','Orders','Reviews'],[['1','','','',''],['2','','','',''],['3','','','',''],['4','','','','']],[.16,.24,.2,.2,.2],{boldFirst:true});d.p('Keep this sheet and carry it on for all 12 weeks. You set your own targets.',{col:MUT,sz:25,lh:38});d.soft();d.sec('First 7 days','Your first week checklist');
- d.check(['Choose a name and logo (done in this kit).','Open WhatsApp Business and one social page.','Copy your prices from the Price list.','Write the one-sentence promise: "'+(t.tag||'')+'"','Message 3 people who fit "'+t.who+'" today.','Book 30 minutes each day for this business.','Connect your real contact details - the one step only you can do.']);
- if(t.items.length){d.sec('Simple arithmetic','What your prices add up to');d.p('This only multiplies your own prices. It is not a forecast and not a promise of sales.',{col:MUT,sz:25,lh:38});
-  d.table(['Item','Price','If you sell 4','If you sell 10','If you sell 20'],t.items.map(function(i){var p=+i[1]||0;return[i[0],p?gbp(p):'Free',gbp(p*4),gbp(p*10),gbp(p*20)]}),[.34,.14,.17,.17,.18],{boldFirst:true})}
- d.feat([['target','Keep one goal','Each month has one goal. Ignore the rest until it is done.',VI3],['clock','Protect your time','Small daily blocks beat one long day a month.','#1f8a5b'],['people','Talk to people','Real conversations teach more than any plan.',GO],['heart','Be kind and clear','Calm, honest messages build trust that lasts.','#c4482f']]);d.soft();d.sec('Be ready','Risks and simple fixes');
- d.cards2([['Few replies','Message more people who really fit "'+t.who+'". Change the first line of your message, not the whole offer.',GO],['Price feels wrong','Compare with 3 local sellers. Work out your costs first. Change one price at a time.',VI3],['Running out of time','Keep the 3 posting days only. Skip everything else for a week.',GO],['Trust is low','Share real reviews (with permission), real photos you took, and clear terms.',VI3],['Too many ideas','Finish this week\u2019s "Done when" before you start something new.',GO],['Rules for your business','Check halal, food, cosmetic, childcare or insurance rules that apply to you. Rules differ by place. Ask your local council.',VI3]]);
- d.card('A note on honesty','Made by AI from your idea. The steps are general guidance, not a forecast. Nothing here is sent, published or paid for. Check every detail yourself.',{col:GO});
+function plan90(B,lc){var t=T(B),d=new Doc({B:B,lc:lc,kicker:'90-Day Plan'});
+ var b2b=/b2b|business|agency|consult|account|bookkeep|legal|wholesale|compan|clients/i.test((B.idea||'')+' '+(B.type||'')+' '+(t.who||''));
+ var buyer=b2b?'clients':'customers';
+ var ph=(B.plan||[]).filter(function(p){return !/12 weeks/i.test(p[0])});
+ var wk=((B.plan||[]).filter(function(p){return /12 weeks/i.test(p[0])})[0]||[0,[]])[1];
+ var M3=[['Validate and win your first '+buyer,'Prove that people will pay for '+t.n+' by securing real orders before any significant marketing spend. Every action this month is focused on direct conversations.'],
+  ['Grow and build your name','Turn the first '+buyer+' into a steady flow of enquiries through consistent posting, reviews and referrals. Begin building '+t.n+' as the trusted local name.'],
+  ['Make it steady and repeatable','Turn '+t.n+' from a founder-led effort into a repeatable routine with consistent enquiries, reliable delivery and a clear process for every order.']];
+ var MT=[['First paying '+buyer+' by day 30','Conversations started: 30','Orders confirmed: 3-5'],
+  ['Steady weekly enquiries','Reviews or referrals: 4','Posting rhythm: 3 a week'],
+  ['Repeatable weekly routine','Repeat '+buyer+': 5+','Next 90-day plan written']];
+ var chan=b2b?['LinkedIn outreach to local businesses','Direct email to companies that fit your buyer','Referrals from your professional network','One strong offer page to send']:['Local Facebook and community groups','WhatsApp Business and your personal network','Local noticeboards and community spaces','Instagram or TikTok content for local buyers'];
+ d.cover=function(){var c=cv(W,H),g=c.getContext('2d');this.pages.push(c);this.g=g;
+  var gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,VI);gr.addColorStop(.6,'#2a1260');gr.addColorStop(1,VI2);g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.save();g.globalAlpha=.16;for(var i=0;i<6;i++)star8(g,W-120,320,150+i*70,GO,2);g.restore();
+  g.save();g.globalAlpha=.10;for(var j=0;j<5;j++){g.strokeStyle=GO2;g.lineWidth=2;g.beginPath();g.arc(160,H-160,120+j*80,0,7);g.stroke()}g.restore();
+  var lx=M,ly=110,ls2=210;g.fillStyle='#fff';g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=40;g.shadowOffsetY=18;rr(g,lx,ly,ls2,ls2,40);g.fill();g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
+  if(this.lc){var iw=this.lc.width,ih=this.lc.height,s=Math.min((ls2-28)/iw,(ls2-28)/ih);g.drawImage(this.lc,lx+(ls2-iw*s)/2,ly+(ls2-ih*s)/2,iw*s,ih*s)}
+  g.textAlign='left';g.fillStyle=GO;g.font='700 290px '+SERIF;g.fillText('90',M,640);g.fillStyle='#fff';g.font='700 66px '+SANS;ls(g,'10px');g.fillText('DAYS',M+6,750);ls(g,'0px');
+  g.fillStyle=GO;g.font='700 26px '+SANS;ls(g,'7px');g.fillText('YOUR AUTONOMOUS',M,880);ls(g,'0px');
+  g.fillStyle='#fff';g.font='700 100px '+SERIF;g.fillText('Growth Plan',M,990);
+  var fn=lines(g,'for '+B.name,'400 44px '+SANS,W-2*M);g.font='400 44px '+SANS;var fy=1052;fn.forEach(function(l){g.fillText(l,M,fy);fy+=58});
+  g.fillStyle=GO;g.fillRect(M,fy+8,110,5);
+  g.fillStyle='#cdbff0';g.font='400 28px '+SANS;g.fillText('Prepared for '+B.name+'  |  '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),M,fy+80);
+  g.fillStyle=GO;g.font='700 22px '+SANS;ls(g,'5px');g.fillText((b2b?'B2B':'B2C')+' LAUNCH',M,fy+136);ls(g,'0px');
+  var by=H-360,gap=26,bw=(W-2*M-gap*2)/3;g.fillStyle='rgba(255,255,255,.07)';g.fillRect(0,by-50,W,410);
+  for(var m=0;m<3;m++){var x=M+m*(bw+gap);g.fillStyle=GO;g.fillRect(x,by,bw,4);
+   g.fillStyle=GO;g.font='700 20px '+SANS;ls(g,'4px');g.fillText('DAYS '+(m*30+1)+'-'+(m*30+30),x,by+48);ls(g,'0px');
+   g.fillStyle='#fff';var ml=lines(g,M3[m][0],'700 30px '+SERIF,bw-10);g.font='700 30px '+SERIF;var my=by+92;ml.forEach(function(l){g.fillText(l,x,my);my+=40})}
+  g.fillStyle='#a99cc9';g.font='400 23px '+SANS;g.fillText(this.cap,M,H-70);this.y=0;this.g=null};
+ d.cover();
+ d.np();d.sec('The plan at a glance','Win '+t.n+'\'s first paying '+buyer+' by day 30');
+ d.cards2([['Who we are winning',t.who+'.',GO],['What we are selling',(t.items.length?t.items.slice(0,3).map(function(i){return i[0]+(+i[1]?' - suggested '+gbp(+i[1]):'')}).join('\n'):sub(WK[2][1][0],t)),VI3],['Our positioning',(t.tag||'A friendly, reliable local business people can trust.'),GO2],['Where we find '+buyer,chan.join('\n'),'#1f8a5b']]);
+ d.h3('Three phases, one goal: sales');
+ d.cards2(M3.map(function(mm,i){return['Month '+(i+1)+'\n'+mm[0],mm[1]+'\n\nGoals: '+MT[i].join(' \u00b7 '),[VI3,GO,'#1f8a5b'][i]]}));
+ d.p('How to read the targets: these are goals to work toward, not guaranteed outcomes. Results depend on local demand, your prices and how consistently the plan is followed.',{col:MUT,sz:24,lh:36});
+ d.soft();d.sec('How this runs','You approve. The work gets done.');
+ d.p('Every day brings one clear task, the instruction that will be carried out, and why it matters for your sales. You stay in control of everything that goes out.',{col:INK,sz:28,lh:44});
+ d.cards2([['1  We propose','Each day shows one task and the reason behind it.',VI3],['2  You approve','Nothing goes out without your yes.',GO],['3  We do the work','Documents, posts, pages and messages, prepared in minutes.',GO2],['4  You see it first','Check everything word for word before it is used.','#1f8a5b']]);
+ d.h3('The rules');
+ d.table(['Rule','How it works'],[['Extra work','Want more than today\'s task? Ask any time: emails, posts, images, documents, a new page. The plan keeps running alongside.'],['Change the plan','Say what to change (budget, channel, offer, pace) and you get an updated plan.'],['Your numbers','Share your sales as they happen. The tally steers the next steps.'],['Day 90','At the end, your next 90-day plan is written from what actually happened, so the plan keeps compounding.']],[.22,.78],{boldFirst:true});
+ d.soft();d.sec('Foundations built first','The first five days');
+ d.table(['Day','Foundation'],[['Day 1','Finalise the core offer, formats and pricing structure.'],['Day 2','Set up a way to take payment with your chosen provider.'],['Day 3','Build a single-page website with offer, prices and how to order.'],['Day 4','Create the brand kit: logo, colours and tone of voice. (Done in this kit.)'],['Day 5','Write the first outreach messages and a one-page offer summary.']],[.14,.86],{boldFirst:true});
+ var DN=0;
+ function day(ti,pr,wh){DN++;var g=d.g||(d.np(),d.g);var til=lines(g,ti,'700 33px '+SANS,W-2*M-150);var prl=lines(g,pr,'400 26px '+SANS,W-2*M-180);var whl=lines(g,wh,'400 25px '+SANS,W-2*M-190);var h=74+til.length*44+66+prl.length*36+26+40+whl.length*34+44;d.need(h);g=d.g;var y=d.y;
+  g.fillStyle=VI3;g.beginPath();g.arc(M+34,y+36,30,0,7);g.fill();g.fillStyle='#fff';g.font='700 26px '+SANS;g.textAlign='center';g.fillText(String(DN),M+34,y+45);g.textAlign='left';
+  g.fillStyle=VI;g.font='700 33px '+SANS;var ty=y+44;til.forEach(function(l){g.fillText(l,M+92,ty);ty+=44});
+  var py=ty+22;g.save();g.shadowColor='rgba(40,20,90,.13)';g.shadowBlur=22;g.shadowOffsetY=9;g.fillStyle='#fff';rr(g,M+44,py,W-2*M-44,64+prl.length*36,20);g.fill();g.restore();g.fillStyle=GO;g.fillRect(M+44,py,6,64+prl.length*36);
+  g.fillStyle=GO;g.font='700 19px '+SANS;ls(g,'4px');g.fillText('THE PROMPT WE RUN',M+92,py+40);ls(g,'0px');
+  g.fillStyle=INK;g.font='400 26px '+SANS;var qy=py+78;prl.forEach(function(l){g.fillText(l,M+92,qy);qy+=36});
+  var wy=qy+24;g.fillStyle=GO;g.font='700 19px '+SANS;ls(g,'4px');g.fillText('WHY',M+92,wy+10);ls(g,'0px');
+  g.fillStyle=MUT;g.font='400 25px '+SANS;var ly2=wy+48;whl.forEach(function(l){g.fillText(l,M+92,ly2);ly2+=34});
+  g.fillStyle=LINE;g.fillRect(M,ly2+16,W-2*M,2);d.y=ly2+54}
+ var DAYW=[['Plan the week: {th}','Write a simple plan for week {w} of {n}\'s 90-day plan. The goal this week: {thl}. List the actions for the week and when each will be done.','A clear week plan keeps every day small and doable.'],
+  null,null,null,
+  ['Talk to 5 people who fit "{who}"','Write a short, friendly first message {n} can send to {who}, mentioning {top}. One clear question, no pressure.','Direct conversations are the fastest way to real orders.'],
+  ['Post about the offer','Write one post for {n} about {thl}, with a clear way to order or ask a question.','Steady posting keeps {n} visible while conversations happen.'],
+  ['Review the week','Count this week\'s conversations, orders and posts. Write one line: what worked, and one thing to change next week.','Small weekly reviews stop wasted effort and keep the plan honest.']];
+ for(var m=0;m<3;m++){d.soft();d.sec('Month '+(m+1)+'  |  Days '+(m*30+1)+'-'+Math.min(m*30+30,90),M3[m][0]);d.p(M3[m][1]);
+  for(var w=m*4;w<m*4+4;w++){var pb=WK[w],ai=wk[w];d.h3('Week '+(w+1)+'  \u00b7  '+pb[0]);
+   for(var wd=0;wd<7;wd++){if(DN>=90)break;
+    var dw=DAYW[wd];
+    if(wd>=1&&wd<=3){var act=pb[1][wd-1]||pb[1][0];
+     if(ai&&wd===2&&ai.length>8){day('Your step for week '+(w+1),sub(ai,t),'This step is written for '+t.n+' from your own idea, not a generic template.')}
+     else day(sub(act,t),'Carry out this step for '+t.n+': '+sub(act,t)+' Prepare anything needed so it can be checked and used straight away.',sub(pb[2],t).charAt(0).toUpperCase()+sub(pb[2],t).slice(1)+' - that is how you know it is done.')}
+    else{var tt=dw[0].replace('{th}',pb[0]).replace('{who}',t.who).replace('{n}',t.n).replace('{w}',String(w+1)).replace('{thl}',pb[0].toLowerCase()).replace('{top}',t.top);
+     var pp=dw[1].replace('{th}',pb[0]).replace('{who}',t.who).replace('{n}',t.n).replace('{w}',String(w+1)).replace('{thl}',pb[0].toLowerCase()).replace('{top}',t.top);
+     var ww2=dw[2].replace('{th}',pb[0]).replace('{who}',t.who).replace('{n}',t.n).replace('{w}',String(w+1)).replace('{thl}',pb[0].toLowerCase()).replace('{top}',t.top);
+     day(tt,pp,ww2)}}
+   while(DN<Math.min((w+1)*7+ (m===2&&w===11?6:0),90)&&w===11&&DN<90){day('Keep the rhythm','Repeat this week\'s rhythm: reply to every message, post on your posting days, and follow up with anyone who has not answered.','Consistency, not intensity, is what turns a plan into a habit.')}}
+ }
+ d.soft();d.card('A note on honesty','Made by AI from your idea. The steps are general guidance, not a forecast or a promise of sales. Prices marked "suggested" are starting points, not market research. Nothing here is sent, published or paid for. Check every detail yourself.',{col:GO});
  return d}
+
 
 function audit(B,lc){var t=T(B),d=new Doc({B:B,lc:lc,kicker:'Business Audit',inside:['Starting kit readiness score with bars','Positioning and strengths and gaps','Top quick wins with time and how-to','30 day focus and questions to ask yourself'],title:'Business Audit',sub:'Where '+t.n+' stands today, and what to do first.'});d.cover();
  d.soft();d.sec('Starting position','What is ready and what is not');
