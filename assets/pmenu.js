@@ -17,19 +17,36 @@ function nm(id){var b=document.querySelector('#shpl .shi[data-p="'+id+'"]');var 
 function close(){var m=document.getElementById('nzpm');if(m)m.remove();document.querySelectorAll('#shpl .nzdots.op').forEach(function(e){e.classList.remove('op')})}
 function sub(title,items){panel(title,'<p>Preview only. Nothing here changes anything real.</p><ul style="margin:6px 0 0 18px;padding:0">'+items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>')}
 function chatAbout(){var c=document.querySelector('#nzchs button');if(c){c.click()}else{var b=Array.from(document.querySelectorAll('#shs .pgi,#shs .shi')).find(function(e){return /^chat$/i.test(e.textContent.trim())});if(b)b.click()}}
-function del(id){var n=nm(id);panel('Delete '+n+'?','<p>This removes the demo project from this device only, including any older copies of it. Nothing real is touched. You can undo it right after.</p>',[{t:'Cancel'},{t:'Delete',c:'rd',f:function(){var ren={};try{ren=JSON.parse(L.getItem('nz_ren')||'{}')||{}}catch(e){}
- function isMe(x){if(!x)return false;if(String(x.id)===String(id))return true;var d=ren[x.name]||x.name;return d===n}
- function slim(x){try{var c=JSON.parse(JSON.stringify(x));if(c&&c.S){delete c.S.photo;c.S.logos=(c.S.logos||[]).slice(0,1)}return c}catch(e){return x}}
+function slimD(x){try{var c=JSON.parse(JSON.stringify(x));if(c&&c.S){delete c.S.photo;c.S.logos=(c.S.logos||[]).slice(0,1)}return c}catch(e){return x}}
+function st(k,v){try{L.setItem(k,v);return 1}catch(e){return 0}}
+function dispN(x,ren){var nm0=x&&x.name||'';return ren[nm0]||nm0}
+function delOne(ids,label){var idset={};ids.forEach(function(i){idset[String(i)]=1});
  var past=[];try{past=JSON.parse(L.getItem('nz_past')||'[]')||[]}catch(e){}
- var removed=past.filter(isMe);var kept=past.filter(function(x){return !isMe(x)});
- var lv=null,lname='';try{lv=JSON.parse(L.getItem('nz_live')||'null');lname=lv&&((lv.read&&lv.read.company)||lv.idea)||''}catch(e){}
- var liveGone=(id==='cur')||lname===n||ren[lname]===n;var liveData=liveGone?L.getItem('nz_live'):null;
- try{L.setItem('nz_past',JSON.stringify(kept))}catch(e){try{kept=kept.map(slim);L.setItem('nz_past',JSON.stringify(kept))}catch(e2){}}
+ var removed=past.filter(function(x){return idset[String(x.id)]});
+ var kept=past.filter(function(x){return !idset[String(x.id)]});
+ var liveGone=!!idset['cur'];var liveData=liveGone?L.getItem('nz_live'):null;
+ if(!st('nz_past',JSON.stringify(kept))){kept=kept.map(slimD);st('nz_past',JSON.stringify(kept))}
  if(liveGone){L.removeItem('nz_live');L.removeItem('nz_chats')}
- try{var arr=[];try{arr=JSON.parse(L.getItem('nz_trash')||'[]')}catch(e){}arr.push({id:id,removed:removed.map(slim),live:liveData,at:Date.now()});L.setItem('nz_trash',JSON.stringify(arr))}catch(e){try{L.setItem('nz_trash',JSON.stringify([{id:id,removed:removed.map(slim),live:null,at:Date.now()}]))}catch(e2){}}
- document.querySelectorAll('#shpl .shi[data-p]').forEach(function(r){var t=r.querySelector('.nzn');if(t&&t.textContent.trim()===n)r.style.display='none'});document.querySelectorAll('#p2g .pc').forEach(function(x){if(x.getAttribute('aria-label')==='Open '+n)x.style.display='none'});
- function undo(){try{var arr=JSON.parse(L.getItem('nz_trash')||'[]')||[];for(var i=arr.length-1;i>=0;i--){if(String(arr[i].id)===String(id)){var t=arr.splice(i,1)[0];L.setItem('nz_trash',JSON.stringify(arr));var a=[];try{a=JSON.parse(L.getItem('nz_past')||'[]')||[]}catch(e){}L.setItem('nz_past',JSON.stringify((t.removed||[]).concat(a)));if(t.live)L.setItem('nz_live',t.live);break}}}catch(e){}location.href=location.pathname+'?open=1'}
- toast(n+' deleted from this device',undo);setTimeout(function(){if(window.nzChatSide)window.nzChatSide()},50);setTimeout(function(){location.href=location.pathname+'?open=1'},9200)}}])}
+ var trash=[];try{trash=JSON.parse(L.getItem('nz_trash')||'[]')||[]}catch(e){}
+ var key=ids.join('+');var entry={id:key,removed:removed,live:liveData,at:Date.now(),full:true};
+ if(!st('nz_trash',JSON.stringify(trash.concat([entry])))){entry={id:key,removed:removed.map(slimD),live:liveData,at:Date.now(),full:false};if(!st('nz_trash',JSON.stringify(trash.concat([entry])))){st('nz_trash',JSON.stringify(trash));entry=null}}
+ document.querySelectorAll('#shpl .shi[data-p]').forEach(function(r){if(idset[String(r.dataset.p)])r.style.display='none'});
+ document.querySelectorAll('#p2g .pc').forEach(function(x){if(x._nzr&&idset[String(x._nzr.dataset.p||'')])x.style.display='none'});
+ function undo(){try{var arr=JSON.parse(L.getItem('nz_trash')||'[]')||[];for(var i=arr.length-1;i>=0;i--){if(String(arr[i].id)===String(key)){var t=arr.splice(i,1)[0];L.setItem('nz_trash',JSON.stringify(arr));var a=[];try{a=JSON.parse(L.getItem('nz_past')||'[]')||[]}catch(e){}L.setItem('nz_past',JSON.stringify((t.removed||[]).concat(a)));if(t.live)L.setItem('nz_live',t.live);break}}}catch(e){}location.href=location.pathname+'?open=1'}
+ if(entry&&entry.full)toast(label+' deleted from this device',undo);
+ else if(entry)toast(label+' deleted. Undo restores it without photos',undo);
+ else toast(label+' deleted. Storage was too full to keep an undo copy');
+ setTimeout(function(){if(window.nzChatSide)window.nzChatSide()},50);setTimeout(function(){location.href=location.pathname+'?open=1'},9200)}
+function del(id){var n=nm(id);panel('Delete '+n+'?','<p>This removes only this one saved copy from this device. Nothing real is touched. You can undo it right after.</p>',[{t:'Cancel'},{t:'Delete',c:'rd',f:function(){delOne([id],n);
+ var ren={};try{ren=JSON.parse(L.getItem('nz_ren')||'{}')||{}}catch(e){}
+ var past=[];try{past=JSON.parse(L.getItem('nz_past')||'[]')||[]}catch(e){}
+ var grp=past.filter(function(x){return dispN(x,ren)===n});
+ var lv=null,lname='';try{lv=JSON.parse(L.getItem('nz_live')||'null');lname=lv&&((lv.read&&lv.read.company)||lv.idea)||''}catch(e){}
+ var liveIn=!!(lname&&(ren[lname]||lname)===n);
+ var cnt=grp.length+(liveIn?1:0);if(!cnt)return;
+ var items=grp.map(function(x){var d=x.at?new Date(x.at):null;return '<li>'+n+(d?' (saved '+d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+')':'')+'</li>'});
+ if(liveIn)items.push('<li>'+n+' (the project open now)</li>');
+ panel('Also delete the other '+cnt+' cop'+(cnt===1?'y':'ies')+' named '+n+'?','<p>These are separate projects that only share the name. They are kept unless you delete them here.</p><ul style="margin:6px 0 0 18px;padding:0">'+items.join('')+'</ul>',[{t:'Keep them'},{t:'Delete all '+cnt,c:'rd',f:function(){var ids2=grp.map(function(x){return x.id});if(liveIn)ids2.push('cur');delOne(ids2,n+' ('+cnt+' more copies)')}}])}}])}
 function menu(btn,id){close();btn.classList.add('op');var m0=meta()[id]||{};var mm=document.createElement('div');mm.id='nzpm';
 var it=[['\u2197','Open in new tab',function(){window.open(location.pathname+'?open=1','_blank')}],['\u25A2','Chat about this project',chatAbout],['\u2691',m0.pin?'Unpin':'Pin',function(){var m=meta();m[id]=m[id]||{};m[id].pin=!m[id].pin;sm(m);toast(m[id].pin?'Pinned':'Unpinned')}],['\u25CF',m0.unread?'Mark as read':'Mark as unread',function(){var m=meta();m[id]=m[id]||{};m[id].unread=!m[id].unread;sm(m);toast(m[id].unread?'Marked as unread':'Marked as read')}],['\u21BB','Remix',function(){panel('Remix','<p>Remix makes a copy of this project that you can change freely. In this preview no copy is made.</p>')}],0,
 ['\u29C9','Copy',function(){sub('Copy',['Copy project link (preview)','Copy project name','Copy as template (preview)'])},1],['\u25CE','Open',function(){sub('Open',['Website draft','Logo and files','Plan and research'])},1],['\u2194','Move',function(){sub('Move',['To a folder (preview)','To another workspace (preview)'])},1],['\u270E','Edit',function(){sub('Edit',['Rename project','Change logo','Change colours'])},1],['\u2699','Settings',function(){sub('Project settings',['Name: '+nm(id),'Visibility: private draft','Everything stays a preview'])}],['\u2736','Publish showcase page',function(){panel('Publish showcase page','<p>Preview only. Nothing is published and nothing goes online.</p>')}],0,['\u2716','Delete',function(){del(id)},0,1]];
