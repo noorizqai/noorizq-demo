@@ -1,5 +1,6 @@
 (function(){if(window.__nzpm)return;window.__nzpm=1;var L=localStorage;
 try{var _p=JSON.parse(L.getItem('nz_past')||'[]'),_l=JSON.parse(L.getItem('nz_live')||'null'),_s={},_o=[];_p.forEach(function(x){var k=String(x&&x.id);if(!x||_s[k]||(_l&&String(_l.at)===k))return;_s[k]=1;_o.push(x)});if(_o.length!==_p.length)L.setItem('nz_past',JSON.stringify(_o))}catch(e){}
+try{var _q=JSON.parse(L.getItem('nz_past')||'[]')||[],_k={},_r=[];for(var _i=_q.length-1;_i>=0;_i--){var _x=_q[_i],_n=String((_x&&_x.name)||'')+'|'+String((_x&&_x.S&&_x.S.idea)||'');if(!_x||_k[_n])continue;_k[_n]=1;_r.unshift(_x)}if(_r.length!==_q.length)L.setItem('nz_past',JSON.stringify(_r))}catch(e){}
 try{L.setItem('nz_showall','1')}catch(e){}
 function meta(){try{return JSON.parse(L.getItem('nz_meta')||'{}')||{}}catch(e){return{}}}
 function sm(m){L.setItem('nz_meta',JSON.stringify(m))}
