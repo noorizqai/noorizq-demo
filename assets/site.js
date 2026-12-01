@@ -80,7 +80,7 @@ function build(B){var key=pick(B),n=NICHES[key],P=n.pal,N=esc(B.name),lg=B.logoD
  var its=(B.items||[]).filter(function(i){return i&&i[0]});
  var tpool=[n.hero].concat(n.gal,n.ex||[]);
  var mt=matchImgs(B,tpool);
- var hero=LIB(mt[0]),gal=mt.slice(1,5).map(LIB),ex=mt.slice(5,7).map(LIB),galMore=mt.slice(7,10).map(LIB);
+ var hero=LIB(mt[0]),gal=mt.slice(1,5).map(LIB),ex=mt.slice(5,7).map(LIB),galMore=[];
  function lmw(t){return String(t).split(/\s+/).map(function(w,i){return '<span class=lm><span style="animation-delay:'+(140+i*80)+'ms">'+esc(w)+'</span></span>'}).join(' ')}
  var ST={fitness:'luxe-dc',food:'luxe-koba',fashion:'koba-cami',gift:'cami-mind',edu:'mind-cami',kids:'cami-mind',digital:'dc-mind',events:'luxe-cami',other:'mind-cami'}[key]||'mind-cami';
  function has(s){return ST.split('-').indexOf(s)>-1}
