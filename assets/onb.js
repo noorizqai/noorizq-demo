@@ -173,10 +173,8 @@ async function mkMock(B,st){var LP=lpal(B),pal=LP.pal,ind=LP.k,P0=pal[0],P1=pal[
  var nm=String(B.name||'Brand'),tag=String(B.tag||'');
  g.fillStyle='#ece5d5';g.fillRect(0,0,600,800);
  g.fillStyle='#fff';rr(g,36,40,528,240,18);g.fill();g.strokeStyle='#00000014';g.lineWidth=2;rr(g,36,40,528,240,18);g.stroke();
- drawMark(g,B,ind,150,160,140,P1);g.textBaseline='alphabetic';
- g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle=P0;fitTxt(g,nm,300,'Fraunces, Georgia, serif','600',46,22);g.fillText(nm,250,152);
- if(tag){g.fillStyle='#6b6384';fitTxt(g,tag,300,'Sora, Arial, sans-serif','400',20,13);g.fillText(tag,250,190)}
- g.fillStyle=P2;g.fillRect(250,212,60,4);
+ var lg0=await mkLogo(B,st);g.drawImage(lg0,216,56,168,168);
+ g.fillStyle='#8a80a4';g.font='600 14px Sora, Arial, sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText('Business card',300,256);
  g.fillStyle=P0;rr(g,36,320,528,150,18);g.fill();
  drawMotif(g,motifOf(ind),300,366,44,P2,5);
  g.fillStyle='#f6efe0';g.textAlign='center';fitTxt(g,nm,440,'Fraunces, Georgia, serif','600',44,20);g.fillText(nm,300,432);
