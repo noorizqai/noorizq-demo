@@ -43,7 +43,7 @@ function bname(idea,c){var m=idea.match(/(?:called|named)\s+([A-Za-z][\w'& -]{2,
  var core=w.length?cap(w[0]):'';return core?'Barakah '+core:('Barakah '+c.word).replace(/\s+/g,' ')}
 function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var FAST=false;function pstep(x){try{if(B&&B.steps&&B.steps.indexOf(x)<0)pstep(x)}catch(e){}}function sleep(ms){return new Promise(function(r){setTimeout(r,FAST?Math.min(ms,35):ms)})}
+var FAST=false;function pstep(x){try{if(B&&B.steps&&B.steps.indexOf(x)<0)Array.prototype.push.call(B.steps,x)}catch(e){}}function sleep(ms){return new Promise(function(r){setTimeout(r,FAST?Math.min(ms,35):ms)})}
 function img(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
 function imgU(u){return new Promise(function(res){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=u})}
 function subjPh(idea){var w=String(idea||'').toLowerCase();var fem=/women|woman|ladies|female|sisters?|girls?/.test(w);var mus=/muslim|islam|hijab|modest|halal/.test(w);var men=/\bmen\b|\bman\b|brothers?|boys?/.test(w);if(fem&&mus)return 'Muslim woman wearing a flowing loose abaya and hijab, modest loose clothing fully covering arms and legs';if(fem)return 'woman wearing modest loose clothing fully covering arms and legs';if(men)return 'man fully clothed in a long-sleeve top and trousers, never topless';return ''}
