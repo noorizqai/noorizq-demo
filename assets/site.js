@@ -74,7 +74,7 @@ function matchImgs(B,pool){
  var out=[];sc.forEach(function(x){if(out.indexOf(x[1])<0)out.push(x[1])});
  pool.forEach(function(f){if(out.indexOf(f)<0)out.push(f)});
  return out}
-function pick(B){var t1=[B.idea,B.name,B.tag].join(' ');for(var i=0;i<ORDER.length;i++){if(ORDER[i]!=='other'&&NICHES[ORDER[i]].re.test(t1))return ORDER[i]}var t2=t1+' '+(B.who||'');for(var j=0;j<ORDER.length;j++){if(ORDER[j]!=='other'&&NICHES[ORDER[j]].re.test(t2))return ORDER[j]}return'other'}
+function pick(B){var t1=[B.idea,B.name,B.tag].join(' ');function best(t){var bk=null,bs=0;for(var i=0;i<ORDER.length;i++){var k=ORDER[i];if(k==='other')continue;var m=t.match(new RegExp(NICHES[k].re.source,'gi'));var s=m?m.length:0;if(s>bs){bs=s;bk=k}}return bk}return best(t1)||best(t1+' '+(B.who||''))||'other'}
 function build(B){var key=pick(B),n=NICHES[key],P=n.pal,N=esc(B.name),lg=B.logoData||'';
  var prods=(B.a1&&B.a1.products)||[];function dsc(nm){var m=prods.filter(function(p){return String(p.name||'').toLowerCase().indexOf(String(nm).toLowerCase().slice(0,10))===0})[0];return m&&m.description?esc(m.description):'Tell us what you need and we confirm what is included before you pay.'}
  var its=(B.items||[]).filter(function(i){return i&&i[0]});
