@@ -191,7 +191,8 @@ function plan90(B,lc){var t=T(B),d=new Doc({B:B,lc:lc,kicker:'90-Day Plan'});
     var dw=DAYW[wd];
     if(wd>=1&&wd<=3){var act=pb[1][wd-1]||pb[1][0];
      if(ai&&wd===2&&ai.length>8){day('Your step for week '+(w+1),sub(ai,t),'This step is written for '+t.n+' from your own idea, not a generic template.')}
-     else day(sub(act,t),'Carry out this step for '+t.n+': '+sub(act,t)+' Aim it at '+t.who+', and prepare everything so it can be checked and used straight away.','This step turns the week\'s goal into something real '+t.n+' can show or send.');
+     else day(sub(act,t),'Carry out this step for '+t.n+': '+sub(act,t)+' Aim it at '+t.who+', and prepare everything so it can be checked and used straight away.','This step turns the week\'s goal into something real '+t.n+' can show or send.')}
+    else{var tt=dw[0].replace('{th}',pb[0]).replace('{who}',t.who).replace('{n}',t.n).replace('{w}',String(w+1)).replace('{thl}',pb[0].toLowerCase()).replace('{top}',t.top);
      var pp=dw[1].replace('{th}',pb[0]).replace('{who}',t.who).replace('{n}',t.n).replace('{w}',String(w+1)).replace('{thl}',pb[0].toLowerCase()).replace('{top}',t.top);
      var ww2=dw[2].replace('{th}',pb[0]).replace('{who}',t.who).replace('{n}',t.n).replace('{w}',String(w+1)).replace('{thl}',pb[0].toLowerCase()).replace('{top}',t.top);
      day(tt,pp,ww2)}}
