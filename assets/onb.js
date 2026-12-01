@@ -43,7 +43,7 @@ function bname(idea,c){var m=idea.match(/(?:called|named)\s+([A-Za-z][\w'& -]{2,
  var core=w.length?cap(w[0]):'';return core?'Barakah '+core:('Barakah '+c.word).replace(/\s+/g,' ')}
 function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var FAST=false;function sleep(ms){return new Promise(function(r){setTimeout(r,FAST?Math.min(ms,35):ms)})}
+var FAST=false;function pstep(x){try{if(B&&B.steps&&B.steps.indexOf(x)<0)pstep(x)}catch(e){}}function sleep(ms){return new Promise(function(r){setTimeout(r,FAST?Math.min(ms,35):ms)})}
 function img(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
 function imgU(u){return new Promise(function(res){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=u})}
 function subjPh(idea){var w=String(idea||'').toLowerCase();var fem=/women|woman|ladies|female|sisters?|girls?/.test(w);var mus=/muslim|islam|hijab|modest|halal/.test(w);var men=/\bmen\b|\bman\b|brothers?|boys?/.test(w);if(fem&&mus)return 'Muslim woman wearing a flowing loose abaya and hijab, modest loose clothing fully covering arms and legs';if(fem)return 'woman wearing modest loose clothing fully covering arms and legs';if(men)return 'man fully clothed in a long-sleeve top and trousers, never topless';return ''}
@@ -259,30 +259,30 @@ async function run(idea,ck){
  prog(1);earlyProject();B.steps=[ok1?'Name, prices and plan written by AI. Working name: '+B.name:'Working name: '+B.name+' (template)'];
  if(B.name&&/^undefined$/i.test(String(B.name)))B.name='';if(ANS.name&&/^undefined$/i.test(String(ANS.name))){delete ANS.name;delete ANS.nameShown}
  if(!link){var nopts=((B.a1&&B.a1.name_options)||[]).map(clean).filter(function(x){return x&&x.length>1&&x.length<40&&!/^undefined$/i.test(x)});if(B.name&&nopts.indexOf(B.name)<0)nopts.unshift(B.name);nopts=nopts.slice(0,3);
-  if(RESUME&&ANS.name){B.name=ANS.name;you(ANS.nameShown||ANS.name);B.steps.push('Name picked by you: '+B.name)}
+  if(RESUME&&ANS.name){B.name=ANS.name;you(ANS.nameShown||ANS.name);pstep('Name picked by you: '+B.name)}
   else if(nopts.length>=2){FAST=false;var picked=await new Promise(function(res){noor('First, a name. I drafted a few from your idea - take one, or write your own:');chips(nopts.concat(['Type my own']),function(x){you(x);res(x)})});
    if(picked==='Type my own'){var nm2=await new Promise(function(res){card({t:'Your name for it',m:'Type the name you want and tap the button. I rebuild everything with it.',h:'<input id="nzobnm2" placeholder="Type your name" style="width:100%;margin-top:8px;border:1px solid #d9cdee;border-radius:12px;padding:9px 12px;font:inherit">',b:[['Use this name',function(){var v=document.getElementById('nzobnm2').value.trim();if(v.length>1){you(v);res(v)}}]]})});
     B.name=cap(nm2);ANS.nameShown=nm2}else{B.name=picked;ANS.nameShown=picked}
-   ANS.name=B.name;if(okR)await aiS1(B,B.name);B.steps.push('Name picked by you: '+B.name);ckp()}else if(!B.name){FAST=false;var nm3=await new Promise(function(res){noor('First, a name. What should I call your business? Type it and tap the button.');card({t:'Your name for it',m:'Type the name you want and tap the button. I build everything with it.',h:'<input id="nzobnm3" placeholder="Type your name" style="width:100%;margin-top:8px;border:1px solid #d9cdee;border-radius:12px;padding:9px 12px;font:inherit">',b:[['Use this name',function(){var v=document.getElementById('nzobnm3').value.trim();if(v.length>1){you(v);res(v)}}]]})});B.name=cap(nm3);ANS.nameShown=nm3;ANS.name=B.name;if(okR)await aiS1(B,B.name);B.steps.push('Name typed by you: '+B.name);ckp()}}
+   ANS.name=B.name;if(okR)await aiS1(B,B.name);pstep('Name picked by you: '+B.name);ckp()}else if(!B.name){FAST=false;var nm3=await new Promise(function(res){noor('First, a name. What should I call your business? Type it and tap the button.');card({t:'Your name for it',m:'Type the name you want and tap the button. I build everything with it.',h:'<input id="nzobnm3" placeholder="Type your name" style="width:100%;margin-top:8px;border:1px solid #d9cdee;border-radius:12px;padding:9px 12px;font:inherit">',b:[['Use this name',function(){var v=document.getElementById('nzobnm3').value.trim();if(v.length>1){you(v);res(v)}}]]})});B.name=cap(nm3);ANS.nameShown=nm3;ANS.name=B.name;if(okR)await aiS1(B,B.name);pstep('Name typed by you: '+B.name);ckp()}}
  var energy;
  if(RESUME&&ANS.energy){energy=ANS.energy;you(energy)}else{FAST=false;energy=await new Promise(function(res){noor('And the feel of your brand?');chips(['Bold and confident','Calm and premium','Warm and friendly','Fun and colourful','Classic and trusted'],function(x){you(x);res(x)})})}
- B.energy=energy;ANS.energy=energy;B.steps.push('Brand energy picked by you: '+energy);ckp();
+ B.energy=energy;ANS.energy=energy;pstep('Brand energy picked by you: '+energy);ckp();
  var aud;
  if(RESUME&&ANS.aud){aud=ANS.aud;you(aud)}else{FAST=false;aud=await new Promise(function(res){noor('Who do you want as your first customers? One clear group makes the first sales easiest.');chips(['Parents and families','Local shoppers','Online shoppers','Busy professionals','Local shops','Other businesses'],function(x){you(x);res(x)})})}
- B.aud=aud;ANS.aud=aud;B.btype=/shops|businesses|founders|offices/i.test(aud)?'b2b':'b2c';if(!B.rd||!B.rd.audience)B.who=aud;B.steps.push('First customers picked by you: '+aud);ckp();
+ B.aud=aud;ANS.aud=aud;B.btype=/shops|businesses|founders|offices/i.test(aud)?'b2b':'b2c';if(!B.rd||!B.rd.audience)B.who=aud;pstep('First customers picked by you: '+aud);ckp();
  noor('Lovely. Give me one moment - watch everything come together for '+esc(B.name)+'.');bsqStart();
  s=stat('Picking premium photos from the Noorizq library');
  var qw=(B.idea.replace(/[^A-Za-z ]/g,' ').split(/\s+/).filter(function(x){return x.length>2&&!/^(sell|selling|open|opening|start|starting|make|making|build|run|running|launch|the|and|for|with|from|want|business|online|halal|new|small|home|shop|store)$/i.test(x)}).slice(0,3).join(' '))||B.c.word;
  B.pims=await libPick(B.idea);
  if(B.pims){B.psrc='Premium photos from the Noorizq curated library (people-free, on-brand)';s.ok('Picked '+B.pims.length+' premium photos from the library')}
  else{B.pims=[mkBrand(B,0),mkBrand(B,1),mkBrand(B,2)];B.psrc='Premium branded artwork - no library photo matched this idea';s.ok('No library photo matched, so I made premium branded artwork')}
- B.steps.push(B.psrc);
+ pstep(B.psrc);
  s=stat('Writing your posts, ad and research');var ok2=ok1&&(RESUME&&B.s2?true:await aiS2(B));await sleep(200);ckp();s.ok(ok2?'Posts, ad and research written by AI':'Used templates for posts, ad and research');
- B.steps.push(ok2?'Posts, ad and research written by AI':'Posts, ad and research from templates');
+ pstep(ok2?'Posts, ad and research written by AI':'Posts, ad and research from templates');
  var AIT=ok2?'AI-written':(ok1?'Part AI':'Template');state.ai=[okR,ok1,ok2];
  var lc=null;
  if(link){s=stat('Keeping your logo from your website');try{var host=new URL(lurl).hostname;var fi=await imgU('https://images.weserv.nl/?url='+encodeURIComponent(host+'/favicon.ico')+'&w=400&h=400&fit=contain&bg=fff');if(fi&&fi.width>16){lc=cv(1200,1200);var g2=lc.getContext('2d');g2.fillStyle='#fff';g2.fillRect(0,0,1200,1200);var s0=Math.min(900/fi.width,900/fi.height),dw=fi.width*s0,dh=fi.height*s0;g2.drawImage(fi,(1200-dw)/2,(1200-dh)/2,dw,dh)}}catch(e){}
-  if(lc){s.ok('Kept your logo from your website');B.logoStyle=-1;B.steps.push('Logo kept from your website')}else s.ok('Could not read your logo, so I designed template styles')}
+  if(lc){s.ok('Kept your logo from your website');B.logoStyle=-1;pstep('Logo kept from your website')}else s.ok('Could not read your logo, so I designed template styles')}
  if(!lc){var chosen;
   if(RESUME&&ANS.logo!=null){chosen=ANS.logo;prog(2)}
   else{s=stat('Designing 5 logo styles');var picks=[];for(var li=0;li<5;li++){var pc0=await mkLogo(B,li);var t5=cv(150,150);t5.getContext('2d').drawImage(pc0,0,0,150,150);picks.push(t5)}await sleep(300);s.ok('5 logo styles ready');prog(2);
@@ -290,7 +290,7 @@ async function run(idea,ck){
     var pk=card({t:'Pick your logo',tag:'5 template styles',m:'Tap the one you like. Nothing moves on until you pick.',h:'<div class="lg5"></div>',b:[['Surprise me',function(){fin(Math.floor(Math.random()*5))},1]]});
     var lg=pk.querySelector('.lg5');picks.forEach(function(t5,i){var b=el('button',{class:'lgb',title:'Style '+(i+1)});b.appendChild(t5);b.onclick=function(){[].forEach.call(lg.children,function(x){x.classList.remove('on')});b.classList.add('on');fin(i)};lg.appendChild(b)})});
    ANS.logo=chosen;ckp()}
-  B.logoStyle=chosen;B.steps.push('Logo: style '+(chosen+1)+' of 5, picked by you');
+  B.logoStyle=chosen;pstep('Logo: style '+(chosen+1)+' of 5, picked by you');
   s=stat('Finishing your logo');lc=await mkLogo(B,chosen);await sleep(300);s.ok('Logo ready')}
  else prog(2);
  addF(slug()+'-logo.png',await toBlob(lc));var lth=cv(600,600);lth.getContext('2d').drawImage(lc,0,0,600,600);B.logoData=(function(){var q=cv(160,160);q.getContext('2d').drawImage(lc,0,0,160,160);return q.toDataURL('image/png')})();
@@ -298,11 +298,11 @@ async function run(idea,ck){
  try{var others=((B.a1&&B.a1.name_options)||[]).map(clean).filter(function(x){return x&&x.length>1&&x!==B.name});if(B.rd&&B.rd.company&&clean(B.rd.company)!==B.name)others.push(clean(B.rd.company));function fx(t){if(!t)return t;var s2=String(t);others.forEach(function(o){s2=s2.split(o).join(B.name)});return s2}
   B.tag=fx(B.tag);B.pitch=fx(B.pitch);B.adH=fx(B.adH);B.adT=fx(B.adT);if(B.posts)B.posts=B.posts.map(function(p){return{h:fx(p.h),cap:fx(p.cap)}});if(B.plan)B.plan=B.plan.map(function(p){return[fx(p[0]),(p[1]||[]).map(fx)]});if(B.research)B.research=B.research.map(function(p){return[fx(p[0]),(p[1]||[]).map(fx)]})}catch(e){}
 
- s=stat('Writing your price list');await sleep(600);s.ok('Price list ready');prog(3);B.steps.push('Price list: '+B.items.length+' items (AI estimate)');
+ s=stat('Writing your price list');await sleep(600);s.ok('Price list ready');prog(3);pstep('Price list: '+B.items.length+' items (AI estimate)');
  async function ndoc(kind){var r=await nzDoc.make(kind,B,lc);var th=cv(420,594);th.getContext('2d').drawImage(r.cover,0,0,420,594);return{blob:r.blob,th:th,n:r.n}}
  function dcard(t,tag,m,fn,d){card({t:t,tag:tag,m:m+' PDF, '+d.n+' pages.',th:d.th,b:[['Download PDF',function(){dl(d.blob,slug()+'-'+fn+'.pdf')}],['Open',function(){open(d.blob)},1]]})}
  var dP=await ndoc('prices');var pl=dP.blob;addF(slug()+'-price-list.pdf',pl);dcard('Price list','AI estimate','Clear prices, terms and a margin check. Check the prices before you share them.','price-list',dP);await sleep(400);
- s=stat('Building your website');await sleep(700);s.ok('Website preview ready');prog(4);B.steps.push('Website preview built');
+ s=stat('Building your website');await sleep(700);s.ok('Website preview ready');prog(4);pstep('Website preview built');
  var pim=B.pims[0];try{if(window.nzSiteHero){var hi=await imgU(nzSiteHero(B));if(hi&&hi.width>50)pim=hi}}catch(e){}B.__pim=pim;B.photoData=(function(){var c0=cv(1200,900);cover(c0.getContext('2d'),pim,0,0,1200,900);return c0.toDataURL('image/jpeg',.85)})();
  var wc=cv(900,520),wg=wc.getContext('2d');cover(wg,pim,0,0,900,520);wg.fillStyle='rgba(26,14,56,.6)';wg.fillRect(0,0,900,520);wg.fillStyle='#fff';wg.font='700 64px Georgia,serif';wg.textAlign='left';wrap(wg,B.name,50,240,800,72,2);wg.font='24px Arial';wg.fillStyle='#e8dcf8';wg.fillText(B.tag,50,360);wg.fillStyle='#d9b05a';wg.beginPath();wg.rect(50,390,230,52);wg.fill();wg.fillStyle='#1a0e38';wg.font='700 20px Arial';wg.fillText(B.cta,70,424);
  var sh=new Blob([site(B)],{type:'text/html'});
@@ -310,29 +310,29 @@ async function run(idea,ck){
  s=stat('Designing your Instagram and Facebook posts');var igArr=B.posts;var fbArr=(B.a2&&B.a2.posts_facebook&&B.a2.posts_facebook.length>=3)?B.a2.posts_facebook.slice(0,3).map(function(t){return{h:shortH(t),cap:clean(t)}}):igArr;
  var igC=[];for(var i2=0;i2<3;i2++)igC.push(await mkPost(B,B.pims[(i2+1)%B.pims.length],i2));
  var p0=B.posts;B.posts=fbArr;var fbC=[];for(var i3=0;i3<3;i3++)fbC.push(await mkPost(B,B.pims[(i3+2)%B.pims.length],i3));B.posts=p0;
- await sleep(300);s.ok('6 posts ready (3 Instagram, 3 Facebook)');prog(5);B.steps.push('6 social posts written (3 Instagram, 3 Facebook)');
+ await sleep(300);s.ok('6 posts ready (3 Instagram, 3 Facebook)');prog(5);pstep('6 social posts written (3 Instagram, 3 Facebook)');
  for(var q=0;q<3;q++){addF(slug()+'-instagram-post-'+(q+1)+'.png',await toBlob(igC[q]));addF(slug()+'-facebook-post-'+(q+1)+'.png',await toBlob(fbC[q]))}
  function postH(arr,C){return arr.map(function(p,i){var th=cv(360,360);th.getContext('2d').drawImage(C[i],0,0,360,360);return '<div style="margin-top:12px"><img src="'+th.toDataURL('image/jpeg',.82)+'" style="width:100%;border-radius:14px;display:block"><p style="font-size:13px;margin:6px 0 0"><b>Post '+(i+1)+':</b> '+esc(p.cap)+'</p></div>'}).join('')}
  card({t:'Instagram posts (3)',tag:AIT,m:'PNG, 1080 x 1080 each. Nothing is posted.',h:postH(igArr,igC),b:[['Download all 3',async function(){for(var i=0;i<3;i++){dl(await toBlob(igC[i]),slug()+'-instagram-post-'+(i+1)+'.png');await sleep(400)}}]]});
  card({t:'Facebook posts (3)',tag:AIT,m:'PNG, 1080 x 1080 each. Nothing is posted.',h:postH(fbArr,fbC),b:[['Download all 3',async function(){for(var i=0;i<3;i++){dl(await toBlob(fbC[i]),slug()+'-facebook-post-'+(i+1)+'.png');await sleep(400)}}]]});await sleep(400);
- s=stat('Writing your business audit');await sleep(500);s.ok('Business audit ready');prog(6);B.steps.push('Business audit written (AI estimate)');
+ s=stat('Writing your business audit');await sleep(500);s.ok('Business audit ready');prog(6);pstep('Business audit written (AI estimate)');
  B.audit=[['Your idea in one line',[B.pitch||B.tag]],['Who pays first',[B.who+(B.btype==='b2b'?' (B2B)':' (B2C)')]],['Positioning',[B.name+': '+B.tag+' For '+B.who+'.']],['Biggest opportunity',[(B.a2&&B.a2.competitor_analysis)?clean(B.a2.competitor_analysis):B.c.gap]],['Quick wins this week',['Set up WhatsApp Business and one social page.','Share your launch offer with 10 people who fit your ideal client.','Post 3 times this week with the designs below.']]];
  var dA=await ndoc('audit');addF(slug()+'-business-audit.pdf',dA.blob);dcard('Business audit',AIT,'AI-written from your idea and answers. Check the facts yourself.','business-audit',dA);
- s=stat('Writing your ideal client profile');await sleep(500);s.ok('Ideal client profile ready');B.steps.push('Ideal client profile written (AI estimate)');
+ s=stat('Writing your ideal client profile');await sleep(500);s.ok('Ideal client profile ready');pstep('Ideal client profile written (AI estimate)');
  B.icp=[['Your ideal client',[(B.a2&&B.a2.audience_profile)?clean(B.a2.audience_profile):B.who]],['Their biggest pains',[(B.a2&&B.a2.competitor_analysis)?clean(B.a2.competitor_analysis):B.c.gap]],['What triggers them to buy',['A recommendation from someone they trust.','Seeing real photos and reviews.','A clear first offer at a fair price.']],['Objections to expect',['Is it worth it versus doing it themselves?','Can they trust a new business?','Will it fit their time and budget?']]];
  var dI=await ndoc('icp');addF(slug()+'-ideal-client.pdf',dI.blob);dcard('Your ideal client',AIT,'AI-written. Check it against people you know.','ideal-client',dI);await sleep(400);
- s=stat('Preparing your documents');await sleep(600);s.ok('Documents ready');B.steps.push('Documents written (offer, client avatar, research, captions, packs)');
+ s=stat('Preparing your documents');await sleep(600);s.ok('Documents ready');pstep('Documents written (offer, client avatar, research, captions, packs)');
  var DK=[['offer','Offer','offer'],['captions','Captions pack','captions'],['adpack','Ad pack','ad-pack'],['social','Social launch pack','social-launch-pack'],['email','First email','first-email']];var DD=[];
  for(var di=0;di<DK.length;di++){var dd=await ndoc(DK[di][0]);DD.push(dd);addF(slug()+'-'+DK[di][2]+'.pdf',dd.blob)}
  DK.forEach(function(k,i){dcard(k[1],'AI-written','Branded with your logo. Edit the words so they sound like you.',k[2],DD[i])});await sleep(400);
- s=stat('Writing your 90-day plan');await sleep(600);s.ok('90-day plan ready');prog(7);B.steps.push('90-day plan written');
+ s=stat('Writing your 90-day plan');await sleep(600);s.ok('90-day plan ready');prog(7);pstep('90-day plan written');
  var dPl=await ndoc('plan');var pp=dPl.blob;addF(slug()+'-90-day-plan.pdf',pp);dcard('90-Day Plan',AIT,'Weekly steps, checklist and risks.','90-day-plan',dPl);await sleep(400);
- s=stat('Researching your market');await sleep(700);s.ok('Market research ready');B.steps.push('Market research written (AI estimate)');
+ s=stat('Researching your market');await sleep(700);s.ok('Market research ready');pstep('Market research written (AI estimate)');
  var dR=await ndoc('research');var mr=dR.blob;addF(slug()+'-market-research.pdf',mr);dcard('Market Research','AI estimate','Made from your idea and general knowledge, not live data.','market-research',dR);await sleep(400);
- s=stat('Designing your Meta ad');var acv=await mkAd(B,B.pims[0]);await sleep(400);s.ok('Meta ad ready');prog(8);B.steps.push('Meta ad designed (not published)');
+ s=stat('Designing your Meta ad');var acv=await mkAd(B,B.pims[0]);await sleep(400);s.ok('Meta ad ready');prog(8);pstep('Meta ad designed (not published)');
  addF(slug()+'-meta-ad.png',await toBlob(acv));card({t:'Meta ad (Facebook and Instagram)',tag:'PREVIEW',m:'PNG, 1080 x 1080. Not published. No money is spent.',th:(function(){var c=cv(600,600);c.getContext('2d').drawImage(acv,0,0,600,600);return c})(),h:'<p style="font-size:13px;margin:8px 0 0"><b>Ad text:</b> '+esc(B.adT)+'</p>',b:[['Download PNG',async function(){dl(await toBlob(acv),slug()+'-meta-ad.png')}],['Open',async function(){open(await toBlob(acv))},1]]});await sleep(600);
  folderCard();await sleep(500);bsqDone();await sleep(800);bigReveal(function(){open(sh)});await sleep(700);
- var saved=makeProject(lc,pim);
+ var saved;try{var lv9=JSON.parse(L.getItem('nz_live')||'null');saved=(RESUME&&lv9&&!lv9.building&&String(lv9.rid)===String(B.rid))?true:makeProject(lc,pim)}catch(e){saved=makeProject(lc,pim)}
  if(saved){done0=true;ckp();try{if(window.nzSh){nzSh.setS(JSON.parse(L.getItem('nz_live')||'null'));nzSh.toProject();setTimeout(mount,200)}}catch(e){}
   noor('Saved to your workspace. Your project is in the sidebar, and your website preview and files are on the right. Everything is a preview - nothing switches on its own.')}
  noor('Your starter kit is ready. One last step: the <b>Touchless check</b>. You approve with a nod and skip with a shake of the head, no typing. The camera is off in this preview, so tap instead.');
@@ -393,7 +393,7 @@ function start(idea,ck){if(root)return;var st=el('style',{id:'nzobcss'},css);doc
  setTimeout(mount,600);
  run(idea,ck)}
 window.nzobStart=start;
-setTimeout(function(){try{if(root)return;var ck=JSON.parse(L.getItem('nz_onbrun')||'null');var lv=JSON.parse(L.getItem('nz_live')||'null');if(ck&&ck.idea&&((lv&&lv.building)||ck.fin))start(ck.idea,ck)}catch(e){}},700);
+setTimeout(function(){try{if(root)return;var ck=JSON.parse(L.getItem('nz_onbrun')||'null');var lv=JSON.parse(L.getItem('nz_live')||'null');if(ck&&ck.idea&&lv&&String(lv.rid)===String(ck.rid))start(ck.idea,ck)}catch(e){}},700);
 function eligible(){var t=document.getElementById('typer');if(!t||!t.offsetWidth)return null;if(L.getItem('nz_live'))return null;var v=t.value.trim();return v.length>=3?v:null}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sendb');if(!b)return;var v=eligible();if(!v)return;e.stopImmediatePropagation();e.preventDefault();var t=document.getElementById('typer');t.value='';start(v)},true);
 document.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.shiftKey||!e.target||e.target.id!=='typer')return;var v=eligible();if(!v)return;e.stopImmediatePropagation();e.preventDefault();e.target.value='';start(v)},true);
