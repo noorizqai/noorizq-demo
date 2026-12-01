@@ -256,7 +256,7 @@ async function run(idea,ck){
   card({t:'What I read on your website',m:'AI read your pages. Check it is right. Nothing was changed on your site.',h:'<ul style="margin:8px 0 0 18px;padding:0;font-size:14px;line-height:1.6">'+fx+'</ul>'+(rd.colours&&rd.colours.length?'<p style="font-size:13px;margin:8px 0 0">Colours I saw: '+esc(rd.colours.slice(0,4).join(', '))+'</p>':'')});
  }else{s.ok(okR?'Read your idea (AI)':'AI is busy, so I used my templates for this part')}
  s=stat('Writing your names, prices and plan');var ok1=okR&&(RESUME&&B.s1?true:await aiS1(B,false));await sleep(200);s.ok(ok1?'Names, prices and plan written by AI':'Used my templates for this part');
- prog(1);earlyProject();B.steps=[ok1?'Name, prices and plan written by AI. Working name: '+B.name:'Working name: '+B.name+' (template)'];
+ prog(1);if(!RESUME)earlyProject();B.steps=[ok1?'Name, prices and plan written by AI. Working name: '+B.name:'Working name: '+B.name+' (template)'];
  if(B.name&&/^undefined$/i.test(String(B.name)))B.name='';if(ANS.name&&/^undefined$/i.test(String(ANS.name))){delete ANS.name;delete ANS.nameShown}
  if(!link){var nopts=((B.a1&&B.a1.name_options)||[]).map(clean).filter(function(x){return x&&x.length>1&&x.length<40&&!/^undefined$/i.test(x)});if(B.name&&nopts.indexOf(B.name)<0)nopts.unshift(B.name);nopts=nopts.slice(0,3);
   if(RESUME&&ANS.name){B.name=ANS.name;you(ANS.nameShown||ANS.name);pstep('Name picked by you: '+B.name)}
