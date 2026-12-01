@@ -144,6 +144,7 @@ function plan90(B,lc){var t=T(B),d=new Doc({B:B,lc:lc,kicker:'90-Day Plan'});
   g.save();g.globalAlpha=.10;for(var j=0;j<5;j++){g.strokeStyle=GO2;g.lineWidth=2;g.beginPath();g.arc(160,H-160,120+j*80,0,7);g.stroke()}g.restore();
   var lx=M,ly=110,ls2=210;g.fillStyle='#fff';g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=40;g.shadowOffsetY=18;rr(g,lx,ly,ls2,ls2,40);g.fill();g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
   if(this.lc){var iw=this.lc.width,ih=this.lc.height,s=Math.min((ls2-28)/iw,(ls2-28)/ih);g.drawImage(this.lc,lx+(ls2-iw*s)/2,ly+(ls2-ih*s)/2,iw*s,ih*s)}
+  else{var ini=B.name.split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();g.fillStyle=VI;g.font='700 84px '+SERIF;g.textAlign='center';g.fillText(ini,lx+ls2/2,ly+ls2/2+30);g.textAlign='left'}
   g.textAlign='left';g.fillStyle=GO;g.font='700 290px '+SERIF;g.fillText('90',M,640);g.fillStyle='#fff';g.font='700 66px '+SANS;ls(g,'10px');g.fillText('DAYS',M+6,750);ls(g,'0px');
   g.fillStyle=GO;g.font='700 26px '+SANS;ls(g,'7px');g.fillText('YOUR AUTONOMOUS',M,880);ls(g,'0px');
   g.fillStyle='#fff';g.font='700 100px '+SERIF;g.fillText('Growth Plan',M,990);
@@ -179,19 +180,18 @@ function plan90(B,lc){var t=T(B),d=new Doc({B:B,lc:lc,kicker:'90-Day Plan'});
   var wy=qy+24;g.fillStyle=GO;g.font='700 19px '+SANS;ls(g,'4px');g.fillText('WHY',M+92,wy+10);ls(g,'0px');
   g.fillStyle=MUT;g.font='400 25px '+SANS;var ly2=wy+48;whl.forEach(function(l){g.fillText(l,M+92,ly2);ly2+=34});
   g.fillStyle=LINE;g.fillRect(M,ly2+16,W-2*M,2);d.y=ly2+54}
- var DAYW=[['Plan the week: {th}','Write a simple plan for week {w} of {n}\'s 90-day plan. The goal this week: {thl}. List the actions for the week and when each will be done.','A clear week plan keeps every day small and doable.'],
+ var DAYW=[['Plan the week: {th}','Write the week {w} plan for {n}. The goal this week: {thl}. Turn it into 3 concrete actions with the person, place or post for each, built around the offer: {top}.','A week written down is a week that happens. Vague plans slip.'],
   null,null,null,
-  ['Talk to 5 people who fit "{who}"','Write a short, friendly first message {n} can send to {who}, mentioning {top}. One clear question, no pressure.','Direct conversations are the fastest way to real orders.'],
-  ['Post about the offer','Write one post for {n} about {thl}, with a clear way to order or ask a question.','Steady posting keeps {n} visible while conversations happen.'],
-  ['Review the week','Count this week\'s conversations, orders and posts. Write one line: what worked, and one thing to change next week.','Small weekly reviews stop wasted effort and keep the plan honest.']];
+  ['Build the warm outreach list','Write a warm outreach list for {n}: 10 people or places that fit "{who}", with one line on why {top} would genuinely help them. Then write the first short, friendly message for the 3 warmest, each ending with one clear question.','Orders come from conversations. A warm list with a reason per person beats messaging strangers.'],
+  ['Prepare this week\'s posts','Write 3 post drafts for {n} about {thl}, each ending with one clear way to order or ask a question, in the voice of a helpful neighbour rather than an advert.','People buy after seeing you a few times. Three ready posts keep the rhythm without daily effort.'],
+  ['Review the week','Review week {w} for {n}: count the conversations started, replies, orders and posts. Write one line on what worked and one thing to change next week.','Small honest reviews stop wasted effort and keep the plan pointing at sales.']];
  for(var m=0;m<3;m++){d.soft();d.sec('Month '+(m+1)+'  |  Days '+(m*30+1)+'-'+Math.min(m*30+30,90),M3[m][0]);d.p(M3[m][1]);
   for(var w=m*4;w<m*4+4;w++){var pb=WK[w],ai=wk[w];d.h3('Week '+(w+1)+'  \u00b7  '+pb[0]);
    for(var wd=0;wd<7;wd++){if(DN>=90)break;
     var dw=DAYW[wd];
     if(wd>=1&&wd<=3){var act=pb[1][wd-1]||pb[1][0];
      if(ai&&wd===2&&ai.length>8){day('Your step for week '+(w+1),sub(ai,t),'This step is written for '+t.n+' from your own idea, not a generic template.')}
-     else day(sub(act,t),'Carry out this step for '+t.n+': '+sub(act,t)+' Prepare anything needed so it can be checked and used straight away.',sub(pb[2],t).charAt(0).toUpperCase()+sub(pb[2],t).slice(1)+' - that is how you know it is done.')}
-    else{var tt=dw[0].replace('{th}',pb[0]).replace('{who}',t.who).replace('{n}',t.n).replace('{w}',String(w+1)).replace('{thl}',pb[0].toLowerCase()).replace('{top}',t.top);
+     else day(sub(act,t),'Carry out this step for '+t.n+': '+sub(act,t)+' Aim it at '+t.who+', and prepare everything so it can be checked and used straight away.','This step turns the week\'s goal into something real '+t.n+' can show or send.');
      var pp=dw[1].replace('{th}',pb[0]).replace('{who}',t.who).replace('{n}',t.n).replace('{w}',String(w+1)).replace('{thl}',pb[0].toLowerCase()).replace('{top}',t.top);
      var ww2=dw[2].replace('{th}',pb[0]).replace('{who}',t.who).replace('{n}',t.n).replace('{w}',String(w+1)).replace('{thl}',pb[0].toLowerCase()).replace('{top}',t.top);
      day(tt,pp,ww2)}}
