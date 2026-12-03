@@ -183,6 +183,57 @@ async function mkMock(B,st){var LP=lpal(B),pal=LP.pal,ind=LP.k,P0=pal[0],P1=pal[
  g.fillStyle=P2;g.beginPath();g.arc(516,628,38,0,7);g.fill();drawMark(g,B,ind,516,628,50,P0);
  g.fillStyle='#8a80a4';g.font='600 15px Sora, Arial, sans-serif';g.textAlign='center';g.fillText('Card, sign, profile and packaging - shown as examples',300,742);
  return c}
+/* ---------- vector logo (SVG) + brand sheet ---------- */
+function xe(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function n1(v){return Math.round(v*100)/100}
+function svgMotif(kind,x,y,sc,col,lw,id){
+ if(kind==='arch'){return '<path d="M'+n1(x-sc/2)+' '+n1(y+sc/2)+'L'+n1(x-sc/2)+' '+n1(y-sc*.08)+'Q'+n1(x-sc/2)+' '+n1(y-sc/2)+' '+n1(x)+' '+n1(y-sc/2)+'Q'+n1(x+sc/2)+' '+n1(y-sc/2)+' '+n1(x+sc/2)+' '+n1(y-sc*.08)+'L'+n1(x+sc/2)+' '+n1(y+sc/2)+'" fill="none" stroke="'+col+'" stroke-width="'+lw+'" stroke-linecap="round" stroke-linejoin="round"/>'}
+ if(kind==='crescent'){return '<mask id="'+id+'"><rect x="'+n1(x-sc)+'" y="'+n1(y-sc)+'" width="'+n1(sc*2)+'" height="'+n1(sc*2)+'" fill="#fff"/><circle cx="'+n1(x+sc*.2)+'" cy="'+n1(y-sc*.13)+'" r="'+n1(sc*.41)+'" fill="#000"/></mask><circle cx="'+n1(x)+'" cy="'+n1(y)+'" r="'+n1(sc/2)+'" fill="'+col+'" mask="url(#'+id+')"/>'}
+ var pts=[],i;
+ if(kind==='hex'){for(i=0;i<6;i++){var a=Math.PI/6+Math.PI*2*i/6;pts.push(n1(x+sc/2*Math.cos(a))+','+n1(y+sc/2*Math.sin(a)))}}
+ else{var r=sc/2;for(i=0;i<16;i++){var a2=Math.PI*2*i/16-Math.PI/2,r2=i%2?r*.62:r;pts.push(n1(x+r2*Math.cos(a2))+','+n1(y+r2*Math.sin(a2)))}}
+ return '<polygon points="'+pts.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+lw+'" stroke-linejoin="round"/>'}
+function svgTxt(t,x,y,sz,fam,w,col,ls){return '<text x="'+n1(x+(ls||0)/2)+'" y="'+n1(y)+'" text-anchor="middle" font-family="'+fam+'" font-weight="'+w+'" font-size="'+sz+'"'+(ls?' letter-spacing="'+ls+'"':'')+' fill="'+col+'">'+xe(t)+'</text>'}
+function svgMark(B,ind,x,y,sc,fg,id){var kind=motifOf(ind),F='Fraunces, Georgia, serif';
+ if(kind==='crescent')return svgMotif(kind,x,y-sc*.26,sc*.38,fg,6,id)+svgTxt(ini2(B),x,y+sc*.18+sc*.4*.33,n1(sc*.4),F,700,fg);
+ return svgMotif(kind,x,y,sc,fg,Math.max(6,sc*.05),id)+svgTxt(ini2(B),x,y+sc*.05+sc*.32*.33,n1(sc*.32),F,700,fg)}
+function svgDia(x,y,h,col){return '<rect x="'+(x-h)+'" y="'+(y-h)+'" width="'+h*2+'" height="'+h*2+'" fill="'+col+'" transform="rotate(45 '+x+' '+y+')"/>'}
+function mkLogoSvg(B,st,bgOn){st=(st==null?0:st);if(st<0||st>2)st=0;var LP=lpal(B),pal=LP.pal,ind=LP.k,P0=pal[0],P1=pal[1],P2=pal[2];
+ var nm=String(B.name||'Brand'),NM=nm.toUpperCase(),tag=String(B.tag||'');var g=cv(10,10).getContext('2d'),S='Sora, Arial, sans-serif',FR='Fraunces, Georgia, serif',o='',sz,id='m'+st;
+ if(st===1){o+='<rect width="1200" height="1200" fill="#faf6ee"/>'+svgMotif(motifOf(ind),600,330,150,P1,10,id);
+  sz=fitTxt(g,nm,980,FR,'600',170,52);o+=svgTxt(nm,600,640,sz,FR,600,P0);
+  o+='<path d="M430 706H570M630 706H770" stroke="'+P2+'" stroke-width="4" fill="none"/>'+svgDia(600,706,9,P2);
+  if(tag){var T=tag.toUpperCase().slice(0,40);sz=fitTrack(g,T,980,S,'600',42,20,6);o+=svgTxt(T,600,800,sz,S,600,P1,6)}}
+ else if(st===2){o+='<rect width="1200" height="1200" fill="'+P0+'"/><circle cx="600" cy="560" r="330" fill="none" stroke="'+P2+'" stroke-width="8"/><circle cx="600" cy="560" r="302" fill="none" stroke="'+P2+'" stroke-width="2.5"/>'+svgMark(B,ind,600,462,230,P2,id);
+  sz=fitTrack(g,NM,520,S,'600',64,26,10);o+=svgTxt(NM,600,762,sz,S,600,'#f6efe0',10);
+  var pp=[],i;for(i=0;i<16;i++){var a=Math.PI*2*i/16-Math.PI/2,r=i%2?12.4:20;pp.push(n1(600+r*Math.cos(a))+','+n1(842+r*Math.sin(a)))}o+='<polygon points="'+pp.join(' ')+'" fill="'+P2+'"/>'}
+ else{o+='<rect width="1200" height="1200" fill="'+P0+'"/>'+svgMark(B,ind,600,460,430,P2,id);
+  sz=fitTrack(g,NM,1020,S,'600',84,32,12);o+=svgTxt(NM,600,838,sz,S,600,'#f6efe0',12);
+  o+='<path d="M500 892H576M624 892H700" stroke="'+P2+'" stroke-width="3" fill="none"/>'+svgDia(600,892,7,P2)}
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-label="'+xe(nm)+' logo">'+o+'</svg>'}
+async function mkBrandSheet(B,st,lc){var LP=lpal(B),pal=LP.pal,P0=pal[0],P1=pal[1],P2=pal[2];var W=1600,H=2000,c=cv(W,H),g=c.getContext('2d');
+ var nm=String(B.name||'Brand'),tag=String(B.tag||'');g.fillStyle='#faf6ee';g.fillRect(0,0,W,H);
+ g.fillStyle=P0;g.fillRect(0,0,W,230);g.fillStyle=P2;g.fillRect(90,66,60,5);g.textAlign='left';g.textBaseline='alphabetic';
+ g.fillStyle='#f6efe0';g.font='600 22px Sora, Arial, sans-serif';g.fillText('BRAND SHEET',90,62);
+ fitTxt(g,nm,1300,'Fraunces, Georgia, serif','600',92,40);g.fillStyle='#fff';g.fillText(nm,90,160);
+ if(tag){g.fillStyle=P2;g.font='500 26px Sora, Arial, sans-serif';fitTxt(g,tag,1300,'Sora, Arial, sans-serif','500',26,16);g.fillText(tag,90,204)}
+ function H2(t,y){g.fillStyle=P0;g.font='700 30px Fraunces, Georgia, serif';g.textAlign='left';g.fillText(t,90,y);g.fillStyle=P2;g.fillRect(90,y+14,50,3)}
+ H2('Your logo',320);g.drawImage(lc,90,360,520,520);
+ var lg=[0,1,2].filter(function(k){return k!==st});
+ for(var i=0;i<lg.length;i++){var o=await mkLogo(B,lg[i]);g.drawImage(o,660,360+i*270,250,250)}
+ g.fillStyle='#8a80a4';g.font='500 20px Sora, Arial, sans-serif';g.fillText('Other directions: '+lg.map(function(k){return LDIR[k]}).join(', '),660,908);
+ H2('Colours',1000);var nmz=['Main','Support','Accent'];
+ for(var j=0;j<3;j++){var x=90+j*470;g.fillStyle=pal[j];rr(g,x,1040,430,150,20);g.fill();g.strokeStyle='#00000018';g.lineWidth=2;rr(g,x,1040,430,150,20);g.stroke();
+  g.fillStyle='#1a1230';g.font='700 24px Sora, Arial, sans-serif';g.fillText(nmz[j],x,1232);g.fillStyle='#6b6280';g.font='500 22px Sora, Arial, sans-serif';g.fillText(pal[j].toUpperCase(),x,1264)}
+ H2('Fonts',1370);g.fillStyle=P0;g.font='600 64px Fraunces, Georgia, serif';g.fillText('Fraunces',90,1450);g.fillStyle='#6b6280';g.font='500 22px Sora, Arial, sans-serif';g.fillText('Headings and names. Free Google font.',90,1488);
+ g.fillStyle=P0;g.font='600 56px Sora, Arial, sans-serif';g.fillText('Sora',860,1450);g.fillStyle='#6b6280';g.font='500 22px Sora, Arial, sans-serif';g.fillText('Small text, labels and buttons. Free Google font.',860,1488);
+ H2('How it looks in use',1580);var mk=await mkMock(B,st);g.drawImage(mk,90,1606,255,340);
+ g.fillStyle='#1a1230';g.font='700 24px Sora, Arial, sans-serif';g.fillText('Simple rules',460,1650);g.fillStyle='#4a4260';g.font='500 22px Sora, Arial, sans-serif';
+ ['Keep clear space around the logo, about the height of the first letter.','Use the colours above. Do not stretch or recolour the logo.','Use the SVG file for print and signs, the PNG for social media.','Do not put the logo on a busy photo.'].forEach(function(t,k){g.fillText('- '+t,460,1696+k*44)});
+ g.fillStyle='#8a80a4';g.font='500 18px Sora, Arial, sans-serif';g.fillText('Template design made by Noorizq, not an AI image. Mock-ups are examples only.',90,H-18);
+ return c}
+window.nzTplSvg=function(name,tag,idea,st){return mkLogoSvg({name:String(name||'Brand'),tag:String(tag||''),idea:String(idea||'')},st)};
+window.nzTplSheet=function(name,tag,idea,st){var B={name:String(name||'Brand'),tag:String(tag||''),idea:String(idea||'')};return mkLogo(B,st).then(function(lc){return mkBrandSheet(B,st,lc)}).then(function(c){return c.toDataURL('image/png')})};
 window.nzTplLogos=function(name,tag,idea){var B={name:String(name||'Brand'),tag:String(tag||''),idea:String(idea||'')};return Promise.all([0,1,2].map(function(st){return mkLogo(B,st).then(function(c){return c.toDataURL('image/png')})}))};
 window.nzTplMocks=function(name,tag,idea){var B={name:String(name||'Brand'),tag:String(tag||''),idea:String(idea||'')};return Promise.all([0,1,2].map(function(st){return mkMock(B,st).then(function(c){return c.toDataURL('image/png')})}))};
 async function mkAd(B,im){var c=cv(1080,1080),g=c.getContext('2d');cover(g,im,0,0,1080,1080);var gr=g.createLinearGradient(0,260,0,1080);gr.addColorStop(0,'rgba(20,8,50,0)');gr.addColorStop(.55,'rgba(20,8,50,.72)');gr.addColorStop(1,'rgba(20,8,50,.94)');g.fillStyle=gr;g.fillRect(0,260,1080,820);
@@ -335,7 +386,8 @@ async function run(idea,ck){
   s=stat('Finishing your logo');lc=await mkLogo(B,chosen);await sleep(300);s.ok('Logo ready')}
  else prog(2);
  addF(slug()+'-logo.png',await toBlob(lc));var lth=cv(600,600);lth.getContext('2d').drawImage(lc,0,0,600,600);B.logoData=(function(){var q=cv(160,160);q.getContext('2d').drawImage(lc,0,0,160,160);return q.toDataURL('image/png')})();
- card({t:'Logo',tag:B.logoStyle<0?'From your website':'Template design',m:B.logoStyle<0?'PNG, 1200 x 1200. Kept from your website.':'PNG, 1200 x 1200. '+LDIR[B.logoStyle]+' direction. Free template design, not an AI image.',th:lth,b:[['Download PNG',async function(){dl(await toBlob(lc),slug()+'-logo.png')}],['Open',async function(){open(await toBlob(lc))},1]]});await sleep(400);
+ card({t:'Logo',tag:B.logoStyle<0?'From your website':'Template design',m:B.logoStyle<0?'PNG, 1200 x 1200. Kept from your website.':'PNG, 1200 x 1200. '+LDIR[B.logoStyle]+' direction. Free template design, not an AI image.',th:lth,b:[['Download PNG',async function(){dl(await toBlob(lc),slug()+'-logo.png')}],['Open',async function(){open(await toBlob(lc))},1]].concat(B.logoStyle<0?[]:[['Download SVG',function(){dl(new Blob([mkLogoSvg(B,B.logoStyle)],{type:'image/svg+xml'}),slug()+'-logo.svg')}]])});await sleep(400);
+ if(B.logoStyle>=0){try{addF(slug()+'-logo.svg',new Blob([mkLogoSvg(B,B.logoStyle)],{type:'image/svg+xml'}));var bs=await mkBrandSheet(B,B.logoStyle,lc);addF(slug()+'-brand-sheet.png',await toBlob(bs));var bth=cv(420,525);bth.getContext('2d').drawImage(bs,0,0,420,525);card({t:'Brand sheet',tag:'Template design',m:'PNG, one page: logo, colours, fonts and simple rules. Free template, not an AI image.',th:bth,b:[['Download PNG',async function(){dl(await toBlob(bs),slug()+'-brand-sheet.png')}],['Open',async function(){open(await toBlob(bs))},1]]});await sleep(300)}catch(e){}}
  try{var others=((B.a1&&B.a1.name_options)||[]).map(clean).filter(function(x){return x&&x.length>1&&x!==B.name});if(B.rd&&B.rd.company&&clean(B.rd.company)!==B.name)others.push(clean(B.rd.company));function fx(t){if(!t)return t;var s2=String(t);others.forEach(function(o){s2=s2.split(o).join(B.name)});return s2}
   B.tag=fx(B.tag);B.pitch=fx(B.pitch);B.adH=fx(B.adH);B.adT=fx(B.adT);if(B.posts)B.posts=B.posts.map(function(p){return{h:fx(p.h),cap:fx(p.cap)}});if(B.plan)B.plan=B.plan.map(function(p){return[fx(p[0]),(p[1]||[]).map(fx)]});if(B.research)B.research=B.research.map(function(p){return[fx(p[0]),(p[1]||[]).map(fx)]})}catch(e){}
 
