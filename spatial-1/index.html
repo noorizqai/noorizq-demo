@@ -4479,19 +4479,23 @@ TL.e2eRun = async function () {
     await sleep(400);
     rec("Medium risk: one deliberate nod approves", post.state === "approving" || post.state === "approved", `a post goes out only after this: state now "${post.state}"`);
     await sleep(5300);
-    rec("Five-second undo: the decision lands", post.state === "approved", `final state "${post.state}", undo bar expired`);
+    rec("Five-second undo: the decision lands", post.state === "executed" || post.state === "approved", `final state "${post.state}" in dry-run (copy ready, nothing published)`);
     await TL.simulate.gazeAtEl(cardEl(email), 1000);
     TL.simulate.gesture("nod");
     await sleep(500);
     rec("High risk: one nod is refused", email.state === "pending", "emailing a brand-new supplier stays pending and asks for a second signal");
     TL.simulate.silent("yes");
     await sleep(1400);
-    rec("Safety: a silent word never counts", email.state === "pending", "the silent word confirmed, the gate still refuses: high risk needs two physical signals");
+    rec("Safety: a silent word never counts", email.state === "pending", "the silent word confirmed, the gate still refuses, and it restarts the two-signal window rather than anchoring on a silent word");
+    await TL.simulate.gazeAtEl(cardEl(email), 800);
+    TL.simulate.gesture("nod");
+    await sleep(500);
+    rec("High risk: a fresh nod re-opens the two-signal window", email.state === "pending", "first signal registered: nod");
     TL.simulate.gesture("thumbs_up");
     await sleep(600);
-    rec("High risk: nod + thumbs up approves", email.state === "approving" || email.state === "approved", `two different signals, state now "${email.state}"`);
+    rec("High risk: nod + thumbs up approves", email.state === "approving" || email.state === "executed", `two different signals, state now "${email.state}"`);
     await sleep(5300);
-    rec("Email decision lands", email.state === "approved", `final state "${email.state}"`);
+    rec("Email decision lands", email.state === "executed" || email.state === "approved", `final state "${email.state}" in dry-run (nothing sent)`);
   } catch (e) {
     rec("Run completed", false, String(e?.message ?? e));
   }
