@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r12";</script>
+<script>const LAB_REV="r13";</script>
 <meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -54,7 +54,7 @@ h1 span{color:var(--dim);font-weight:450}
 #copy{font:inherit;font-size:13px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
 #copy:hover{color:var(--ink);border-color:var(--violet)}
 /* stage widgets */
-.tgt{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.chip{font:inherit;background:#241b3a;color:#cfc3ec;border:1px solid #3c2f5e;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:13px}.chip:hover{border-color:#7a5cff}.chip.on{background:#2c2148;color:#fff;border-color:#7a5cff}.chip.primary{background:#7a5cff;color:#fff;border-color:#7a5cff;font-weight:600;padding:10px 22px}.tgt{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center}
 .tgt .ring{position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--gold)}
 .tgt .lab{font-size:12px}
 .tgt.hit{border-color:var(--ok)}
@@ -401,7 +401,8 @@ const TLCore = (() => {
         cur.push(v);
         if (energy < (o.stop ?? 0.16)) { quietSince ||= t; } else quietSince = 0;
         const dur = t - startAt;
-        if ((quietSince && t - quietSince > 260) || dur > 1900) { const seq = cur; cur = null; return dur >= 240 && dur <= 1900 ? seq : null; }
+        const maxDur = o.maxDur ?? 1900;
+        if ((quietSince && t - quietSince > 260) || dur > maxDur) { const seq = cur; cur = null; return dur >= 240 && dur <= maxDur ? seq : null; }
         return null;
       },
     };
@@ -979,83 +980,150 @@ TESTS.self = { id:"self", name:"Self-check", desc:"The engine proves itself: the
 
 
 /* ---------- 6 · Silent speech drill ---------- */
-TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Learns your lip shapes for one word, then matches them. The product's real silent-speech mechanism.", needsCam:true,
+const SP_VOCAB = ["yes","no","stop","bismillah","send it"];
+const SP_KEY = "nz_speech_vocab";
+function spLoad(){ try { return JSON.parse(localStorage.getItem(SP_KEY)) || {}; } catch { return {}; } }
+function spSave(v){ try { localStorage.setItem(SP_KEY, JSON.stringify(v)); } catch {} }
+function spBest(seq, vocab){
+  const rs = TLCore.resample(seq), ranked = [];
+  for (const [w, st] of Object.entries(vocab)){
+    if (!st?.templates?.length) continue;
+    ranked.push({ w, d: Math.min(...st.templates.map(t2 => TLCore.dtw(rs, TLCore.resample(t2)))) });
+  }
+  ranked.sort((a,b) => a.d - b.d);
+  if (!ranked.length) return null;
+  const margin = ranked[1] ? ranked[0].d / (ranked[1].d || 1e-9) : 0;
+  return { word: ranked[0].w, d: ranked[0].d, margin, ranked };
+}
+TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"A growing silent vocabulary: teach a word or phrase, then a test round reads your lips. Every test refines your templates.", needsCam:true,
   /* silent speech is a sensor here, never an approver: it suggests, a nod confirms */
   art(bs){ if(!bs) return null; return Math.max(bs.jawOpen ?? 0, (bs.mouthFunnel ?? 0)*0.9, (bs.mouthPucker ?? 0)*0.9, bs.mouthPressLeft ?? 0, bs.mouthPressRight ?? 0); },
-  start(){
-    this.phase="rest"; this.t0=performance.now(); this.done=false;
-    this.vs=[]; this.reps=[]; this.matches=[]; this.maxE=0;
+  start(){ this.menu(); },
+  menu(){
+    this.phase="menu"; this.done=false; this.vocab=spLoad();
     setPlay(""); const w=el("div","prompt");
-    w.appendChild(el("small",null,"silent speech · rest → record → match · mic is never used"));
-    w.appendChild(el("h2",null,"Sit still…"));
-    w.appendChild(el("p",null,"Two seconds reading your resting mouth. Then mouth “bismillah” twice, lips only, and the engine learns YOUR lip shapes."));
+    w.appendChild(el("small",null,"silent speech · teach → test · mic is never used"));
+    w.appendChild(el("h2",null,"Your silent vocabulary"));
+    const list=el("div","chips"); this.chips={};
+    for (const word of SP_VOCAB){
+      const c=el("button","chip", this.vocab[word] ? `${word} · ${this.vocab[word].hits}/${this.vocab[word].tries}` : word);
+      c.onclick=()=>this.learn(word); list.appendChild(c); this.chips[word]=c;
+    }
+    w.appendChild(list);
+    w.appendChild(el("p",null,"Pick a word to teach it: mouth it three times, lips only, no sound. Then Test me: the engine mouths nothing, it reads yours. Every test refines your templates."));
+    const tbtn=el("button","chip primary","Test me"); tbtn.onclick=()=>this.beginTest(); w.appendChild(tbtn);
     play.appendChild(w); this.w=w;
     this.mtr=meters([{id:"a",label:"lips"}]); play.appendChild(this.mtr.el);
-    play.appendChild(el("div","note","Silent speech suggests. It never approves. Approval stays with a deliberate nod."));
+    play.appendChild(el("div","note","Silent speech suggests. It never approves. Approval stays with a deliberate nod. Templates live on this device only."));
+    this.refreshChips();
+  },
+  refreshChips(){ for (const word of SP_VOCAB){ const st=this.vocab[word]; if(!this.chips[word]) return; this.chips[word].textContent = st ? `${word} · ${st.hits}/${st.tries}` : word; this.chips[word].classList.toggle("on", !!st); } },
+  learn(word){
+    this.phase="learn"; this.target=word; this.vs=[]; this.reps=[]; this.restV=null; this.seg=null; this.t0=performance.now();
+    setPlay(""); const w=el("div","prompt");
+    w.appendChild(el("small",null,`silent speech · learning “${word}”`));
+    w.appendChild(el("h2",null,"Sit still…"));
+    w.appendChild(el("p",null,"Two seconds reading your resting mouth. Then mouth the word three times, lips only. Big lip shapes help: the engine is learning yours."));
+    play.appendChild(w); this.w=w;
+  },
+  beginTest(){
+    const learned=SP_VOCAB.filter(x=>this.vocab[x]?.templates?.length);
+    if(!learned.length){ centerMsg("Learn a word first","Teach one word, then the test round can run."); return; }
+    this.queue=[]; for(let i=0;i<5;i++) this.queue.push(learned[Math.floor(Math.random()*learned.length)]);
+    this.ri=-1; this.score=0; this.roundLog=[]; this.nextRound();
+  },
+  nextRound(){
+    this.ri++;
+    if(this.ri>=this.queue.length) return this.finishRound();
+    const word=this.queue[this.ri];
+    this.phase="test"; this.target=word; this.seg=this.mkSeg(word); this.t0=performance.now(); this.heard=null;
+    setPlay(""); const w=el("div","prompt");
+    w.appendChild(el("small",null,`test ${this.ri+1} of 5 · mouth it silently`));
+    w.appendChild(el("h2",null,`Mouth “${word}”`));
+    w.appendChild(el("p",null,"Lips only, no sound. The engine reads your lip shapes and answers what it heard."));
+    play.appendChild(w); this.w=w;
+  },
+  mkSeg(word){
+    const th=this.vocab[word]?.th || { start:0.28, stop:0.16, maxDur:1900 };
+    return TLCore.lipSegmenter({ start:Math.max(0.12,th.start), stop:Math.max(0.07,th.stop), maxDur:th.maxDur||1900 });
+  },
+  addSample(word, seq){
+    const st=this.vocab[word] || (this.vocab[word]={ templates:[], tries:0, hits:0, th:null });
+    const rs=TLCore.resample(seq);
+    const minD=st.templates.length?Math.min(...st.templates.map(t2=>TLCore.dtw(rs,TLCore.resample(t2)))):1;
+    if(minD>0.06 && st.templates.length<8) st.templates.push(seq);
   },
   frame(t,lm,bs){
-    if(this.done || !bs) return;
+    if(!bs || this.phase==="menu" || this.phase==="between") return;
     const v=TLCore.lipVec(bs);
-    const e=this.restV ? v.reduce((s,x,i)=>s+Math.abs(x-this.restV[i]),0) : 0;
-    this.maxE=Math.max(this.maxE,e);
+    const e=this.restV ? v.reduce((s2,x,i)=>s2+Math.abs(x-this.restV[i]),0) : 0;
     this.mtr.bars.a.style.width=Math.min(100, e*220)+"%";
-    if(this.phase==="rest"){
+    if(this.phase==="learn"){
       this.vs.push(v);
-      if(t-this.t0>=2000){
+      if(!this.restV && t-this.t0>=2000){
         const n=this.vs.length;
-        this.restV=this.vs[0].map((_,i)=>this.vs.reduce((s,q)=>s+q[i],0)/n);
+        this.restV=this.vs[0].map((_,i)=>this.vs.reduce((s2,q)=>s2+q[i],0)/n);
         let drift=0; for(let i=1;i<n;i++) drift+=Math.hypot(...this.vs[i].map((x,j)=>x-this.vs[i-1][j]));
         drift/=(n-1)||1;
         this.startTh=Math.max(0.12, drift*6); this.stopTh=Math.max(0.07, drift*3);
-        this.seg=TLCore.lipSegmenter({ start:this.startTh, stop:this.stopTh });
-        this.phase="record"; this.t0=t; this.need=2;
-        this.w.querySelector("h2").textContent="Mouth “bismillah”";
-        this.w.querySelector("p").textContent="Twice, lips only, no sound. Big lip shapes help: the engine is learning yours. Watch the lips bar move.";
+        this.maxDur = this.target==="send it" ? 2600 : 1900;
+        this.seg=TLCore.lipSegmenter({ start:this.startTh, stop:this.stopTh, maxDur:this.maxDur });
+        this.reps=[]; this.t0=t; this.need=3;
+        this.w.querySelector("h2").textContent=`Mouth “${this.target}”`;
+        this.w.querySelector("p").textContent="Three times, lips only, no sound. Watch the lips bar move with each utterance.";
+        return;
       }
-      return;
-    }
-    if(this.phase==="record"){
-      const left=14000-(t-this.t0);
+      if(!this.restV) return;
+      const left=16000-(t-this.t0);
       const seq=this.seg.update(t,bs);
       if(seq){ this.reps.push(seq); this.w.querySelector("h2").textContent=`Recorded ${this.reps.length} of ${this.need}`; }
       if(this.reps.length>=this.need || left<=0){
         if(this.reps.length>=1){
-          this.templates={ bismillah: this.reps.slice(0,2) };
-          log("Silent speech · templates", `${this.reps.length} utterance(s) recorded · motion threshold ${this.startTh.toFixed(2)}`, "pass", "your personal lip templates, on this device only");
-          this.phase="match"; this.t0=t; this.spoken=0;
-          this.w.querySelector("h2").textContent="Mouth “bismillah” once";
-          this.w.querySelector("p").textContent="Now the engine matches what it sees against the templates it just learned from you.";
+          const st=this.vocab[this.target] || (this.vocab[this.target]={ templates:[], tries:0, hits:0, th:null });
+          for(const q of this.reps) this.addSample(this.target,q);
+          st.th={ start:this.startTh, stop:this.stopTh, maxDur:this.maxDur };
+          spSave(this.vocab); this.refreshChips();
+          log("Silent speech · learned", `${this.target}: ${st.templates.length} template(s) · motion threshold ${this.startTh.toFixed(2)}`, "pass", "your personal lip templates, on this device only");
+          this.menu();
         } else {
-          this.done=true;
-          log("Silent speech drill","no utterance captured","fail",`max lip energy ${this.maxE.toFixed(2)} vs start threshold ${this.startTh.toFixed(2)} · exaggerate the mouth shapes and run it again`);
-          centerMsg("Silent speech","No utterance crossed the motion threshold. Bigger lip shapes, then run it again.");
+          log("Silent speech drill", `no utterance captured for “${this.target}”`, "fail", `max lip energy ${this.maxE.toFixed(2)} · exaggerate the mouth shapes and run it again`);
+          centerMsg("Nothing captured","Bigger lip shapes, then pick the word again.");
         }
       }
       return;
     }
-    if(this.phase==="match"){
-      const left=15000-(t-this.t0);
+    if(this.phase==="test"){
+      const left=12000-(t-this.t0);
       const seq=this.seg.update(t,bs);
-      if(seq){
-        this.spoken++;
-        const m=TLCore.matchWord(seq, this.templates, { maxD:0.12, maxMargin:0.82 });
-        if(m && m.word==="bismillah"){
-          this.matches.push({ d:m.d, margin:m.margin, at:Math.round(t-this.t0) });
-          this.w.querySelector("h2").textContent=`Matched ✓ d ${m.d.toFixed(3)}`;
-        } else {
-          this.w.querySelector("h2").textContent="Not matched — once more";
-        }
+      if(seq && !this.heard){
+        this.heard=seq;
+        const m=spBest(seq, this.vocab);
+        const ok=m && m.word===this.target;
+        const st=this.vocab[this.target]; st.tries++; if(ok) st.hits++;
+        this.addSample(this.target, seq);
+        spSave(this.vocab); this.refreshChips();
+        this.roundLog.push({ word:this.target, heard:m?m.word:null, ok:!!ok, d:m?m.d:null });
+        const h=this.w.querySelector("h2");
+        h.textContent = ok ? `✓ heard “${m.word}”` : (m ? `heard “${m.word}”` : "nothing matched");
+        h.style.color = ok ? "var(--ok)" : "var(--bad)";
+        if(m) log("Silent speech test", `${ok?"✓":"✗"} mouthed “${this.target}” · heard ${m.word} · d ${m.d.toFixed(3)}`, ok?"pass":"fail", "every test refines your templates on this device");
       }
       if(left<=0){
-        this.done=true;
-        const ok=this.matches.length>=1;
-        const d=this.matches.length?Math.min(...this.matches.map(x=>x.d)):null;
-        log("Silent speech drill", `${this.matches.length} match(es) of ${this.spoken} mouthed · ${d!=null?`best d ${d.toFixed(3)}`:"no match"}`, ok?"pass":"fail",
-            ok?"the engine recognised your word from your own lip templates":"spoken but unmatched: record again so the templates see your normal mouth shapes");
-        centerMsg("Silent speech measured", this.matches.length?`${this.matches.length} match(es). This is the product's mechanism: your lip shapes, your templates, matched on-device.`:"No match yet. Run it again; the record stage adapts to your face.");
+        if(!this.heard){ const st=this.vocab[this.target]; st.tries++; spSave(this.vocab); this.roundLog.push({ word:this.target, heard:null, ok:false, d:null }); this.refreshChips(); }
+        setTimeout(()=>this.nextRound(), 500);
+        this.phase="between";
       }
       return;
     }
+  },
+  finishRound(){
+    const ok=this.roundLog.filter(r=>r.ok).length;
+    const confused=this.roundLog.filter(r=>!r.ok && r.heard).map(r=>`“${r.word}” heard as “${r.heard}”`).join(", ");
+    const learned=SP_VOCAB.filter(x=>this.vocab[x]?.templates?.length).length;
+    log("Silent speech test round", `${ok}/5 correct · ${learned} word(s) in the library`, ok>=4?"pass":"fail",
+        ok>=4?`strong round · templates refined on every attempt${confused?` · to sharpen: ${confused}`:""}`:`score ${ok}/5 · run the round again — every attempt refines your templates${confused?` · confusions: ${confused}`:""}`);
+    centerMsg("Round done", `${ok} of 5 correct across ${learned} word(s). Every attempt refined your templates. Run Test me again or teach another word.`);
+    this.menu();
   },
   stop(){ this.mtr?.el.remove(); }
 };
@@ -1276,7 +1344,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r12 · cursor fix";
+document.querySelector("#labver").textContent = "r13 · speech trainer";
 addTests();
 </script>
 </body>
