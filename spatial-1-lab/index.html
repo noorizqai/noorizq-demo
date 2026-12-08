@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r6";</script>
+<script>const LAB_REV="r7";</script>
 <meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -509,7 +509,7 @@ function eventsFor(t, lm, bs, hand){
     out.push(...DET.face.update(t, bs, hand ? { name: hand.name, score: hand.score } : null, { speaking:false }));
   }
   /* hand signals are their own channel: a thumbs up must not die with the face tracker */
-  if (hand && hand.name === "Thumb_Up") out.push("thumbs_up");
+  if (hand && (hand.name === "Thumb_Up" || hand.thumbUp)) out.push("thumbs_up");
   return out;
 }
 function loop(){
@@ -522,7 +522,17 @@ function loop(){
     const lm = r?.faceLandmarks?.[0] ?? null;
     const bs = r?.faceBlendshapes?.[0]?.categories ? Object.fromEntries(r.faceBlendshapes[0].categories.map(c=>[c.categoryName,c.score])) : null;
     let hand = null;
-    if (MP.hand && (loop._hf = (loop._hf||0)+1) % ((ACTIVE && ACTIVE.relaxed) ? 1 : 2) === 0){ try { const h = MP.hand.recognizeForVideo(MP.video, now); const g = h?.gestures?.[0]?.[0]; hand = g ? { name:g.categoryName, score:g.score } : null; } catch {} }
+    if (MP.hand && (loop._hf = (loop._hf||0)+1) % ((ACTIVE && ACTIVE.relaxed) ? 1 : 2) === 0){
+      try {
+        const h = MP.hand.recognizeForVideo(MP.video, now); const g = h?.gestures?.[0]?.[0];
+        if (h?.landmarks?.length){
+          const L = h.landmarks[0];
+          const thumbUp = L[4].y < Math.min(L[8].y, L[12].y, L[16].y, L[20].y) - 0.05;
+          hand = { name: g ? g.categoryName : null, score: g ? g.score : 0, thumbUp };
+        } else hand = g ? { name: g.categoryName, score: g.score } : null;
+        window.__labHand = { name: hand?.name, score: hand?.score, thumbUp: !!hand?.thumbUp, seen: !!(h?.landmarks?.length), at: now };
+      } catch {}
+    }
     STATUS.msFrame = performance.now() - f0;
     STATUS.fps = Math.round(1000/Math.max(1, now - (MP.prev||now))); MP.prev = now;
     STATUS.face = !!lm; STATUS.light = brightness(); paintStatus();
@@ -737,7 +747,7 @@ const GHINTS = {
 };
 TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestures, timed from prompt to detection. Live meters show what the engine sees.", needsCam:true, relaxed:true,
   seq: [["nod","Nod"],["shake","Shake your head"],["double_blink","Double blink"],["smile","Smile"],["thumbs_up","Thumbs up"],["wink","Wink"]],
-  start(){ this.i = -1; this.results = []; this.key = null; this.next(); },
+  start(){ this.i = -1; this.results = []; this.key = null; this.probes = {}; this.next(); },
   next(){
     this.i++;
     if (this.i >= this.seq.length) return this.finish();
@@ -751,7 +761,20 @@ TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestu
   },
   frame(t, lm, bs, hand){
     if (bs){ this.mtr.bars.l.style.width = Math.min(100,(bs.eyeBlinkLeft ?? 0)*100)+"%"; this.mtr.bars.r.style.width = Math.min(100,(bs.eyeBlinkRight ?? 0)*100)+"%"; }
-    this.mtr.bars.h.style.width = hand ? "100%" : "0%";
+    this.mtr.bars.h.style.width = (hand && (hand.seen ?? hand.name ?? hand.thumbUp)) ? "100%" : "0%";
+    if (this.key){
+      const pr = this.probes[this.key] ?? (this.probes[this.key] = {});
+      if (this.key === "wink" && bs){
+        const e = TLCore.eyesFrom(bs);
+        pr.minL = Math.min(pr.minL ?? 9, e.blinkL); pr.minR = Math.min(pr.minR ?? 9, e.blinkR);
+        pr.maxAsym = Math.max(pr.maxAsym ?? 0, Math.abs(e.blinkL - e.blinkR));
+        if (e.blinkL > 0.42 && e.blinkR > 0.42) pr.bothHigh = true;
+      }
+      if (this.key === "thumbs_up"){
+        const h = window.__labHand;
+        if (h?.seen){ pr.handSeen = (pr.handSeen||0)+1; if (h.name && (!pr.best || h.score > pr.best.score)) pr.best = { name: h.name, score: h.score }; if (h.thumbUp) pr.thumbUpSeen = true; }
+      }
+    }
     if (this.key == null) return;
     for (const e of eventsFor(t, lm, bs, hand)){
       const hit = e === this.key || (this.key === "wink" && (e==="wink_left"||e==="wink_right"));
@@ -776,8 +799,13 @@ TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestu
     const pass = ok.length >= 5;
     const missed = this.results.filter(r=>!r.ok).map(r=>(this.seq.find(q=>q[0]===r.key)||["?"])[1]);
     const times = this.results.map(r=>`${(this.seq.find(q=>q[0]===r.key)||["?"])[1]} ${r.ok?Math.round(r.ms)+" ms":"missed"}`).join(" · ");
+    const missedSet = new Set(this.results.filter(r=>!r.ok).map(r=>r.key));
+    const pw = this.probes?.wink, pt = this.probes?.thumbs_up, probeBits = [];
+    if (missedSet.has("wink") && pw?.maxAsym != null) probeBits.push(`wink: max eye asymmetry ${pw.maxAsym.toFixed(2)}${pw.bothHigh?" · both eyes closed together, which reads as a blink not a wink":" · other eye stayed open"}`);
+    if (missedSet.has("thumbs_up") && pt?.handSeen != null) probeBits.push(`thumbs_up: hand in frame ${pt.handSeen} frame(s)${pt.best?` · best label ${pt.best.name} ${pt.best.score.toFixed(2)}`:" · no gesture label"}${pt.thumbUpSeen?" · thumb-up shape seen":""}`);
+    const probeTxt = probeBits.length ? " · " + probeBits.join(" · ") : "";
     log("Gesture drill", `${ok.length}/6 in · median ${med ?? "—"} ms`, pass?"pass":"fail",
-        pass?times:`missed: ${missed.join(", ") || "—"} · ${times} · thumbs_up wants your hand raised in frame; wink is a one-eyed close held 120–800 ms`);
+        pass?times:`missed: ${missed.join(", ") || "—"} · ${times}${probeTxt} · thumbs_up now also fires on the thumb-up shape itself`);
     centerMsg("Gestures measured", `${ok.length} of 6, median ${med ?? "—"} ms. The lab only counts what the detectors actually saw.`);
   },
   stop(){ this.mtr?.el.remove(); }
@@ -1201,7 +1229,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r6 · glasses-proof gaze";
+document.querySelector("#labver").textContent = "r7 · gesture probes";
 addTests();
 </script>
 </body>
