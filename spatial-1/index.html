@@ -1056,6 +1056,16 @@ body.tl-away #ritual::after{content:"Paused while you're away";position:fixed;in
   .em-o.left{left:12px;top:calc(50% - 32px)}.em-o.right{right:12px;top:calc(50% - 32px)}
   .em-c{width:104px;height:104px}.em-c b{font-size:17px}
 }
+/* v5: end-to-end run panel */
+#e2ePanel { position: fixed; right: 16px; bottom: 16px; z-index: 9999; width: min(420px, calc(100vw - 32px));
+  background: rgba(16,12,34,.96); border: 1px solid rgba(255,255,255,.14); border-radius: 16px;
+  padding: 14px 16px; color: #f4f1ff; font-size: 12.5px; line-height: 1.45; box-shadow: 0 18px 60px rgba(0,0,0,.5); max-height: 70vh; overflow: auto; }
+#e2ePanel .e2e-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 8px; }
+#e2ePanel .e2e-head span { color: #cfc6f2; font-size: 12px; }
+#e2ePanel .e2e-row { padding: 6px 0; border-top: 1px solid rgba(255,255,255,.08); }
+#e2ePanel .e2e-row small { display: block; color: #b9aedf; }
+#e2ePanel .pass { color: #7be3a6; font-weight: 700; }
+#e2ePanel .FAIL { color: #f3a5a5; font-weight: 700; }
 
 </style>
 </head>
@@ -4449,6 +4459,55 @@ TL.gazeSelfTest = function (n = 80, noise = 0.004) {
   const px = Math.min(innerWidth, innerHeight);
   return { globalErrPx: Math.round(err(fit.predict) * px), preciseErrPx: Math.round(err((f) => ref.correct(fit.predict(f))) * px), train: train.length, heldOut: test.length };
 };
+
+/* v5: scripted end-to-end run (?touchless=demo&e2e=1). The demo driver stands in for the camera
+   (this run happens without one); every step drives the REAL pipeline and is checked against the
+   real state: gaze dwell -> intent ring -> gesture -> safety gate -> decision -> undo window. */
+TL.e2eRun = async function () {
+  const steps = [];
+  const rec = (name, pass, detail) => steps.push({ step: name, pass: pass ? "pass" : "FAIL", detail });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const cardEl = (a) => document.querySelector(`[data-approval="${a.id}"]`);
+  try {
+    seedMorning();
+    setTab("approvals");
+    await sleep(600);
+    const [post, email] = S.approvals;
+    await TL.simulate.gazeAtEl(cardEl(post), 1000);
+    rec("Gaze: looking at a card lights the intent ring", !!document.querySelector(".intent-ring.on"), "the gold ring fills while you look at the card (800 ms dwell)");
+    TL.simulate.gesture("nod");
+    await sleep(400);
+    rec("Medium risk: one deliberate nod approves", post.state === "approving" || post.state === "approved", `a post goes out only after this: state now "${post.state}"`);
+    await sleep(5300);
+    rec("Five-second undo: the decision lands", post.state === "approved", `final state "${post.state}", undo bar expired`);
+    await TL.simulate.gazeAtEl(cardEl(email), 1000);
+    TL.simulate.gesture("nod");
+    await sleep(500);
+    rec("High risk: one nod is refused", email.state === "pending", "emailing a brand-new supplier stays pending and asks for a second signal");
+    TL.simulate.silent("yes");
+    await sleep(1400);
+    rec("Safety: a silent word never counts", email.state === "pending", "the silent word confirmed, the gate still refuses: high risk needs two physical signals");
+    TL.simulate.gesture("thumbs_up");
+    await sleep(600);
+    rec("High risk: nod + thumbs up approves", email.state === "approving" || email.state === "approved", `two different signals, state now "${email.state}"`);
+    await sleep(5300);
+    rec("Email decision lands", email.state === "approved", `final state "${email.state}"`);
+  } catch (e) {
+    rec("Run completed", false, String(e?.message ?? e));
+  }
+  const okN = steps.filter((s) => s.pass === "pass").length;
+  const panel = document.createElement("div");
+  panel.id = "e2ePanel";
+  panel.innerHTML = `<div class="e2e-head"><b>End-to-end run · v5</b><span>${okN} of ${steps.length} steps passed</span></div>` +
+    steps.map((s) => `<div class="e2e-row"><span class="${s.pass}">${s.pass}</span> ${esc(s.step)}<small>${esc(s.detail)}</small></div>`).join("");
+  document.body.appendChild(panel);
+  console.log("E2E_RESULTS", JSON.stringify(steps));
+  return steps;
+};
+if (new URLSearchParams(location.search).get("touchless") === "demo" && new URLSearchParams(location.search).get("e2e") === "1") {
+  const _enterE2E = enterAppV3;
+  enterAppV3 = function () { const r = _enterE2E(); setTimeout(() => TL.e2eRun(), 1200); return r; };
+}
 
 /* Real-face test photographs: freely licensed portraits via Openverse (Flickr) and Wikimedia Commons, credited per row in the test output. Processed on this device only. */
 const FACE_TEST_PHOTOS = [
