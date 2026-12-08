@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r8";</script>
+<script>const LAB_REV="r9";</script>
 <meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -537,7 +537,16 @@ function loop(){
     STATUS.msFrame = performance.now() - f0;
     STATUS.fps = Math.round(1000/Math.max(1, now - (MP.prev||now))); MP.prev = now;
     STATUS.face = !!lm; STATUS.light = brightness(); paintStatus();
-    if (ACTIVE?.frame) ACTIVE.frame(now, lm, bs, hand);
+    if (ACTIVE?.frame){
+      try { ACTIVE.frame(now, lm, bs, hand); }
+      catch (err){
+        loop._err = (loop._err||0)+1;
+        if (!MP.errShown){
+          MP.errShown = true;
+          log("Runtime error", `${err && err.message || err}`, "fail", `the engine hit an error mid-frame while ${ACTIVE && ACTIVE.name || "a test"} was running; the camera loop kept going. Tell Fo which test was active.`);
+        }
+      }
+    }
   }
   MP.raf = requestAnimationFrame(loop);
 }
@@ -1230,7 +1239,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r8 · bigger targets";
+document.querySelector("#labver").textContent = "r9 · unfreeze";
 addTests();
 </script>
 </body>
