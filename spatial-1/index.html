@@ -4487,10 +4487,14 @@ TL.e2eRun = async function () {
     TL.simulate.silent("yes");
     await sleep(1400);
     rec("Safety: a silent word never counts", email.state === "pending", "the silent word confirmed, the gate still refuses, and it restarts the two-signal window rather than anchoring on a silent word");
-    await TL.simulate.gazeAtEl(cardEl(email), 800);
+    const el2 = cardEl(email); el2.scrollIntoView({ block: "center" });
+    await sleep(400);
+    await TL.simulate.gazeAtEl(el2, 800);
+    rec("Gaze re-locks the email card", TL.focus?.dataset?.approval === email.id, `focused card: ${TL.focus?.dataset?.approval ?? "none"}`);
     TL.simulate.gesture("nod");
-    await sleep(500);
-    rec("High risk: a fresh nod re-opens the two-signal window", email.state === "pending", "first signal registered: nod");
+    await sleep(400);
+    const barUp = !!document.querySelector("#tlSecond.on");
+    rec("High risk: a fresh nod re-opens the two-signal window", barUp, barUp ? "the one-more-signal bar is up: first signal registered" : "no second-signal bar appeared");
     TL.simulate.gesture("thumbs_up");
     await sleep(600);
     rec("High risk: nod + thumbs up approves", email.state === "approving" || email.state === "executed", `two different signals, state now "${email.state}"`);
