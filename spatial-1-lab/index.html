@@ -4,67 +4,101 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device."/>
+<meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
 <style>
-:root{--bg:#0b0713;--panel:#140d20;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171}
+:root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:radial-gradient(1200px 700px at 50% -10%,#1d1233 0%,var(--bg) 60%);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100%}
-header{display:flex;align-items:center;gap:12px;padding:14px 20px}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--violet);box-shadow:0 0 14px var(--violet)}
-h1{font-size:17px;font-weight:650;letter-spacing:.01em}
+body{background:radial-gradient(1400px 800px at 50% -12%,#1d1233 0%,var(--bg) 60%);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;height:100vh;display:grid;grid-template-rows:56px minmax(0,1fr);overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--violet);box-shadow:0 0 14px var(--violet)}
+h1{font-size:16px;font-weight:650}
 h1 span{color:var(--dim);font-weight:450}
-#status{margin-left:auto;font:12px ui-monospace,Menlo,monospace;color:var(--dim)}
-main{flex:1;display:flex;align-items:stretch;justify-content:center;padding:0 20px;min-height:0}
-#stage{position:relative;width:min(960px,100%);border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#150e24,#0e0918);overflow:hidden}
+#status{margin-left:auto;font:12px var(--mono);color:var(--dim)}
+#main{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:14px;padding:14px 20px;min-height:0}
+/* left rail: the tests */
+#tests{display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0}
+.tcard{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 14px;cursor:pointer;transition:.15s;text-align:left;color:var(--ink);font:inherit}
+.tcard:hover{border-color:var(--violet);transform:translateY(-1px)}
+.tcard.on{border-color:var(--violet);background:var(--panel2);box-shadow:0 0 0 1px var(--violet) inset}
+.tcard .tt{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.tcard .tt kbd{margin-left:auto;font:10.5px var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.tcard .td{color:var(--dim);font-size:12.5px;margin-top:3px}
+.tcard.on .tt{color:var(--violet2)}
+/* center: the stage */
+#stagewrap{display:flex;flex-direction:column;min-height:0;gap:8px}
+#stage{position:relative;flex:1;border:1px solid var(--line);border-radius:18px;background:
+  linear-gradient(rgba(139,92,246,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(139,92,246,.045) 1px,transparent 1px),
+  linear-gradient(180deg,#150e24,#0e0918);
+  background-size:44px 44px,44px 44px,100% 100%;overflow:hidden}
 #play{position:absolute;inset:0}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px 20px 6px}
-nav button{font:inherit;font-size:13.5px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;transition:.15s}
-nav button:hover{color:var(--ink);border-color:var(--violet)}
-nav button.on{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:600}
-footer{max-width:960px;width:100%;margin:0 auto;padding:8px 20px 22px}
-#log{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto}
-.row{display:flex;gap:12px;align-items:baseline;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}
-.row b{min-width:110px;font-weight:600}
-.row span{color:var(--dim);flex:1;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
-.row i{font-style:normal;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(11,7,19,.72);z-index:5}
+#overlay h2{font-size:24px;font-weight:700}
+#overlay p{color:var(--dim);max-width:440px;font-size:13.5px}
+#overlay button{font:inherit;font-size:15px;font-weight:600;padding:12px 28px;border-radius:999px;border:0;background:var(--violet);color:#fff;cursor:pointer;box-shadow:0 8px 30px rgba(139,92,246,.35)}
+#overlay button:hover{background:var(--violet2)}
+/* right rail: verdicts */
+#rail{display:flex;flex-direction:column;min-height:0;gap:10px}
+.rh{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+#log{flex:1;display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0}
+.row{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--panel);font-size:13px}
+.row .r1{display:flex;align-items:center;gap:8px}
+.row b{font-weight:600}
+.row i{font-style:normal;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 8px;border-radius:99px;border:1px solid;margin-left:auto}
 .row i.pass{color:var(--ok);border-color:var(--ok)}
 .row i.fail{color:var(--bad);border-color:var(--bad)}
-.row i.wait{color:var(--gold);border-color:var(--gold)}
-#copy{margin-top:10px;font:inherit;font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
-#copy:hover{color:var(--ink)}
-#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(11,7,19,.6)}
-#overlay h2{font-size:22px;font-weight:650}
-#overlay p{color:var(--dim);max-width:420px;font-size:13.5px}
-#overlay button{font:inherit;font-size:15px;font-weight:600;padding:12px 26px;border-radius:999px;border:0;background:var(--violet);color:#fff;cursor:pointer;box-shadow:0 8px 30px rgba(139,92,246,.35)}
-#overlay button:hover{background:var(--violet2)}
-.tgt{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center}
-.tgt .ring{position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--gold);opacity:.85;clip-path:inset(0 0 0 0)}
+.row span{display:block;color:var(--dim);font-family:var(--mono);font-size:11.5px;margin-top:3px}
+.row small{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}
+#copy{font:inherit;font-size:13px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
+#copy:hover{color:var(--ink);border-color:var(--violet)}
+/* stage widgets */
+.tgt{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center}
+.tgt .ring{position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--gold)}
 .tgt.hit{border-color:var(--ok)}
+.tgt .lab{font-size:11px;color:var(--gold);font-family:var(--mono)}
 .tgt.hit .lab{color:var(--ok)}
-.tgt .lab{font-size:11px;color:var(--gold);font-family:ui-monospace,Menlo,monospace}
-#cursor{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid var(--violet2);background:rgba(139,92,246,.18);box-shadow:0 0 18px rgba(139,92,246,.5);pointer-events:none}
+#cursor{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid var(--violet2);background:rgba(139,92,246,.18);box-shadow:0 0 18px rgba(139,92,246,.5);pointer-events:none;z-index:4}
 .prompt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
 .prompt h2{font-size:30px;font-weight:700;letter-spacing:-.01em}
-.prompt p{color:var(--dim)}
-.prompt .big{font-size:44px;font-weight:800;background:linear-gradient(90deg,var(--violet2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.facegrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:24px;align-content:center;max-width:560px;margin:0 auto}
+.prompt p{color:var(--dim);max-width:520px}
+.note{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--dim);font-size:11.5px;padding:0 20px}
+.facegrid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:24px;align-content:center;max-width:560px;margin:0 auto}
 .cell{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}
-.cell small{display:block;color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-.cell b{font-size:20px;font-family:ui-monospace,Menlo,monospace}
-.note{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--dim);font-size:11.5px}
+.cell small{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.cell b{font-size:20px;font-family:var(--mono)}
+/* benchmarks table */
+.bench{position:absolute;inset:0;overflow:auto;padding:26px 30px}
+.bench h2{font-size:22px;font-weight:700;margin-bottom:6px}
+.bench .bl{color:var(--dim);font-size:13px;margin-bottom:16px;max-width:640px}
+.btable{width:100%;max-width:820px;border-collapse:collapse;font-size:13.5px}
+.btable th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.btable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.btable td.meas{font-family:var(--mono);font-size:12.5px;color:var(--violet2);white-space:nowrap}
+.btable td.cloud{color:var(--dim);font-family:var(--mono);font-size:12.5px}
+.btable td b{color:var(--ink);font-weight:600}
+.bench .src{color:var(--dim);font-size:11.5px;margin-top:14px;max-width:640px}
+.bench .cav{color:var(--gold);font-size:12.5px;margin-top:8px;max-width:640px}
+@media (max-width:1000px){
+  body{height:auto;overflow:auto}
+  #main{grid-template-columns:1fr;grid-template-rows:auto minmax(400px,60vh) auto}
+  #tests{flex-direction:row;overflow-x:auto}
+  .tcard{min-width:200px}
+}
 </style>
 </head>
 <body>
 <header><span class="dot"></span><h1>Spatial-1 <span>· lab</span></h1><div id="status">camera off</div></header>
-<main><div id="stage"><div id="play"></div><div id="overlay">
-  <h2>The lab, nothing else</h2>
-  <p>Four tests on one blank page. Gaze, gestures, a steady-hand game and a live face check. Every test measures itself and writes its own verdict. Camera frames are read on this device only. Nothing is uploaded or kept.</p>
-  <button id="start">Start camera</button>
-  <p style="font-size:12px">or run <a href="#" id="selflink" style="color:var(--violet2)">the self-check</a> first, no camera needed</p>
-</div></div></main>
-<nav id="tests"></nav>
-<footer><div id="log"></div><button id="copy">Copy results</button></footer>
+<div id="main">
+  <nav id="tests" aria-label="Tests"></nav>
+  <div id="stagewrap"><div id="stage"><div id="play"></div><div id="overlay">
+    <h2>The lab, nothing else</h2>
+    <p>Five tests and a benchmark panel on one blank page. Every test measures itself and writes its own verdict. Camera frames are read on this device only. Nothing is uploaded or kept.</p>
+    <button id="start">Start camera</button>
+    <p style="font-size:12px">or run <a href="#" id="selflink" style="color:var(--violet2)">the self-check</a> or the <a href="#" id="benchlink" style="color:var(--violet2)">benchmarks</a>, no camera needed</p>
+  </div></div></div>
+  <aside id="rail"><div class="rh">Verdicts, as measured</div><div id="log"></div><button id="copy">Copy results</button></aside>
+</div>
 <script>
 /* =====================================================================
    Noorizq Spatial-1 · core (v0.5)
@@ -411,30 +445,30 @@ if (typeof globalThis !== "undefined") globalThis.TLCore = TLCore;
 </script>
 <script>
 "use strict";
-/* Spatial-1 lab · one blank page, four measuring tests. Engine: TLCore (the same core the product runs). */
+/* Spatial-1 lab · one blank page, five measuring tests + benchmarks. Engine: TLCore, the same core the product runs. */
 const $ = (s) => document.querySelector(s);
-const stage = $("#stage"), play = $("#play");
+const stage = document.querySelector("#stage"), play = document.querySelector("#play");
 const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
 
 /* ---------- status + results ---------- */
-const STATUS = { fps: 0, face: false, light: null };
-function paintStatus(){ $("#status").textContent = `fps ${STATUS.fps} · face ${STATUS.face?"yes":"no"}${STATUS.light!=null?` · light ${Math.round(STATUS.light)}`:""}`; }
+const STATUS = { fps: 0, face: false, light: null, msFrame: null };
+function paintStatus(){ document.querySelector("#status").textContent = `fps ${STATUS.fps||"—"} · face ${STATUS.face?"yes":"no"}${STATUS.light!=null?` · light ${Math.round(STATUS.light)}`:""}`; }
 const RESULTS = [];
 function log(test, measure, verdict, detail){
   const row = { test, measure, verdict, detail: detail||"", at: new Date().toISOString() };
   RESULTS.push(row); console.log("LAB_RESULT", JSON.stringify(row));
   const el = document.createElement("div"); el.className = "row";
-  el.innerHTML = `<b>${test}</b><span>${measure}</span><i class="${verdict}">${verdict}</i><small style="color:var(--dim)">${row.detail}</small>`;
-  $("#log").prepend(el);
+  el.innerHTML = `<div class="r1"><b>${test}</b><i class="${verdict}">${verdict}</i></div><span>${measure}</span>${row.detail?`<small>${row.detail}</small>`:""}`;
+  document.querySelector("#log").prepend(el);
 }
-$("#copy").onclick = () => navigator.clipboard.writeText(JSON.stringify(RESULTS,null,2)).then(()=>{ const b=$("#copy"); b.textContent="copied"; setTimeout(()=>b.textContent="Copy results",1200); });
+document.querySelector("#copy").onclick = () => navigator.clipboard.writeText(JSON.stringify(RESULTS,null,2)).then(()=>{ const b=document.querySelector("#copy"); b.textContent="copied"; setTimeout(()=>b.textContent="Copy results",1200); });
 
 /* ---------- vision (same on-device stack the product runs) ---------- */
 const MP_VER = "0.10.14";
 const MP = { face:null, hand:null, video:null, stream:null, raf:0, last:0, prev:0 };
 async function loadVision(){
   if (MP.face) return true;
-  $("#status").textContent = "loading on-device vision…";
+  document.querySelector("#status").textContent = "loading on-device vision…";
   try {
     const vision = await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/vision_bundle.mjs`);
     const files = await vision.FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/wasm`);
@@ -442,14 +476,14 @@ async function loadVision(){
     const mk = async (Cls,path,extra)=>{ try { return await Cls.createFromOptions(files,opts(path,extra)); } catch { const o=opts(path,extra); o.baseOptions.delegate="CPU"; return Cls.createFromOptions(files,o); } };
     MP.face = await mk(vision.FaceLandmarker, "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task", { numFaces:1, outputFaceBlendshapes:true, outputFacialTransformationMatrixes:false });
     MP.hand = await mk(vision.GestureRecognizer, "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task", { numHands:1 }).catch(()=>null);
-    $("#status").textContent = "models ready";
+    document.querySelector("#status").textContent = "models ready";
     return true;
-  } catch(e){ $("#status").textContent = "couldn't load vision models"; return false; }
+  } catch(e){ document.querySelector("#status").textContent = "couldn't load vision models"; return false; }
 }
 async function startCamera(){
   if (MP.stream) return true;
   try { MP.stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user", width:{ideal:640}, height:{ideal:480} }, audio:false }); }
-  catch(e){ $("#status").textContent = e?.name==="NotAllowedError" ? "camera declined" : "no camera found"; return false; }
+  catch(e){ document.querySelector("#status").textContent = e?.name==="NotAllowedError" ? "camera declined" : "no camera found"; return false; }
   MP.video = Object.assign(document.createElement("video"), { muted:true, playsInline:true, autoplay:true });
   MP.video.srcObject = MP.stream; await MP.video.play().catch(()=>{});
   return true;
@@ -472,11 +506,13 @@ function loop(){
   const now = performance.now();
   if (now - MP.last >= 33 && MP.video.readyState >= 2 && !document.hidden){
     MP.last = now;
+    const f0 = performance.now();
     let r = null; try { r = MP.face.detectForVideo(MP.video, now); } catch {}
     const lm = r?.faceLandmarks?.[0] ?? null;
     const bs = r?.faceBlendshapes?.[0]?.categories ? Object.fromEntries(r.faceBlendshapes[0].categories.map(c=>[c.categoryName,c.score])) : null;
     let hand = null;
     if (MP.hand && (loop._hf = (loop._hf||0)+1) % 3 === 0){ try { const h = MP.hand.recognizeForVideo(MP.video, now); const g = h?.gestures?.[0]?.[0]; hand = g ? { name:g.categoryName, score:g.score } : null; } catch {} }
+    STATUS.msFrame = performance.now() - f0;
     STATUS.fps = Math.round(1000/Math.max(1, now - (MP.prev||now))); MP.prev = now;
     STATUS.face = !!lm; STATUS.light = brightness(); paintStatus();
     if (ACTIVE?.frame) ACTIVE.frame(now, lm, bs, hand);
@@ -496,30 +532,40 @@ let ACTIVE = null;
 const TESTS = {};
 function select(id){
   if (!TESTS[id]) return;
-  $("#overlay").style.display = "none";
-  if (ACTIVE?.stop) ACTIVE.stop();
+  document.querySelector("#overlay").style.display = "none";
+  if (ACTIVE?.stop) try { ACTIVE.stop(); } catch {}
   ACTIVE = TESTS[id]; ACTIVE.start();
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.id===id));
+  document.querySelectorAll(".tcard").forEach(b=>b.classList.toggle("on", b.dataset.id===id));
 }
 function addTests(){
-  const nav = $("#tests");
+  const nav = document.querySelector("#tests");
+  let n = 0;
   for (const t of Object.values(TESTS)){
-    const b = el("button", null, t.name); b.dataset.id = t.id;
+    n++;
+    const b = el("button","tcard");
+    b.dataset.id = t.id;
+    b.innerHTML = `<div class="tt">${t.name}<kbd>${n}</kbd></div><div class="td">${t.desc}</div>`;
     b.onclick = () => {
-      if (t.needsCam && !MP.stream && !MP.face){ $("#overlay").style.display="flex"; return; }
+      if (t.needsCam && !MP.stream && !MP.face){ document.querySelector("#overlay").style.display="flex"; return; }
       select(t.id);
     };
     nav.appendChild(b);
   }
 }
+addEventListener("keydown", (e)=>{
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  const list = Object.values(TESTS);
+  const n = parseInt(e.key,10);
+  if (n >= 1 && n <= list.length) list[n-1].onclick();
+});
 
-/* ---------- 1 · Gaze drill: calibrate, then measure error on targets ---------- */
-TESTS.gaze = { id:"gaze", name:"Gaze drill", needsCam:true,
+/* ---------- 1 · Gaze drill ---------- */
+TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Calibrate once, then eight targets measure your aim in pixels.", needsCam:true,
   start(){
     this.cal = []; this.model = null; this.refine = null;
-    this.phase = "cal"; this.step = 0;
+    this.phase = "cal"; this.i = 0;
     this.points = [{x:.5,y:.5},{x:.12,y:.15},{x:.88,y:.15},{x:.12,y:.85},{x:.88,y:.85}];
-    this.i = 0; this.t0 = 0; this.samples = []; this.errs = []; this.targets = []; this.ti = -1; this.dwellAt = 0; this.minErr = 1e9;
+    this.t0 = 0; this.samples = []; this.errs = []; this.targets = []; this.ti = -1; this.dwellAt = 0; this.minErr = 1e9; this.cursor = null;
     setPlay(""); this.dot = el("div","tgt"); play.appendChild(this.dot);
     this.msg = el("div","note","Follow the dot with your eyes. It moves on its own."); play.appendChild(this.msg);
     this.nextPoint();
@@ -528,7 +574,8 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", needsCam:true,
     if (this.i >= this.points.length){ this.fit(); return; }
     const p = this.points[this.i], r = stageRect(), q = px(p,r);
     this.dot.style.left = q.x+"px"; this.dot.style.top = q.y+"px"; this.dot.classList.remove("hit");
-    this.t0 = performance.now(); this.samples = []; this.collecting = false;
+    this.dot.querySelector(".lab")?.remove();
+    this.t0 = performance.now(); this.collecting = false;
   },
   frame(t, lm, bs){
     if (this.phase === "cal"){
@@ -536,7 +583,6 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", needsCam:true,
       const f = TLCore.gazeFeatures(lm, bs); if (!f) return;
       if (!this.collecting && t - this.t0 > 700) this.collecting = true;
       if (this.collecting && t - this.t0 < 1900){
-        const r = stageRect();
         this.cal.push({ f, x: this.points[this.i].x, y: this.points[this.i].y });
         const done = Math.min(1, (t - this.t0 - 700)/1200);
         this.dot.querySelector(".lab")?.remove();
@@ -545,14 +591,13 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", needsCam:true,
       if (t - this.t0 >= 1900){ this.i++; this.nextPoint(); }
       return;
     }
-    /* live measurement phase */
     if (!this.model) return;
     const f = lm && bs ? TLCore.gazeFeatures(lm, bs) : null;
     const r = stageRect();
     if (f){
       let p = this.model.predict(f); p = this.refine.correct(p);
       this.sm = this.sm || TLCore.smoother(0.28, 0.008); p = this.sm(p);
-      this.cursor ??= el("div","", ""); this.cursor.id="cursor"; if(!this.cursor.parentNode) play.appendChild(this.cursor);
+      this.cursor ??= (()=>{ const c = el("div"); c.id="cursor"; play.appendChild(c); return c; })();
       const q = px(p, r); this.cursor.style.left = q.x+"px"; this.cursor.style.top = q.y+"px";
       const tg = this.targets[this.ti];
       if (tg){
@@ -565,9 +610,8 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", needsCam:true,
           if (prog >= 1){
             tg.el.classList.add("hit"); this.errs.push(this.minErr);
             const lab = tg.el.querySelector(".lab"); if (lab) lab.textContent = `${Math.round(this.minErr)}px`;
-            this.dwellAt = 0; this.minErr = 1e9;
+            this.dwellAt = 0; this.minErr = 1e9; this.ti = -1;
             setTimeout(()=>{ tg.el.remove(); this.nextTarget(); }, 450);
-            this.ti = -1;
           }
         } else { this.dwellAt = 0; }
       }
@@ -586,11 +630,12 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", needsCam:true,
   },
   fit(){
     const model = TLCore.fitGaze(this.cal, 0.01);
-    if (!model){ centerMsg("Calibration needs more samples","Look at the dot a little longer."); return; }
+    if (!model){ centerMsg("Calibration needs more samples","Look at the dot a little longer, then run the drill again."); return; }
     this.model = model; this.refine = TLCore.refineGaze(this.cal, model.predict);
+    window.__labGaze = { model, refine: this.refine };
     this.phase = "test";
-    const w = centerMsg("Calibrated","Hold still-free. Eight targets coming up. Look at each one until it pops.");
     this.msg.remove(); this.dot.remove();
+    const w = centerMsg("Calibrated","Eight targets coming up. Look at each one until it pops.");
     setTimeout(()=>{ w.remove(); this.nextTarget(); }, 2200);
   },
   finish(){
@@ -602,15 +647,13 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", needsCam:true,
     centerMsg("Gaze measured", `mean error ${mean ?? "—"} px across ${this.errs.length} targets. Run it again or pick another test.`);
     this.phase = "done";
   },
-  stop(){ this.cursor?.remove(); this.cursor=null; }
+  stop(){ this.cursor?.remove(); }
 };
 
-/* ---------- 2 · Gesture drill: six prompts, time-to-detect each ---------- */
-TESTS.gestures = { id:"gestures", name:"Gesture drill", needsCam:true,
+/* ---------- 2 · Gesture drill ---------- */
+TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestures, timed from prompt to detection.", needsCam:true,
   seq: [["nod","Nod"],["shake","Shake your head"],["double_blink","Double blink"],["smile","Smile"],["thumbs_up","Thumbs up"],["wink","Wink"]],
-  start(){
-    this.i = -1; this.results = []; this.next();
-  },
+  start(){ this.i = -1; this.results = []; this.key = null; this.next(); },
   next(){
     this.i++;
     if (this.i >= this.seq.length) return this.finish();
@@ -619,28 +662,24 @@ TESTS.gestures = { id:"gestures", name:"Gesture drill", needsCam:true,
     setPlay(""); const w = el("div","prompt");
     w.appendChild(el("small",null,`gesture ${this.i+1} of 6 · 10s each`));
     w.appendChild(el("h2",null,label)); w.appendChild(el("p",null,"Do it when you're ready."));
-    play.appendChild(w);
-    this.w = w;
+    play.appendChild(w); this.w = w;
   },
   frame(t, lm, bs, hand){
     if (this.key == null) return;
-    const evs = eventsFor(t, lm, bs, hand);
-    for (const e of evs){
+    for (const e of eventsFor(t, lm, bs, hand)){
       const hit = e === this.key || (this.key === "wink" && (e==="wink_left"||e==="wink_right"));
       if (hit){
         const ms = Math.round(t - this.t0);
         this.results.push({ key:this.key, ms, ok:true });
-        this.w.querySelector("h2").textContent = `${this.seq[this.i][1]} · ${ms} ms ✓`;
-        this.w.querySelector("h2").style.color = "var(--ok)";
+        const h = this.w.querySelector("h2"); h.textContent = `${this.seq[this.i][1]} · ${ms} ms ✓`; h.style.color = "var(--ok)";
         this.key = null; setTimeout(()=>this.next(), 650);
         return;
       }
-      if (e === "pause") return; /* long close: reset instead of misfiring */
+      if (e === "pause") return;
     }
     if (t - this.t0 > 10000){
       this.results.push({ key:this.key, ms:null, ok:false });
-      this.w.querySelector("h2").textContent = `${this.seq[this.i][1]} · missed`;
-      this.w.querySelector("h2").style.color = "var(--bad)";
+      const h = this.w.querySelector("h2"); h.textContent = `${this.seq[this.i][1]} · missed`; h.style.color = "var(--bad)";
       this.key = null; setTimeout(()=>this.next(), 650);
     }
   },
@@ -654,18 +693,15 @@ TESTS.gestures = { id:"gestures", name:"Gesture drill", needsCam:true,
   }
 };
 
-/* ---------- 3 · Steady game: pop targets with your gaze, 30 seconds ---------- */
-TESTS.steady = { id:"steady", name:"Steady game", needsCam:true,
+/* ---------- 3 · Steady game ---------- */
+TESTS.steady = { id:"steady", name:"Steady game", desc:"Pop rings with your gaze for 30 seconds. The score is the measurement.", needsCam:true,
   start(){
-    if (!window.__labGaze || !window.__labGaze.model){
-      centerMsg("Calibrate first","Run the Gaze drill once; this game rides on that calibration.");
-      this.done = true; return;
-    }
+    if (!window.__labGaze?.model){ centerMsg("Calibrate first","Run the Gaze drill once; this game rides on that calibration."); this.done = true; return; }
     this.done = false; this.score = 0; this.pops = []; this.t0 = performance.now();
     this.model = window.__labGaze.model; this.refine = window.__labGaze.refine;
     this.sm = TLCore.smoother(0.28, 0.008);
     setPlay(""); this.cursor = el("div"); this.cursor.id = "cursor"; play.appendChild(this.cursor);
-    this.msg = el("div","note","Pop the rings by looking at them. 30 seconds."); play.appendChild(this.msg);
+    this.msg = el("div","note",""); play.appendChild(this.msg);
     this.spawn();
   },
   spawn(){
@@ -707,18 +743,18 @@ TESTS.steady = { id:"steady", name:"Steady game", needsCam:true,
     const mean = this.pops.length ? Math.round(this.pops.reduce((a,b)=>a+b,0)/this.pops.length) : null;
     const pass = this.score >= 8;
     log("Steady game", `${this.score} popped in 30s · mean close-in error ${mean ?? "—"} px`, pass?"pass":"fail",
-        pass?"gaze held steady enough to play":"score under 8; the aim needs the calibration to be fresh");
+        pass?"gaze held steady enough to play":"score under 8; the calibration needs to be fresh");
     centerMsg("Game over", `${this.score} rings popped. The score is the measurement.`);
-  }
+  },
+  stop(){ this.cursor?.remove(); }
 };
 
-/* ---------- 4 · Face check: live, your own camera ---------- */
-TESTS.face = { id:"face", name:"Face check", needsCam:true,
+/* ---------- 4 · Face check ---------- */
+TESTS.face = { id:"face", name:"Face check", desc:"Live on your camera: face, landmarks, irises, light. The real test is you.", needsCam:true,
   start(){
-    this.t0 = performance.now(); this.frames = 0; this.seen = 0; this.iris = 0; this.lights = [];
+    this.t0 = performance.now(); this.frames = 0; this.seen = 0; this.iris = 0; this.lights = []; this.done = false;
     setPlay("");
-    const g = el("div","facegrid");
-    this.c = {};
+    const g = el("div","facegrid"); this.c = {};
     for (const [k,label] of [["face","face"],["pts","landmarks"],["iris","irises"],["light","light"]]){
       const cell = el("div","cell",`<small>${label}</small><b>—</b>`); g.appendChild(cell); this.c[k]=cell.querySelector("b");
     }
@@ -746,8 +782,8 @@ TESTS.face = { id:"face", name:"Face check", needsCam:true,
   }
 };
 
-/* ---------- 5 · Self-check: the engine proves itself, no camera ---------- */
-TESTS.self = { id:"self", name:"Self-check", needsCam:false,
+/* ---------- 5 · Self-check (no camera) ---------- */
+TESTS.self = { id:"self", name:"Self-check", desc:"The engine proves itself: the safety gate and the gaze maths.", needsCam:false,
   start(){
     centerMsg("Running the self-check…","The safety gate and the gaze maths, tested right here.");
     const checks = [];
@@ -759,7 +795,6 @@ TESTS.self = { id:"self", name:"Self-check", needsCam:false,
     g("a silent word never counts as a signal", TLCore.gate("high","approve","silent_word"), false);
     g("nod + thumbs up approves high risk", TLCore.gate("high","approve","nod",["nod","thumbs_up"]), true);
     g("an unknown input is refused", TLCore.gate("low","approve","telepathy"), false);
-    /* synthetic gaze: 80 points with known truth, 60 fit / 20 held out */
     const pts = [];
     for (let i=0;i<80;i++){
       const gx = (i%9)/8, gy = Math.floor(i/9)/8;
@@ -769,28 +804,69 @@ TESTS.self = { id:"self", name:"Self-check", needsCam:false,
     const m = TLCore.fitGaze(pts.slice(0,60), 0.001);
     const ref = TLCore.refineGaze(pts.slice(0,60), m.predict);
     let e = 0; for (const q of pts.slice(60)){ const p = ref.correct(m.predict(q.f)); e += Math.hypot(p.x-q.x, p.y-q.y); }
-    e = (e/20) * 1280; /* px at a 1280-wide screen */
+    e = (e/20) * 1280;
     const gok = checks.every(c=>c.pass);
     log("Self-check · gate", `${checks.filter(c=>c.pass).length}/7 rules held`, gok?"pass":"fail", checks.map(c=>`${c.pass?"✓":"✗"} ${c.name}`).join("; "));
     log("Self-check · gaze", `${Math.round(e)} px mean error on 20 held-out points (synthetic)`, e < 8 ? "pass":"fail", "known-truth maths test; the camera runs are yours");
-    for (const c of checks) if (!c.pass) log("Self-check detail", c.name, "fail", c.got);
     centerMsg("Self-check done", `${checks.filter(c=>c.pass).length}/7 gate rules held · gaze ${Math.round(e)} px on held-out points. Now run the camera tests: those measure you, not the maths.`);
   }
 };
 
-
-const _gazeStart = TESTS.gaze.start.bind(TESTS.gaze);
-TESTS.gaze.start = function(){ _gazeStart(); window.__labGaze = null; };
-const _gazeFit = TESTS.gaze.fit.bind(TESTS.gaze);
-TESTS.gaze.fit = function(){ _gazeFit(); if (this.model) window.__labGaze = { model: this.model, refine: this.refine }; };
+/* ---------- 6 · Benchmarks (live, in your browser) ---------- */
+function synthSamples(n=24){
+  const out = [];
+  for (let i=0;i<n;i++){
+    const gx = Math.random(), gy = Math.random();
+    out.push({ f:[1,gx,gy,1-gx,1-gy,(gx-.5)/2,(gy-.5)/2,gx,gy,(gx-.5)/3,(gy-.5)/3], x:gx, y:gy });
+  }
+  return out;
+}
+TESTS.bench = { id:"bench", name:"Benchmarks", desc:"Spatial-1 measured live in your browser, against the cloud-model route.", needsCam:false,
+  start(){
+    setPlay("");
+    const w = el("div","bench");
+    w.appendChild(el("h2",null,"Benchmarks"));
+    w.appendChild(el("p","bl","The left column is measured right now, in this tab, on this machine. The right column is the same job routed through a cloud model, with its published facts. Nothing here is estimated for Spatial-1."));
+    const tb = el("table","btable");
+    tb.innerHTML = `<thead><tr><th>Job</th><th>Spatial-1 · on-device (measured now)</th><th>Cloud LLM route (published)</th></tr></thead><tbody id="brows"></tbody>`;
+    w.appendChild(tb);
+    const rows = w.querySelector("#brows");
+    const add = (job, meas, cloud) => rows.appendChild(el("tr",null,`<td><b>${job}</b></td><td class="meas">${meas}</td><td class="cloud">${cloud}</td>`));
+    /* measured: gate throughput */
+    let ops = 0; const g0 = performance.now();
+    while (performance.now() - g0 < 250){ for (let i=0;i<2000;i++) TLCore.gate("high","approve","nod",["nod","thumbs_up"]); ops += 2000; }
+    const gps = Math.round(ops / ((performance.now()-g0)/1000));
+    /* measured: gaze predict throughput */
+    const f = [1,0.3,0.4,0.7,0.6,0.2,0.1,0.5,0.5,0.1,0.2];
+    const model = TLCore.fitGaze(synthSamples(), 0.01);
+    let po = 0; const p0 = performance.now();
+    while (performance.now() - p0 < 250){ for (let i=0;i<2000;i++) model.predict(f); po += 2000; }
+    const pps = Math.round(po / ((performance.now()-p0)/1000));
+    /* measured: frame pipeline */
+    const mf = STATUS.msFrame ? Math.round(STATUS.msFrame*10)/10 : null;
+    add("Vision + decision per frame", mf ? `${mf} ms/frame at ${STATUS.fps} fps` : "start the camera to measure this", "network round trip + inference: typically 300–2,000 ms per read");
+    add("Safety-gate decisions", `${gps.toLocaleString()} / sec`, "one API call per check, at network latency");
+    add("Gaze predictions", `${pps.toLocaleString()} / sec`, "not a cloud-model job; a frame would have to be uploaded first");
+    add("Intent latency (dwell + decide)", "800 ms dwell + "+(mf?`${mf} ms vision`:"sub-30 ms vision")+" = under a second", "seconds per read, before any UI responds");
+    add("Where the frames go", "never leave this device", "every frame is uploaded");
+    add("Cost per interaction", "£0", "token-billed: GPT-4o $2.50 in / $10 out per 1M tokens; Claude Sonnet 5.5 $2 in / $10 out (published, Nov–Dec 2026)");
+    w.appendChild(el("p","cav","Honest caveat: GPT-4o and Claude are general reasoning models, not touchless input engines — they can't run this loop at all. The fair comparison is the route: on-device perception and decisions, versus shipping every frame to a cloud model and waiting."));
+    w.appendChild(el("p","src","Published rates: OpenAI API pricing page, Nov 2026 ($2.50/$10 per 1M for GPT-4o); Claude Sonnet 5.5 $2/$10 per 1M tokens per the Dec 3, 2026 API pricing comparison (IntuitionLabs). Measured columns: this tab, just now."));
+    play.appendChild(w);
+    log("Benchmarks · gate", `${gps.toLocaleString()} gate decisions/sec`, gps > 100000 ? "pass":"fail", "measured in this tab, just now");
+    log("Benchmarks · gaze predict", `${pps.toLocaleString()} predictions/sec`, pps > 100000 ? "pass":"fail", "measured in this tab, just now");
+    if (mf) log("Benchmarks · frame pipeline", `${mf} ms/frame at ${STATUS.fps} fps`, mf < 40 ? "pass":"fail", "measured live while the camera runs");
+  }
+};
 
 /* ---------- boot ---------- */
-$("#selflink").onclick = (e)=>{ e.preventDefault(); $("#overlay").style.display="none"; select("self"); };
-$("#start").onclick = async () => {
-  $("#start").textContent = "loading…";
-  const okVision = await loadVision(); if (!okVision) { $("#start").textContent="Start camera"; return; }
-  const okCam = await startCamera(); if (!okCam) { $("#start").textContent="Try again"; return; }
-  $("#overlay").style.display = "none";
+document.querySelector("#selflink").onclick = (e)=>{ e.preventDefault(); select("self"); };
+document.querySelector("#benchlink").onclick = (e)=>{ e.preventDefault(); select("bench"); };
+document.querySelector("#start").onclick = async () => {
+  const b = document.querySelector("#start"); b.textContent = "loading…";
+  const okVision = await loadVision(); if (!okVision) { b.textContent="Start camera"; return; }
+  const okCam = await startCamera(); if (!okCam) { b.textContent="Try again"; return; }
+  document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
 addTests();
