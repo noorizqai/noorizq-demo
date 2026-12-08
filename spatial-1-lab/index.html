@@ -4,6 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
+<script>const LAB_REV="r4";</script>
 <meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -91,7 +92,7 @@ h1 span{color:var(--dim);font-weight:450}
 </style>
 </head>
 <body>
-<header><span class="dot"></span><h1>Spatial-1 <span>· lab</span></h1><div id="status">camera off</div></header>
+<header><span class="dot"></span><h1>Spatial-1 <span>· lab</span> <span id="labver" style="font:10px var(--mono);color:var(--dim)"></span></h1><div id="status">camera off</div></header>
 <div id="main">
   <nav id="tests" aria-label="Tests"></nav>
   <div id="stagewrap"><div id="stage"><div id="play"></div><div id="overlay">
@@ -485,7 +486,7 @@ async function loadVision(){
 }
 async function startCamera(){
   if (MP.stream) return true;
-  try { MP.stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user", width:{ideal:640}, height:{ideal:480} }, audio:false }); }
+  try { MP.stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user", width:{ideal:1280}, height:{ideal:720} }, audio:false }); }
   catch(e){ document.querySelector("#status").textContent = e?.name==="NotAllowedError" ? "camera declined" : "no camera found"; return false; }
   MP.video = Object.assign(document.createElement("video"), { muted:true, playsInline:true, autoplay:true });
   MP.video.srcObject = MP.stream; await MP.video.play().catch(()=>{});
@@ -517,7 +518,7 @@ function loop(){
     const lm = r?.faceLandmarks?.[0] ?? null;
     const bs = r?.faceBlendshapes?.[0]?.categories ? Object.fromEntries(r.faceBlendshapes[0].categories.map(c=>[c.categoryName,c.score])) : null;
     let hand = null;
-    if (MP.hand && (loop._hf = (loop._hf||0)+1) % 2 === 0){ try { const h = MP.hand.recognizeForVideo(MP.video, now); const g = h?.gestures?.[0]?.[0]; hand = g ? { name:g.categoryName, score:g.score } : null; } catch {} }
+    if (MP.hand && (loop._hf = (loop._hf||0)+1) % ((ACTIVE && ACTIVE.relaxed) ? 1 : 2) === 0){ try { const h = MP.hand.recognizeForVideo(MP.video, now); const g = h?.gestures?.[0]?.[0]; hand = g ? { name:g.categoryName, score:g.score } : null; } catch {} }
     STATUS.msFrame = performance.now() - f0;
     STATUS.fps = Math.round(1000/Math.max(1, now - (MP.prev||now))); MP.prev = now;
     STATUS.face = !!lm; STATUS.light = brightness(); paintStatus();
@@ -545,6 +546,20 @@ function meters(list){
     tr.appendChild(bar); row.append(lab,tr); box.appendChild(row); bars[m.id]=bar;
   }
   return { el: box, bars };
+}
+
+/* calibration samples behind glasses flicker: aggregate each point to a median + mean, dropping outlier frames */
+function aggSamples(buf, x, y){
+  if (buf.length < 6) return null;
+  const d = buf[0].length;
+  const med = [];
+  for (let i=0;i<d;i++){ const col = buf.map(f=>f[i]).sort((a,b)=>a-b); med.push(col[Math.floor(col.length/2)]); }
+  const dist = buf.map(f=>Math.hypot(...f.map((v,i)=>v-med[i])));
+  const sd = [...dist].sort((a,b)=>a-b)[Math.floor(dist.length/2)] || 1e-6;
+  const keep = buf.filter((f,i)=>dist[i] < Math.max(0.02, sd*4));
+  if (keep.length < 4) return null;
+  const mean = med.map((_,i)=> keep.reduce((s,q)=>s+q[i],0)/keep.length);
+  return [{f:med, x, y}, {f:mean, x, y}];
 }
 
 /* ---------- test registry ---------- */
@@ -580,11 +595,11 @@ addEventListener("keydown", (e)=>{
 });
 
 /* ---------- 1 · Gaze drill ---------- */
-TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Calibrate once, then eight targets measure your aim in pixels.", needsCam:true,
+TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built for glasses, then eight targets measure your aim.", needsCam:true,
   start(){
-    this.cal = []; this.model = null; this.refine = null;
+    this.cal = []; this.model = null; this.refine = null; this.buf = []; this.tries = 0;
     this.phase = "cal"; this.i = 0;
-    this.points = [{x:.5,y:.5},{x:.12,y:.15},{x:.88,y:.15},{x:.12,y:.85},{x:.88,y:.85}];
+    this.points = [{x:.5,y:.5},{x:.08,y:.12},{x:.5,y:.08},{x:.92,y:.12},{x:.08,y:.5},{x:.92,y:.5},{x:.08,y:.88},{x:.5,y:.92},{x:.92,y:.88}];
     this.t0 = 0; this.samples = []; this.errs = []; this.targets = []; this.ti = -1; this.dwellAt = 0; this.minErr = 1e9; this.cursor = null;
     setPlay(""); this.dot = el("div","tgt"); play.appendChild(this.dot);
     this.msg = el("div","note","Follow the dot with your eyes. Glasses are fine; if reflections fight you, tilt the screen a little."); play.appendChild(this.msg);
@@ -595,20 +610,25 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Calibrate once, then eight ta
     const p = this.points[this.i], r = stageRect(), q = px(p,r);
     this.dot.style.left = q.x+"px"; this.dot.style.top = q.y+"px"; this.dot.classList.remove("hit");
     this.dot.querySelector(".lab")?.remove();
-    this.t0 = performance.now(); this.collecting = false;
+    this.t0 = performance.now(); this.collecting = false; this.buf = []; this.tries = 0;
   },
   frame(t, lm, bs){
     if (this.phase === "cal"){
       if (!lm || !bs) return;
       const f = TLCore.gazeFeatures(lm, bs); if (!f) return;
-      if (!this.collecting && t - this.t0 > 700) this.collecting = true;
-      if (this.collecting && t - this.t0 < 1900){
-        this.cal.push({ f, x: this.points[this.i].x, y: this.points[this.i].y });
-        const done = Math.min(1, (t - this.t0 - 700)/1200);
+      if (!this.collecting && t - this.t0 > 500) this.collecting = true;
+      if (this.collecting && t - this.t0 < 1700){
+        this.buf.push(f);
+        const done = Math.min(1, (t - this.t0 - 500)/1200);
         this.dot.querySelector(".lab")?.remove();
         this.dot.appendChild(el("span","lab",`${Math.round(done*100)}%`));
       }
-      if (t - this.t0 >= 1900){ this.i++; this.nextPoint(); }
+      if (t - this.t0 >= 1700){
+        const agg = aggSamples(this.buf, this.points[this.i].x, this.points[this.i].y);
+        if (agg){ this.cal.push(...agg); this.i++; this.nextPoint(); }
+        else if (this.tries < 1){ this.tries++; this.t0 = performance.now(); this.collecting = false; this.buf = []; }
+        else { this.i++; this.nextPoint(); }
+      }
       return;
     }
     if (!this.model) return;
@@ -663,9 +683,10 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Calibrate once, then eight ta
   finish(){
     const mean = this.errs.length ? Math.round(this.errs.reduce((a,b)=>a+b,0)/this.errs.length) : null;
     const fitPx = Math.round((this.refine.err ?? this.model.err) * Math.max(stageRect().width, stageRect().height));
+    var fitSamples = this.cal.length;
     const pass = this.errs.length >= 6 && mean != null && mean < 90;
-    log("Gaze drill", `${this.errs.length}/8 targets · mean error ${mean ?? "—"} px · fit error ${fitPx} px`, pass?"pass":"fail",
-        pass?"gaze aimed to the target on your own camera":"aim drifted past 90 px on average; try again in even light");
+    log("Gaze drill", `${this.errs.length}/8 targets · mean error ${mean ?? "—"} px · fit error ${fitPx} px from ${fitSamples} samples`, pass?"pass":"fail",
+        pass?"gaze aimed to the target on your own camera":"aim drifted past 90 px on average; run the drill again, holding still on each dot");
     centerMsg("Gaze measured", `mean error ${mean ?? "—"} px across ${this.errs.length} targets. Run it again or pick another test.`);
     this.phase = "done";
   },
@@ -713,9 +734,9 @@ TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestu
     const med = ms.length ? ms[Math.floor(ms.length/2)] : null;
     const pass = ok.length >= 5;
     const missed = this.results.filter(r=>!r.ok).map(r=>(this.seq.find(q=>q[0]===r.key)||["?"])[1]);
+    const times = this.results.map(r=>`${(this.seq.find(q=>q[0]===r.key)||["?"])[1]} ${r.ok?Math.round(r.ms)+" ms":"missed"}`).join(" · ");
     log("Gesture drill", `${ok.length}/6 in · median ${med ?? "—"} ms`, pass?"pass":"fail",
-        pass?"deliberate gestures detected on your own camera"
-           : `missed: ${missed.join(", ") || "—"} · thumbs_up wants your hand raised in frame; wink is a one-eyed close held 140–650 ms`);
+        pass?times:`missed: ${missed.join(", ") || "—"} · ${times} · thumbs_up wants your hand raised in frame; wink is a one-eyed close held 120–800 ms`);
     centerMsg("Gestures measured", `${ok.length} of 6, median ${med ?? "—"} ms. The lab only counts what the detectors actually saw.`);
   },
   stop(){ this.mtr?.el.remove(); }
@@ -919,7 +940,7 @@ TESTS.process = { id:"process", name:"The process", desc:"The full spatial setup
   },
   beginGaze(){
     this.stage="gaze"; this.gi=0;
-    this.points=[{x:.5,y:.5},{x:.12,y:.15},{x:.88,y:.15},{x:.12,y:.85},{x:.88,y:.85}];
+    this.points=[{x:.5,y:.5},{x:.08,y:.12},{x:.5,y:.08},{x:.92,y:.12},{x:.08,y:.5},{x:.92,y:.5},{x:.08,y:.88},{x:.5,y:.92},{x:.92,y:.88}];
     this.cal=[]; this.collecting=false; this.pt0=0;
     this.mtr.bars.a.style.width="35%";
     setPlay("");
@@ -1116,6 +1137,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
+document.querySelector("#labver").textContent = "r4 · nine-point gaze";
 addTests();
 </script>
 </body>
