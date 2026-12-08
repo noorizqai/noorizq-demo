@@ -945,6 +945,16 @@ TESTS.face = { id:"face", name:"Face check", desc:"Live on your camera: face, la
       log("Face check", `${pct}% of frames with a face · light ${ml ?? "—"}/100 · irises ${this.iris}/${this.seen}`, pass?"pass":"fail",
           pass?"your face reads live, on-device":"frame rate or light too low; face dropped below 80% of frames");
       this.c.face.textContent += ` · ${pct}% of frames`;
+      if (pass){
+        const note = play.querySelector(".note");
+        if (note) note.textContent = "Your face reads live, on-device. Opening your silent speech drill…";
+        setTimeout(() => { if (ACTIVE === TESTS.face) select("speech"); }, 1800);
+      } else {
+        const note = play.querySelector(".note");
+        if (note) note.textContent = "Frame rate or light too low — but nothing is blocking you. Open the drill anyway:";
+        const b = el("button","chip primary","open the drill anyway");
+        b.onclick = () => select("speech"); play.appendChild(b);
+      }
     }
   }
 };
@@ -1764,7 +1774,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r18 · autocorrect";
+document.querySelector("#labver").textContent = "r19 · quick gate";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
