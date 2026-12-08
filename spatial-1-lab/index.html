@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r9";</script>
+<script>const LAB_REV="r10";</script>
 <meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -500,7 +500,7 @@ const DET = { head: TLCore.headDetector(), eyes: TLCore.eyeDetector(), face: TLC
      wink is asymmetry-based (one eye closing while the other stays under 0.45), because squinting behind
      lenses raises both eyeBlink scores together and a fixed low bar on the open eye never fires. */
   headRelaxed: TLCore.headDetector({ window: 1100, nodDeg: 6.5, shakeDeg: 9 }),
-  eyesRelaxed: TLCore.eyeDetector({ closed: 0.42, open: 0.22, winkClosed: 0.42, winkOpen: 0.45, winkMin: 120, winkMax: 800 }) };
+  eyesRelaxed: TLCore.eyeDetector({ closed: 0.35, open: 0.15, winkClosed: 0.32, winkOpen: 0.30, winkMin: 150, winkMax: 800 }) };
 function eventsFor(t, lm, bs, hand){
   const out = [];
   const rx = ACTIVE && ACTIVE.relaxed;
@@ -528,10 +528,11 @@ function loop(){
         const h = MP.hand.recognizeForVideo(MP.video, now); const g = h?.gestures?.[0]?.[0];
         if (h?.landmarks?.length){
           const L = h.landmarks[0];
-          const thumbUp = L[4].y < Math.min(L[8].y, L[12].y, L[16].y, L[20].y) - 0.05;
-          hand = { name: g ? g.categoryName : null, score: g ? g.score : 0, thumbUp };
+          const gap = L[4].y - Math.min(L[8].y, L[12].y, L[16].y, L[20].y);
+          const thumbUp = gap < -0.03 || (L[4].y < L[5].y - 0.04 && L[4].y < L[9].y - 0.04);
+          hand = { name: g ? g.categoryName : null, score: g ? g.score : 0, thumbUp, gap };
         } else hand = g ? { name: g.categoryName, score: g.score } : null;
-        window.__labHand = { name: hand?.name, score: hand?.score, thumbUp: !!hand?.thumbUp, seen: !!(h?.landmarks?.length), at: now };
+        window.__labHand = { name: hand?.name, score: hand?.score, thumbUp: !!hand?.thumbUp, gap: hand?.gap, seen: !!(h?.landmarks?.length), at: now };
       } catch {}
     }
     STATUS.msFrame = performance.now() - f0;
@@ -573,17 +574,44 @@ function meters(list){
 }
 
 /* calibration samples behind glasses flicker: aggregate each point to a median + mean, dropping outlier frames */
-function aggSamples(buf, x, y){
-  if (buf.length < 6) return null;
-  const d = buf[0].length;
-  const med = [];
-  for (let i=0;i<d;i++){ const col = buf.map(f=>f[i]).sort((a,b)=>a-b); med.push(col[Math.floor(col.length/2)]); }
+function aggSamples(buf, x, y, p){
+  if (buf.length < 8) return null;
+  const medOf = (arr) => arr[0].map((_,i)=>{ const col = arr.map(f=>f[i]).sort((a,b)=>a-b); return col[Math.floor(col.length/2)]; });
+  const med = medOf(buf);
   const dist = buf.map(f=>Math.hypot(...f.map((v,i)=>v-med[i])));
   const sd = [...dist].sort((a,b)=>a-b)[Math.floor(dist.length/2)] || 1e-6;
   const keep = buf.filter((f,i)=>dist[i] < Math.max(0.02, sd*4));
   if (keep.length < 4) return null;
   const mean = med.map((_,i)=> keep.reduce((s,q)=>s+q[i],0)/keep.length);
-  return [{f:med, x, y}, {f:mean, x, y}];
+  const out = [{f:med, x, y, p}, {f:mean, x, y, p}];
+  if (keep.length >= 20){
+    const cut = Math.floor(keep.length/2);
+    out.push({f:medOf(keep.slice(0,cut)), x, y, p}, {f:medOf(keep.slice(cut)), x, y, p});
+  }
+  return out;
+}
+/* the model race: three feature sets (full 11-dim with iris, no-iris corner+head+pose, tiny look+pose)
+   x three regularization strengths, picked by held-out calibration points. 11 dials on 18 samples
+   overfits and the cursor thrashes; the race keeps only what generalises. */
+function subsetDims(kind){ return kind==="full" ? null : kind==="noIris" ? [0,5,6,7,8,9,10] : [0,5,6,9,10]; }
+function projectSamples(samples, idx){ return idx ? samples.map(q=>({ f: idx.map(i=>q.f[i]), x:q.x, y:q.y, p:q.p })) : samples; }
+function fitGazeBest(cal){
+  const held = (q,i) => (q.p != null ? q.p % 3 === 1 : i % 4 === 0);
+  let best = null;
+  for (const kind of ["full","noIris","tiny"]){
+    const idx = subsetDims(kind), A = projectSamples(cal, idx);
+    const tr = A.filter((q,i)=>!held(q,i)), he = A.filter((q,i)=>held(q,i));
+    for (const lam of [0.05, 0.3, 1.0]){
+      const m = TLCore.fitGaze(tr, lam);
+      const e = m && he.length ? Math.sqrt(he.reduce((a,q)=>{ const w=m.predict(q.f); return a+(w.x-q.x)**2+(w.y-q.y)**2; },0)/he.length) : 9;
+      if (!best || e < best.e) best = { kind, idx, lam, e, A };
+    }
+  }
+  const model = TLCore.fitGaze(best.A, best.lam);
+  if (!model) return null;
+  const proj = best.idx;
+  const predict = (f) => model.predict(proj ? proj.map(i=>f[i]) : f);
+  return { model, predict, proj, kind: best.kind, lam: best.lam, err: best.e, A: best.A };
 }
 
 /* ---------- test registry ---------- */
@@ -649,7 +677,7 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built 
         this.dot.appendChild(el("span","lab",`${Math.round(done*100)}%`));
       }
       if (t - this.t0 >= 1700){
-        const agg = aggSamples(this.buf, this.points[this.i].x, this.points[this.i].y);
+        const agg = aggSamples(this.buf, this.points[this.i].x, this.points[this.i].y, this.i);
         if (agg){ this.cal.push(...agg); this.i++; this.nextPoint(); }
         else if (this.tries < 1){ this.tries++; this.t0 = performance.now(); this.collecting = false; this.buf = []; }
         else { this.i++; this.nextPoint(); }
@@ -660,7 +688,7 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built 
     const f = lm && bs ? TLCore.gazeFeatures(lm, bs) : null;
     const r = stageRect();
     if (f && this.fs){
-      if (this.fs.robust) f = f.map((v,i)=> (i>=1 && i<=4) ? 0 : v);
+      if (this.fs.proj) f = this.fs.proj.map(i=>f[i]);
       let ok = true;
       for (let i=1;i<f.length;i++){ const z = Math.abs((f[i]-this.fs.mu[i])/this.fs.sd[i]); if (z > 6){ ok = false; break; } }
       if (ok){
@@ -699,35 +727,24 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built 
     this.targets.push({ p, el:t }); this.ti = this.targets.length-1; this.dwellAt = 0; this.minErr = 1e9;
   },
   fit(){
-    /* glasses-proof: lens reflections poison the iris signal, so two models race —
-       one uses the iris, one drops it (dims 1..4) for eye corners + head pose —
-       and the steadier one on held-out calibration points wins. */
-    const robs = (q) => ({ f: q.f.map((v,i)=> (i>=1 && i<=4) ? 0 : v), x: q.x, y: q.y });
-    const allF = this.cal, allR = this.cal.map(robs);
-    const held = (q,i) => (Math.floor(i/2) % 3 === 1);
-    const trF = allF.filter((q,i)=>!held(q,i)), heF = allF.filter((q,i)=>held(q,i));
-    const trR = allR.filter((q,i)=>!held(q,i)), heR = allR.filter((q,i)=>held(q,i));
-    const val = (m,set) => m && set.length ? Math.sqrt(set.reduce((a,q)=>{ const w=m.predict(q.f); return a+(w.x-q.x)**2+(w.y-q.y)**2; },0)/set.length) : 9;
-    const eF = val(TLCore.fitGaze(trF, 0.01), heF), eR = val(TLCore.fitGaze(trR, 0.01), heR);
-    const useR = eR <= eF;
-    let model = TLCore.fitGaze(useR ? allR : allF, 0.01) || TLCore.fitGaze(useR ? allF : allR, 0.01);
-    if (!model){
+    /* the model race: three feature sets x three regularization strengths, picked on held-out points.
+       Your Dec 8 numbers (both models ~385 px) said the old fit had too many dials for too few samples. */
+    const best = fitGazeBest(this.cal);
+    if (!best){
       log("Gaze calibration", "not enough clean samples", "fail", "hold still on each dot; the drill collects them itself");
       centerMsg("Calibration needs more samples","Look at the dot a little longer, then run the drill again.");
       this.phase = "done"; return;
     }
-    const fs = useR ? allR : allF;
-    const mu = fs[0].f.map((_,i)=>fs.reduce((a,q)=>a+q.f[i],0)/fs.length);
-    const sd = mu.map((m,i)=>Math.max(1e-4, Math.sqrt(fs.reduce((a,q)=>a+(q.f[i]-m)**2,0)/fs.length)));
-    this.fs = { mu, sd, robust: useR };
-    this.model = model; this.refine = TLCore.refineGaze(fs, model.predict);
-    window.__labGaze = { model, refine: this.refine, robust: useR };
+    const mu = best.A[0].f.map((_,i)=>best.A.reduce((a,q)=>a+q.f[i],0)/best.A.length);
+    const sd = mu.map((m,i)=>Math.max(1e-4, Math.sqrt(best.A.reduce((a,q)=>a+(q.f[i]-m)**2,0)/best.A.length)));
+    this.fs = { proj: best.proj, mu, sd };
+    this.model = { predict: best.predict }; this.refine = TLCore.refineGaze(best.A, best.predict);
+    window.__labGaze = { model: this.model, refine: this.refine, predict: best.predict, kind: best.kind };
     const vPx = (e) => Math.round(e * Math.max(stageRect().width, stageRect().height));
-    const chosen = useR ? eR : eF, other = useR ? eF : eR;
-    const rough = chosen > 0.15;
+    const rough = best.err > 0.15;
     if (rough) this.smAlpha = 0.18;
-    log("Gaze calibration", `${useR?"corner+head":"iris"} model · held-out ${vPx(chosen)} px vs ${vPx(other)} px · ${this.cal.length} samples`, rough?"fail":"pass",
-        rough?"both models struggled behind the lenses: run the drill once more in even light, holding still on each dot":`${useR?"iris signal dropped: steadier behind glasses":"iris model is your steadier fit"} · cursor ignores outlier frames`);
+    log("Gaze calibration", `${best.kind} model · λ ${best.lam} · held-out ${vPx(best.err)} px · ${this.cal.length} samples`, rough?"fail":"pass",
+        rough?"still rough behind the lenses: run the drill once more in even light, holding still on each dot":`${best.kind==="tiny"?"the small look+pose model won: steadier behind glasses":"a richer model won on your face"} · cursor ignores outlier frames`);
     this.phase = "test";
     this.msg.remove(); this.dot.remove();
     const w = centerMsg("Calibrated","Eight targets coming up. Look at each one until it pops.");
@@ -782,7 +799,7 @@ TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestu
       }
       if (this.key === "thumbs_up"){
         const h = window.__labHand;
-        if (h?.seen){ pr.handSeen = (pr.handSeen||0)+1; if (h.name && (!pr.best || h.score > pr.best.score)) pr.best = { name: h.name, score: h.score }; if (h.thumbUp) pr.thumbUpSeen = true; }
+        if (h?.seen){ pr.handSeen = (pr.handSeen||0)+1; if (h.name && (!pr.best || h.score > pr.best.score)) pr.best = { name: h.name, score: h.score }; if (h.thumbUp) pr.thumbUpSeen = true; if (h.gap != null) pr.minGap = Math.min(pr.minGap ?? 9, h.gap); }
       }
     }
     if (this.key == null) return;
@@ -812,7 +829,7 @@ TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestu
     const missedSet = new Set(this.results.filter(r=>!r.ok).map(r=>r.key));
     const pw = this.probes?.wink, pt = this.probes?.thumbs_up, probeBits = [];
     if (missedSet.has("wink") && pw?.maxAsym != null) probeBits.push(`wink: max eye asymmetry ${pw.maxAsym.toFixed(2)}${pw.bothHigh?" · both eyes closed together, which reads as a blink not a wink":" · other eye stayed open"}`);
-    if (missedSet.has("thumbs_up") && pt?.handSeen != null) probeBits.push(`thumbs_up: hand in frame ${pt.handSeen} frame(s)${pt.best?` · best label ${pt.best.name} ${pt.best.score.toFixed(2)}`:" · no gesture label"}${pt.thumbUpSeen?" · thumb-up shape seen":""}`);
+    if (missedSet.has("thumbs_up") && pt?.handSeen != null) probeBits.push(`thumbs_up: hand in frame ${pt.handSeen} frame(s)${pt.best?` · best label ${pt.best.name} ${pt.best.score.toFixed(2)}`:" · no gesture label"}${pt.thumbUpSeen?" · thumb-up shape seen":pt.minGap!=null?` · closest thumb gap ${pt.minGap.toFixed(2)}`:""}`);
     const probeTxt = probeBits.length ? " · " + probeBits.join(" · ") : "";
     log("Gesture drill", `${ok.length}/6 in · median ${med ?? "—"} ms`, pass?"pass":"fail",
         pass?times:`missed: ${missed.join(", ") || "—"} · ${times}${probeTxt} · thumbs_up now also fires on the thumb-up shape itself`);
@@ -1058,12 +1075,12 @@ TESTS.process = { id:"process", name:"The process", desc:"The full spatial setup
   },
   fitGaze(){
     this.dot.remove(); this.note.remove();
-    const model = TLCore.fitGaze(this.cal, 0.01);
-    if (!model){ this.profile.gazeFitPx=null; log("The process · gaze","calibration did not gather enough samples","fail","run the process again and hold still on each dot"); return this.beginNod(); }
-    this.gmodel=model; this.grefine=TLCore.refineGaze(this.cal, model.predict);
-    const fitPx=Math.round((this.grefine.err ?? model.err)*Math.max(stageRect().width, stageRect().height));
+    const best = fitGazeBest(this.cal);
+    if (!best){ this.profile.gazeFitPx=null; log("The process · gaze","calibration did not gather enough samples","fail","run the process again and hold still on each dot"); return this.beginNod(); }
+    this.gmodel={ predict: best.predict }; this.grefine=TLCore.refineGaze(best.A, best.predict);
+    const fitPx=Math.round((this.grefine.err ?? best.err)*Math.max(stageRect().width, stageRect().height));
     this.profile.gazeFitPx=fitPx;
-    log("The process · gaze", `fit error ${fitPx} px across 5 points`, fitPx<90?"pass":"fail", "your personal gaze model, kept on this device");
+    log("The process · gaze", `fit error ${fitPx} px (${best.kind} model) across ${this.points.length} points`, fitPx<90?"pass":"fail", "your personal gaze model, kept on this device");
     this.beginNod();
   },
   beginNod(){
@@ -1239,7 +1256,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r9 · unfreeze";
+document.querySelector("#labver").textContent = "r10 · model race";
 addTests();
 </script>
 </body>
