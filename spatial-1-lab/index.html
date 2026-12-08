@@ -479,7 +479,7 @@ async function loadVision(){
     const mk = async (Cls,path,extra)=>{ try { return await Cls.createFromOptions(files,opts(path,extra)); } catch { const o=opts(path,extra); o.baseOptions.delegate="CPU"; return Cls.createFromOptions(files,o); } };
     MP.face = await mk(vision.FaceLandmarker, "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task", { numFaces:1, outputFaceBlendshapes:true, outputFacialTransformationMatrixes:false });
     MP.hand = await mk(vision.GestureRecognizer, "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task", { numHands:1 }).catch(()=>null);
-    document.querySelector("#status").textContent = "models ready";
+    document.querySelector("#status").textContent = MP.hand ? "models ready · hand ready" : "models ready · hand model failed";
     return true;
   } catch(e){ document.querySelector("#status").textContent = "couldn't load vision models"; return false; }
 }
@@ -493,12 +493,14 @@ async function startCamera(){
 }
 const lumCv = document.createElement("canvas"); lumCv.width=32; lumCv.height=24;
 function brightness(){ try{ const c=lumCv.getContext("2d",{willReadFrequently:true}); c.drawImage(MP.video,0,0,32,24); const d=c.getImageData(0,0,32,24).data; let s=0; for(let i=0;i<d.length;i+=4) s+=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2]; return s/(d.length/4); }catch{ return null; } }
-const DET = { head: TLCore.headDetector(), eyes: TLCore.eyeDetector(), face: TLCore.faceDetector() };
+const DET = { head: TLCore.headDetector(), eyes: TLCore.eyeDetector(), face: TLCore.faceDetector(),
+  /* glasses mode: blendshapes read weaker behind lenses, so the gesture drill runs a relaxed eye detector */
+  eyesRelaxed: TLCore.eyeDetector({ closed: 0.42, open: 0.22, winkClosed: 0.45, winkOpen: 0.38, winkMin: 120, winkMax: 800 }) };
 function eventsFor(t, lm, bs, hand){
   const out = [];
   if (lm && bs){
     out.push(...DET.head.update(t, TLCore.poseFrom(lm)));
-    out.push(...DET.eyes.update(t, TLCore.eyesFrom(bs), true));
+    out.push(...((ACTIVE && ACTIVE.relaxed ? DET.eyesRelaxed : DET.eyes).update(t, TLCore.eyesFrom(bs), true)));
     out.push(...DET.face.update(t, bs, hand ? { name: hand.name, score: hand.score } : null, { speaking:false }));
   }
   /* hand signals are their own channel: a thumbs up must not die with the face tracker */
@@ -530,6 +532,20 @@ function px(p, r){ return { x: p.x*r.width, y: p.y*r.height }; }
 function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 function setPlay(html){ play.innerHTML = html; }
 function centerMsg(h,p){ setPlay(""); const w=el("div","prompt"); w.appendChild(el("h2",null,h)); if(p) w.appendChild(el("p",null,p)); play.appendChild(w); return w; }
+
+/* ---------- live meters: show the user what the engine sees ---------- */
+function meters(list){
+  const box = el("div"); box.style.cssText = "position:absolute;left:14px;bottom:44px;display:flex;flex-direction:column;gap:6px;z-index:3";
+  const bars = {};
+  for (const m of list){
+    const row = el("div"); row.style.cssText = "display:flex;align-items:center;gap:8px;font:11px var(--mono);color:var(--dim)";
+    const lab = el("span",null,m.label); lab.style.cssText = "width:52px";
+    const tr = el("div"); tr.style.cssText = "width:130px;height:6px;border-radius:4px;background:#241733;overflow:hidden";
+    const bar = el("div"); bar.style.cssText = "height:100%;width:0%;background:var(--violet2);transition:width .08s linear";
+    tr.appendChild(bar); row.append(lab,tr); box.appendChild(row); bars[m.id]=bar;
+  }
+  return { el: box, bars };
+}
 
 /* ---------- test registry ---------- */
 let ACTIVE = null;
@@ -571,7 +587,7 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Calibrate once, then eight ta
     this.points = [{x:.5,y:.5},{x:.12,y:.15},{x:.88,y:.15},{x:.12,y:.85},{x:.88,y:.85}];
     this.t0 = 0; this.samples = []; this.errs = []; this.targets = []; this.ti = -1; this.dwellAt = 0; this.minErr = 1e9; this.cursor = null;
     setPlay(""); this.dot = el("div","tgt"); play.appendChild(this.dot);
-    this.msg = el("div","note","Follow the dot with your eyes. It moves on its own."); play.appendChild(this.msg);
+    this.msg = el("div","note","Follow the dot with your eyes. Glasses are fine; if reflections fight you, tilt the screen a little."); play.appendChild(this.msg);
     this.nextPoint();
   },
   nextPoint(){
@@ -637,6 +653,8 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Calibrate once, then eight ta
     if (!model){ centerMsg("Calibration needs more samples","Look at the dot a little longer, then run the drill again."); return; }
     this.model = model; this.refine = TLCore.refineGaze(this.cal, model.predict);
     window.__labGaze = { model, refine: this.refine };
+    const fitErr = this.refine.err ?? this.model.err;
+    if (fitErr > 0.08) log("Gaze calibration", `fit error ${Math.round(fitErr*Math.max(stageRect().width, stageRect().height))} px — noisy`, "fail", "glasses reflections or a moving head can do this; run the gaze drill once more before the game");
     this.phase = "test";
     this.msg.remove(); this.dot.remove();
     const w = centerMsg("Calibrated","Eight targets coming up. Look at each one until it pops.");
@@ -655,7 +673,7 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Calibrate once, then eight ta
 };
 
 /* ---------- 2 · Gesture drill ---------- */
-TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestures, timed from prompt to detection.", needsCam:true,
+TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestures, timed from prompt to detection. Live meters show what the engine sees.", needsCam:true, relaxed:true,
   seq: [["nod","Nod"],["shake","Shake your head"],["double_blink","Double blink"],["smile","Smile"],["thumbs_up","Thumbs up"],["wink","Wink"]],
   start(){ this.i = -1; this.results = []; this.key = null; this.next(); },
   next(){
@@ -667,8 +685,11 @@ TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestu
     w.appendChild(el("small",null,`gesture ${this.i+1} of 6 · 10s each`));
     w.appendChild(el("h2",null,label)); w.appendChild(el("p",null,"Do it when you're ready."));
     play.appendChild(w); this.w = w;
+    this.mtr = meters([{id:"l",label:"eye L"},{id:"r",label:"eye R"},{id:"h",label:"hand"}]); play.appendChild(this.mtr.el);
   },
   frame(t, lm, bs, hand){
+    if (bs){ this.mtr.bars.l.style.width = Math.min(100,(bs.eyeBlinkLeft ?? 0)*100)+"%"; this.mtr.bars.r.style.width = Math.min(100,(bs.eyeBlinkRight ?? 0)*100)+"%"; }
+    this.mtr.bars.h.style.width = hand ? "100%" : "0%";
     if (this.key == null) return;
     for (const e of eventsFor(t, lm, bs, hand)){
       const hit = e === this.key || (this.key === "wink" && (e==="wink_left"||e==="wink_right"));
@@ -696,7 +717,8 @@ TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestu
         pass?"deliberate gestures detected on your own camera"
            : `missed: ${missed.join(", ") || "—"} · thumbs_up wants your hand raised in frame; wink is a one-eyed close held 140–650 ms`);
     centerMsg("Gestures measured", `${ok.length} of 6, median ${med ?? "—"} ms. The lab only counts what the detectors actually saw.`);
-  }
+  },
+  stop(){ this.mtr?.el.remove(); }
 };
 
 /* ---------- 3 · Steady game ---------- */
@@ -820,41 +842,62 @@ TESTS.self = { id:"self", name:"Self-check", desc:"The engine proves itself: the
 
 
 /* ---------- 6 · Silent speech drill ---------- */
-TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Mouth a phrase with no sound. The lab counts your viseme cycles and timing.", needsCam:true,
+TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Mouth a phrase with no sound. Thresholds tune to your face in a 2s baseline.", needsCam:true,
   /* silent speech is a sensor here, never an approver: it suggests, a nod confirms */
+  art(bs){
+    if (!bs) return null;
+    return Math.max(bs.jawOpen ?? 0, (bs.mouthFunnel ?? 0) * 0.9, (bs.mouthPucker ?? 0) * 0.9, bs.mouthPressLeft ?? 0, bs.mouthPressRight ?? 0);
+  },
   start(){
-    this.t0 = performance.now(); this.done = false;
-    this.m = []; this.cycles = 0; this.state = "closed"; this.firstAt = null; this.peak = 0;
+    this.t0 = performance.now(); this.done = false; this.phase = "baseline";
+    this.base = []; this.speak = []; this.cycles = 0; this.state = "closed"; this.firstAt = null;
     setPlay(""); const w = el("div","prompt");
-    w.appendChild(el("small",null,"silent speech · 8s window · mic is never used"));
-    w.appendChild(el("h2",null,"Mouth \u201cbismillah\u201d"));
-    w.appendChild(el("p",null,"Say it with your lips only, no sound. Repeat it until the window closes. The lab reads the shapes your mouth makes, on-device."));
+    w.appendChild(el("small",null,"silent speech · 2s baseline, then 10s window · mic is never used"));
+    w.appendChild(el("h2",null,"Sit still…"));
+    w.appendChild(el("p",null,"Two seconds of stillness to read your resting mouth. Then mouth \u201cbismillah\u201d three times, lips only, no sound."));
     play.appendChild(w); this.w = w;
+    this.mtr = meters([{id:"a",label:"mouth"}]); play.appendChild(this.mtr.el);
     play.appendChild(el("div","note","Silent speech suggests. It never approves. Approval stays with a deliberate nod."));
   },
   frame(t, lm, bs){
     if (this.done) return;
-    const left = 8000 - (t - this.t0);
-    const open = bs ? (bs.jawOpen ?? 0) : 0;
-    this.m.push(open); this.peak = Math.max(this.peak, open);
-    if (!this.firstAt && open > 0.18) this.firstAt = t - this.t0;
-    /* viseme cycle: rise above 0.30, then fall below 0.12 */
-    if (this.state === "closed" && open > 0.30) this.state = "open";
-    else if (this.state === "open" && open < 0.12){ this.state = "closed"; this.cycles++; }
+    const a = this.art(bs); if (a == null) return;
+    this.mtr.bars.a.style.width = Math.min(100, a*140) + "%";
+    if (this.phase === "baseline"){
+      this.base.push(a);
+      if (t - this.t0 >= 2000){
+        const sorted = [...this.base].sort((x,y)=>x-y);
+        this.b = sorted[Math.floor(sorted.length/2)];
+        const mean = this.base.reduce((x,v)=>x+v,0)/this.base.length;
+        const sd = Math.sqrt(this.base.reduce((x,v)=>x+(v-mean)**2,0)/this.base.length);
+        this.hi = this.b + Math.max(0.07, sd*3 + 0.02);
+        this.lo = this.b + Math.max(0.025, sd*1.5);
+        this.phase = "speak"; this.t0 = t;
+        this.w.querySelector("h2").textContent = "Mouth \u201cbismillah\u201d";
+      }
+      return;
+    }
+    const left = 10000 - (t - this.t0);
+    this.speak.push(a);
+    if (!this.firstAt && a > this.lo) this.firstAt = t - this.t0;
+    if (this.state === "closed" && a > this.hi) this.state = "open";
+    else if (this.state === "open" && a < this.lo){ this.state = "closed"; this.cycles++; }
     const h = this.w.querySelector("h2");
     h.textContent = `Mouth \u201cbismillah\u201d · ${this.cycles} ${this.cycles===1?"cycle":"cycles"} · ${Math.max(0,Math.ceil(left/1000))}s`;
     if (left <= 0) this.finish();
   },
   finish(){
     this.done = true;
-    const n = this.m.length;
-    const mean = n ? this.m.reduce((a,b)=>a+b,0)/n : 0;
-    const energy = n ? Math.round(100 * Math.sqrt(this.m.reduce((s,v)=>s+(v-mean)**2,0)/n)) : 0;
-    const pass = this.cycles >= 3 && energy >= 6;
-    log("Silent speech drill", `${this.cycles} viseme cycles in 8s · articulation energy ${energy}/100 · first motion ${this.firstAt ? Math.round(this.firstAt)+" ms" : "—"}`, pass?"pass":"fail",
+    const n = this.speak.length;
+    const mean = n ? this.speak.reduce((x,v)=>x+v,0)/n : 0;
+    const sd = n ? Math.sqrt(this.speak.reduce((x,v)=>x+(v-mean)**2,0)/n) : 0;
+    const energy = Math.min(100, Math.round(100 * sd / Math.max(0.02, this.hi - this.b)));
+    const pass = this.cycles >= 3;
+    log("Silent speech drill", `${this.cycles} viseme cycles in 10s · articulation energy ${energy}/100 · first motion ${this.firstAt ? Math.round(this.firstAt)+" ms" : "—"}`, pass?"pass":"fail",
         pass?"mouth shapes read live, on-device, with no mic":"fewer than 3 cycles; exaggerate the mouth shapes and try again");
     centerMsg("Silent speech measured", `${this.cycles} cycles, energy ${energy}/100. In the product this channel suggests intent; a nod is what approves.`);
-  }
+  },
+  stop(){ this.mtr?.el.remove(); }
 };
 
 /* ---------- 7 · Benchmarks (live, in your browser) ---------- */
