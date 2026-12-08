@@ -499,9 +499,10 @@ function eventsFor(t, lm, bs, hand){
   if (lm && bs){
     out.push(...DET.head.update(t, TLCore.poseFrom(lm)));
     out.push(...DET.eyes.update(t, TLCore.eyesFrom(bs), true));
-    out.push(...DET.face.update(t, bs, hand ? { name: hand.name } : null, { speaking:false }));
-    if (hand && hand.name === "Thumb_Up") out.push("thumbs_up");
+    out.push(...DET.face.update(t, bs, hand ? { name: hand.name, score: hand.score } : null, { speaking:false }));
   }
+  /* hand signals are their own channel: a thumbs up must not die with the face tracker */
+  if (hand && hand.name === "Thumb_Up") out.push("thumbs_up");
   return out;
 }
 function loop(){
@@ -514,7 +515,7 @@ function loop(){
     const lm = r?.faceLandmarks?.[0] ?? null;
     const bs = r?.faceBlendshapes?.[0]?.categories ? Object.fromEntries(r.faceBlendshapes[0].categories.map(c=>[c.categoryName,c.score])) : null;
     let hand = null;
-    if (MP.hand && (loop._hf = (loop._hf||0)+1) % 3 === 0){ try { const h = MP.hand.recognizeForVideo(MP.video, now); const g = h?.gestures?.[0]?.[0]; hand = g ? { name:g.categoryName, score:g.score } : null; } catch {} }
+    if (MP.hand && (loop._hf = (loop._hf||0)+1) % 2 === 0){ try { const h = MP.hand.recognizeForVideo(MP.video, now); const g = h?.gestures?.[0]?.[0]; hand = g ? { name:g.categoryName, score:g.score } : null; } catch {} }
     STATUS.msFrame = performance.now() - f0;
     STATUS.fps = Math.round(1000/Math.max(1, now - (MP.prev||now))); MP.prev = now;
     STATUS.face = !!lm; STATUS.light = brightness(); paintStatus();
@@ -690,8 +691,10 @@ TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestu
     const ok = this.results.filter(r=>r.ok), ms = ok.map(r=>r.ms).sort((a,b)=>a-b);
     const med = ms.length ? ms[Math.floor(ms.length/2)] : null;
     const pass = ok.length >= 5;
+    const missed = this.results.filter(r=>!r.ok).map(r=>(this.seq.find(q=>q[0]===r.key)||["?"])[1]);
     log("Gesture drill", `${ok.length}/6 in · median ${med ?? "—"} ms`, pass?"pass":"fail",
-        pass?"deliberate gestures detected on your own camera":"one or more gestures never fired; more light and a steady head help");
+        pass?"deliberate gestures detected on your own camera"
+           : `missed: ${missed.join(", ") || "—"} · thumbs_up wants your hand raised in frame; wink is a one-eyed close held 140–650 ms`);
     centerMsg("Gestures measured", `${ok.length} of 6, median ${med ?? "—"} ms. The lab only counts what the detectors actually saw.`);
   }
 };
