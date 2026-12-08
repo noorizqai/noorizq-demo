@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r11";</script>
+<script>const LAB_REV="r12";</script>
 <meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -514,10 +514,12 @@ function eventsFor(t, lm, bs, hand){
   return out;
 }
 function loop(){
+  MP.raf = requestAnimationFrame(loop);
+  try {
   if (!MP.face || !MP.video) return;
   const now = performance.now();
   if (now - MP.last >= 33 && MP.video.readyState >= 2 && !document.hidden){
-    MP.last = now;
+    MP.last = now; MP.lastFrame = now;
     const f0 = performance.now();
     let r = null; try { r = MP.face.detectForVideo(MP.video, now); } catch {}
     const lm = r?.faceLandmarks?.[0] ?? null;
@@ -549,8 +551,25 @@ function loop(){
       }
     }
   }
-  MP.raf = requestAnimationFrame(loop);
+  }
+  catch (err){
+    if (!MP.loopErrShown){
+      MP.loopErrShown = true;
+      log("Loop error", `${err && err.message || err}`, "fail", "the engine hit an error outside a test; the loop kept going. Tell Fo what you were running.");
+      console.error(err && err.stack || err);
+    }
+  }
 }
+setInterval(() => {
+  if (!MP.face || !MP.video) return;
+  if (performance.now() - (MP.lastFrame || 0) > 2500){
+    if (performance.now() - (MP.stallLogged || 0) > 10000){
+      MP.stallLogged = performance.now();
+      log("Camera loop stalled", "no frames for 2.5s · restarted automatically", "fail", "if it repeats, tell Fo what was running");
+    }
+    loop();
+  }
+}, 2000);
 
 /* ---------- helpers ---------- */
 function stageRect(){ return stage.getBoundingClientRect(); }
@@ -692,7 +711,8 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built 
       let ok = true;
       for (let i=1;i<g.length;i++){ const z = Math.abs((g[i]-this.fs.mu[i])/this.fs.sd[i]); if (z > 6){ ok = false; break; } }
       if (ok){
-      let p = this.model.predict(g); p = this.refine.correct(p);
+      let p = this.model.predict(f); p = this.refine.correct(p);
+      if (!isFinite(p.x) || !isFinite(p.y)) return;
       this.sm = this.sm || TLCore.smoother(this.smAlpha||0.28, 0.008); p = this.sm(p);
       this.cursor ??= (()=>{ const c = el("div"); c.id="cursor"; play.appendChild(c); return c; })();
       const q = px(p, r); this.cursor.style.left = q.x+"px"; this.cursor.style.top = q.y+"px";
@@ -707,7 +727,7 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built 
           if (prog >= 1){
             tg.el.classList.add("hit"); this.errs.push(this.minErr);
             const lab = tg.el.querySelector(".lab"); if (lab) lab.textContent = `${Math.round(this.minErr)}px`;
-            this.dwellAt = 0; this.minErr = 1e9; this.ti = -1;
+            this.dwellAt = 0; this.minErr = 1e9; this.ti = -2;
             setTimeout(()=>{ tg.el.remove(); this.nextTarget(); }, 450);
           }
         } else { this.dwellAt = 0; }
@@ -865,7 +885,7 @@ TESTS.steady = { id:"steady", name:"Steady game", desc:"Pop rings with your gaze
     if (left <= 0) return this.finish();
     const f = lm && bs ? TLCore.gazeFeatures(lm, bs) : null;
     if (!f) return;
-    let p = this.model.predict(f); p = this.refine.correct(p); p = this.sm(p);
+    let p = this.model.predict(f); p = this.refine.correct(p); if (!isFinite(p.x) || !isFinite(p.y)) return; p = this.sm(p);
     const r = stageRect(), q = px(p,r);
     this.cursor.style.left = q.x+"px"; this.cursor.style.top = q.y+"px";
     const tg = this.tg; if (!tg) return;
@@ -1177,7 +1197,7 @@ TESTS.process = { id:"process", name:"The process", desc:"The full spatial setup
     }
     if (this.stage==="demo"){
       const f=lm&&bs?TLCore.gazeFeatures(lm,bs):null; if(!f) return;
-      let p=this.gmodel.predict(f); p=this.grefine.correct(p); p=this.sm(p);
+      let p=this.gmodel.predict(f); p=this.grefine.correct(p); if (!isFinite(p.x) || !isFinite(p.y)) return; p=this.sm(p);
       const r=stageRect(), q=px(p,r);
       this.cursor.style.left=q.x+"px"; this.cursor.style.top=q.y+"px";
       const cp=px(this.cardP,r), d=Math.hypot(q.x-cp.x, q.y-cp.y);
@@ -1256,7 +1276,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r11 · const fix";
+document.querySelector("#labver").textContent = "r12 · cursor fix";
 addTests();
 </script>
 </body>
