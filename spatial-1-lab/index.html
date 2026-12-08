@@ -1268,6 +1268,11 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     if(confs.length) w.appendChild(el("p",null,`sharpen next: ${confs.map(c=>`\u201c${c.from}\u201d heard as \u201c${c.to}\u201d \u00d7${c.c}`).join(" · ")}`));
     play.appendChild(w); this.w=w;
     this.mtr=meters([{id:"a",label:"lips"}]); play.appendChild(this.mtr.el);
+    const avWrap=el("div");
+    const av=document.createElement("canvas"); av.width=420; av.height=220;
+    av.style.cssText="width:100%;max-width:420px;border:1px solid var(--line);border-radius:14px;display:block;background:#0b1020;margin-top:10px";
+    avWrap.appendChild(el("small",null,"lip avatar · your mouth, drawn live from the 52 expression points"));
+    avWrap.appendChild(av); play.appendChild(avWrap); this.avWrap=avWrap; this.lipAvCv=av;
     const lipWrap=el("div");
     const cv=document.createElement("canvas"); cv.width=320; cv.height=240;
     cv.style.cssText="width:100%;max-width:420px;border:1px solid var(--line);border-radius:14px;display:block;background:#0b1020;margin-top:10px";
@@ -1337,6 +1342,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
   },
   frame(t,lm,bs){
     if(this.lipCv) this.drawLip(lm);
+    if(bs && this.lipAvCv) this.drawAvatar(bs);
     if(!bs || this.phase==="menu" || this.phase==="between" || this.phase==="saving") return;
     if(lm) SS.ringPush(this.ring, t, lm, bs, MP.mat, MP.video);
     const v=TLCore.lipVec(bs);
@@ -1445,6 +1451,53 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     centerMsg("Round done", `${ok} of 5 correct across ${learned} word(s). Every attempt refined your takes. Run Test me again or teach another word.`);
     this.menu();
   },
+  drawAvatar(bs){
+    const cv=this.lipAvCv; if(!cv) return;
+    const ctx=this.avCtx||(this.avCtx=cv.getContext("2d"));
+    const W=cv.width, H=cv.height;
+    ctx.fillStyle="#0b1020"; ctx.fillRect(0,0,W,H);
+    const avg=(...v)=>v.reduce((a,x)=>a+(x??0),0)/v.length;
+    const jaw=Math.min(1,bs.jawOpen??0), fun=bs.mouthFunnel??0, puk=bs.mouthPucker??0;
+    const press=avg(bs.mouthPressLeft,bs.mouthPressRight);
+    const smile=avg(bs.mouthSmileLeft,bs.mouthSmileRight);
+    const stretch=avg(bs.mouthStretchLeft,bs.mouthStretchRight);
+    const shrugU=bs.mouthShrugUpper??0, shrugL=bs.mouthShrugLower??0;
+    const cx=W/2, cy=H*0.52;
+    const hw=W*0.34*(1-0.42*puk-0.30*fun)*(1+0.16*smile+0.10*stretch);
+    const open=H*0.30*jaw;
+    const upperH=H*0.055*(1-0.55*press)+open*0.26+H*0.05*shrugU;
+    const lowerH=H*0.07*(1-0.55*press)+open*0.42+H*0.05*shrugL;
+    const bow=H*0.014*(1-0.6*puk);
+    const hot=this.hot;
+    const glow=()=>{ ctx.lineWidth=2.5; ctx.strokeStyle=hot?"#39d98a":"rgba(122,162,247,.9)";
+      ctx.shadowColor=hot?"rgba(57,217,138,.65)":"rgba(122,162,247,.35)"; ctx.shadowBlur=hot?10:6; };
+    // outer lip shape
+    ctx.beginPath();
+    ctx.moveTo(cx-hw, cy);
+    ctx.quadraticCurveTo(cx-hw*0.55, cy-upperH*1.12, cx-hw*0.14, cy-upperH*0.84+bow);
+    ctx.quadraticCurveTo(cx, cy-upperH*0.86+bow*1.8, cx+hw*0.14, cy-upperH*0.84+bow);
+    ctx.quadraticCurveTo(cx+hw*0.55, cy-upperH*1.12, cx+hw, cy);
+    ctx.quadraticCurveTo(cx+hw*0.62, cy+(open+lowerH)*0.94, cx+hw*0.26, cy+open+lowerH);
+    ctx.quadraticCurveTo(cx, cy+(open+lowerH)*1.1, cx-hw*0.26, cy+open+lowerH);
+    ctx.quadraticCurveTo(cx-hw*0.62, cy+(open+lowerH)*0.94, cx-hw, cy);
+    ctx.closePath();
+    ctx.fillStyle="#7e3a49"; ctx.fill();
+    glow(); ctx.stroke(); ctx.shadowBlur=0;
+    // inner opening
+    ctx.beginPath();
+    ctx.moveTo(cx-hw*0.82, cy+open*0.05);
+    ctx.quadraticCurveTo(cx, cy-open*0.30, cx+hw*0.82, cy+open*0.05);
+    ctx.quadraticCurveTo(cx, cy+open*1.02+lowerH*0.25, cx-hw*0.82, cy+open*0.05);
+    ctx.closePath();
+    ctx.fillStyle="#150b12"; ctx.fill();
+    // a hint of teeth when the jaw really opens
+    if(jaw>0.35){ ctx.fillStyle="rgba(238,232,238,0.72)";
+      const tw=hw*0.52, th=Math.max(2, open*0.20);
+      ctx.beginPath(); ctx.ellipse(cx, cy+open*0.10, tw, th, 0, 0, Math.PI, true); ctx.fill(); }
+    // subtle guide dots: the corners it is reading
+    ctx.fillStyle="rgba(207,195,236,.55)";
+    for(const sx of [-1,1]){ ctx.beginPath(); ctx.arc(cx+sx*hw, cy, 2.2, 0, 7); ctx.fill(); }
+  },
   drawLip(lm){
     const cv=this.lipCv; if(!cv) return;
     const ctx=this.lipCtx||(this.lipCtx=cv.getContext("2d"));
@@ -1461,7 +1514,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
       ctx.shadowBlur=0;
     }
   },
-  stop(){ this.mtr?.el.remove(); this.lipWrap?.remove(); this.lipCv=null; }
+  stop(){ this.mtr?.el.remove(); this.lipWrap?.remove(); this.avWrap?.remove(); this.lipCv=null; this.lipAvCv=null; }
 };
 
 /* ---------- 7 · The process ---------- */
@@ -1679,7 +1732,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r16 · speech deep";
+document.querySelector("#labver").textContent = "r17 · lip avatar";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
