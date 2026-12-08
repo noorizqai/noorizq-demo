@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r10";</script>
+<script>const LAB_REV="r11";</script>
 <meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -500,7 +500,7 @@ const DET = { head: TLCore.headDetector(), eyes: TLCore.eyeDetector(), face: TLC
      wink is asymmetry-based (one eye closing while the other stays under 0.45), because squinting behind
      lenses raises both eyeBlink scores together and a fixed low bar on the open eye never fires. */
   headRelaxed: TLCore.headDetector({ window: 1100, nodDeg: 6.5, shakeDeg: 9 }),
-  eyesRelaxed: TLCore.eyeDetector({ closed: 0.35, open: 0.15, winkClosed: 0.32, winkOpen: 0.30, winkMin: 150, winkMax: 800 }) };
+  eyesRelaxed: TLCore.eyeDetector({ closed: 0.35, open: 0.15, winkClosed: 0.28, winkOpen: 0.26, winkMin: 160, winkMax: 800 }) };
 function eventsFor(t, lm, bs, hand){
   const out = [];
   const rx = ACTIVE && ACTIVE.relaxed;
@@ -688,11 +688,11 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built 
     const f = lm && bs ? TLCore.gazeFeatures(lm, bs) : null;
     const r = stageRect();
     if (f && this.fs){
-      if (this.fs.proj) f = this.fs.proj.map(i=>f[i]);
+      const g = this.fs.proj ? this.fs.proj.map(i=>f[i]) : f;
       let ok = true;
-      for (let i=1;i<f.length;i++){ const z = Math.abs((f[i]-this.fs.mu[i])/this.fs.sd[i]); if (z > 6){ ok = false; break; } }
+      for (let i=1;i<g.length;i++){ const z = Math.abs((g[i]-this.fs.mu[i])/this.fs.sd[i]); if (z > 6){ ok = false; break; } }
       if (ok){
-      let p = this.model.predict(f); p = this.refine.correct(p);
+      let p = this.model.predict(g); p = this.refine.correct(p);
       this.sm = this.sm || TLCore.smoother(this.smAlpha||0.28, 0.008); p = this.sm(p);
       this.cursor ??= (()=>{ const c = el("div"); c.id="cursor"; play.appendChild(c); return c; })();
       const q = px(p, r); this.cursor.style.left = q.x+"px"; this.cursor.style.top = q.y+"px";
@@ -770,7 +770,7 @@ const GHINTS = {
   double_blink: "Two quick blinks, about half a second apart.",
   smile: "A real smile, held for a moment.",
   thumbs_up: "Hand raised INTO the camera frame, palm to the lens, thumb high. The lip bar below does not matter here; watch the hand chip.",
-  wink: "One eye closes, the other stays open. Hold it a beat, then release."
+  wink: "One eye closes, the other stays open. Hold the wink a full second, then release."
 };
 TESTS.gestures = { id:"gestures", name:"Gesture drill", desc:"Six prompted gestures, timed from prompt to detection. Live meters show what the engine sees.", needsCam:true, relaxed:true,
   seq: [["nod","Nod"],["shake","Shake your head"],["double_blink","Double blink"],["smile","Smile"],["thumbs_up","Thumbs up"],["wink","Wink"]],
@@ -1256,7 +1256,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r10 · model race";
+document.querySelector("#labver").textContent = "r11 · const fix";
 addTests();
 </script>
 </body>
