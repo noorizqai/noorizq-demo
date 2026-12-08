@@ -496,6 +496,7 @@ let ACTIVE = null;
 const TESTS = {};
 function select(id){
   if (!TESTS[id]) return;
+  $("#overlay").style.display = "none";
   if (ACTIVE?.stop) ACTIVE.stop();
   ACTIVE = TESTS[id]; ACTIVE.start();
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.id===id));
