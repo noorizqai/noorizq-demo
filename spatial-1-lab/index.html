@@ -96,7 +96,7 @@ h1 span{color:var(--dim);font-weight:450}
   <nav id="tests" aria-label="Tests"></nav>
   <div id="stagewrap"><div id="stage"><div id="play"></div><div id="overlay">
     <h2>The lab, nothing else</h2>
-    <p>Five tests and a benchmark panel on one blank page. Every test measures itself and writes its own verdict. Camera frames are read on this device only. Nothing is uploaded or kept.</p>
+    <p>Six tests and a benchmark panel on one blank page. Every test measures itself and writes its own verdict. Camera frames are read on this device only. Nothing is uploaded or kept.</p>
     <button id="start">Start camera</button>
     <p style="font-size:12px">or run <a href="#" id="selflink" style="color:var(--violet2)">the self-check</a> or the <a href="#" id="benchlink" style="color:var(--violet2)">benchmarks</a>, no camera needed</p>
   </div></div></div>
@@ -815,7 +815,46 @@ TESTS.self = { id:"self", name:"Self-check", desc:"The engine proves itself: the
   }
 };
 
-/* ---------- 6 · Benchmarks (live, in your browser) ---------- */
+
+/* ---------- 6 · Silent speech drill ---------- */
+TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Mouth a phrase with no sound. The lab counts your viseme cycles and timing.", needsCam:true,
+  /* silent speech is a sensor here, never an approver: it suggests, a nod confirms */
+  start(){
+    this.t0 = performance.now(); this.done = false;
+    this.m = []; this.cycles = 0; this.state = "closed"; this.firstAt = null; this.peak = 0;
+    setPlay(""); const w = el("div","prompt");
+    w.appendChild(el("small",null,"silent speech · 8s window · mic is never used"));
+    w.appendChild(el("h2",null,"Mouth \u201cbismillah\u201d"));
+    w.appendChild(el("p",null,"Say it with your lips only, no sound. Repeat it until the window closes. The lab reads the shapes your mouth makes, on-device."));
+    play.appendChild(w); this.w = w;
+    play.appendChild(el("div","note","Silent speech suggests. It never approves. Approval stays with a deliberate nod."));
+  },
+  frame(t, lm, bs){
+    if (this.done) return;
+    const left = 8000 - (t - this.t0);
+    const open = bs ? (bs.jawOpen ?? 0) : 0;
+    this.m.push(open); this.peak = Math.max(this.peak, open);
+    if (!this.firstAt && open > 0.18) this.firstAt = t - this.t0;
+    /* viseme cycle: rise above 0.30, then fall below 0.12 */
+    if (this.state === "closed" && open > 0.30) this.state = "open";
+    else if (this.state === "open" && open < 0.12){ this.state = "closed"; this.cycles++; }
+    const h = this.w.querySelector("h2");
+    h.textContent = `Mouth \u201cbismillah\u201d · ${this.cycles} ${this.cycles===1?"cycle":"cycles"} · ${Math.max(0,Math.ceil(left/1000))}s`;
+    if (left <= 0) this.finish();
+  },
+  finish(){
+    this.done = true;
+    const n = this.m.length;
+    const mean = n ? this.m.reduce((a,b)=>a+b,0)/n : 0;
+    const energy = n ? Math.round(100 * Math.sqrt(this.m.reduce((s,v)=>s+(v-mean)**2,0)/n)) : 0;
+    const pass = this.cycles >= 3 && energy >= 6;
+    log("Silent speech drill", `${this.cycles} viseme cycles in 8s · articulation energy ${energy}/100 · first motion ${this.firstAt ? Math.round(this.firstAt)+" ms" : "—"}`, pass?"pass":"fail",
+        pass?"mouth shapes read live, on-device, with no mic":"fewer than 3 cycles; exaggerate the mouth shapes and try again");
+    centerMsg("Silent speech measured", `${this.cycles} cycles, energy ${energy}/100. In the product this channel suggests intent; a nod is what approves.`);
+  }
+};
+
+/* ---------- 7 · Benchmarks (live, in your browser) ---------- */
 function synthSamples(n=24){
   const out = [];
   for (let i=0;i<n;i++){
