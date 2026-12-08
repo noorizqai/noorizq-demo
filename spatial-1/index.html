@@ -4533,7 +4533,16 @@ const FACE_TEST = {
 /* ?touchless=test opens the app straight into the face-test run */
 if (new URLSearchParams(location.search).get("touchless") === "test") {
   const _enterFT = enterAppV3;
-  enterAppV3 = function () { const r = _enterFT(); setTimeout(() => { setTab("touchless"); FACE_TEST.run(); }, 800); return r; };
+  enterAppV3 = function () { const r = _enterFT(); setTimeout(async () => {
+    setTab("touchless");
+    const rows = await FACE_TEST.run();
+    if (rows && TL.gazeSelfTest) {
+      const st = TL.gazeSelfTest();
+      const out = $("#ftResults");
+      if (out) out.insertAdjacentHTML("beforeend", `<p class="tlp-s"><b>Precise-target gaze, held-out test:</b> zone-level fit ${st.globalErrPx} px, with the v5 refinement ${st.preciseErrPx} px, measured on ${st.heldOut} points the fit never saw (synthetic camera with known truth; 1 px = 1 screen px).</p>`);
+      console.log("GAZE_SELF_TEST", JSON.stringify(st));
+    }
+  }, 800); return r; };
 }
 
 </script>
