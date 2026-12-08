@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r15";</script>
+<script>const LAB_REV="r24";</script>
 <meta name="description" content="Spatial-1 silent-speech lab: one deep test that measures itself, on-device. Lip model, mastery tracking, stillness check. Nothing uploaded."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -1222,9 +1222,27 @@ const SS = (() => {
     }catch(e2){ err=String(e2&&e2.message||e2); ready=false; session=null; return null; }
   }
   function status(){ return ready?"ready":(err?`fallback (${err})`:"loading"); }
+  const MC={cv:null,ctx:null};
+  function mouthCrop(lm,video){
+    try{
+      if(!lm||!video||!video.videoWidth) return null;
+      if(!MC.cv){ MC.cv=document.createElement("canvas"); MC.ctx=MC.cv.getContext("2d",{willReadFrequently:true}); }
+      const cx=((lm[61]?.x??lm[13].x)+(lm[291]?.x??lm[14].x))/2, cy=(lm[13].y+lm[14].y)/2;
+      const vw=video.videoWidth, vh=video.videoHeight;
+      const side=Math.round(Math.min(0.16*vw, 0.22*vh)); if(side<12) return null;
+      const sx=Math.max(0,Math.min(vw-side,Math.round(cx*vw-side/2))), sy=Math.max(0,Math.min(vh-side,Math.round(cy*vh-side/2)));
+      MC.cv.width=48; MC.cv.height=48;
+      MC.ctx.drawImage(video,sx,sy,side,side,0,0,48,48);
+      const d=MC.ctx.getImageData(0,0,48,48).data, g=new Uint8Array(2304);
+      for(let i=0;i<2304;i++) g[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3|0;
+      return btoa(String.fromCharCode.apply(null,g));
+    }catch{ return null; }
+  }
   function ringPush(arr,t,lm,bsObj,mat,video){
     const aspect=(video?.videoWidth&&video?.videoHeight)?video.videoWidth/video.videoHeight:1;
-    arr.push({ t, p:toHeightUnits(lm,aspect), b:blendVec(bsObj), m:rowMajor(mat) });
+    const e={ t, p:toHeightUnits(lm,aspect), b:blendVec(bsObj), m:rowMajor(mat) };
+    const c=mouthCrop(lm,video); if(c) e.c=c;
+    arr.push(e);
     if(arr.length>320) arr.shift();
   }
   return { frameFeatures, sequenceFeatures, resample, resampleTimed, prepare, cosine, prototypeOf, match, infer, ringPush, readyPromise, status, FEAT, FPS, THRESH };
@@ -1301,6 +1319,17 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     w.appendChild(el("p",null,"Teach each shape once (two takes: mouth \u201cmmm\u201d for mm, \u201cooh\u201d for oo). New words are then read as a sequence of your shapes."));
     const tbtn=el("button","chip primary","Test me"); tbtn.onclick=()=>this.beginTest(); w.appendChild(tbtn);
     const strbtn=el("button","chip primary","Stream me"); strbtn.onclick=()=>this.beginStream(); w.appendChild(strbtn);
+    const cbtn=el("button","chip","Cloud"); w.appendChild(cbtn);
+    const cRow=el("div","chips"); cRow.style.display="none";
+    const cin=el("input"); cin.type="text"; cin.placeholder="paste the GPU server URL"; cin.value=cloudURL()||"";
+    const csave=el("button","chip primary","Save");
+    const cping=el("button","chip","Test");
+    const cstat=el("small",null, cloudURL()?"cloud: on · paste the notebook URL, then Test":"cloud: off · paste the notebook URL, then Test");
+    csave.onclick=()=>{ const v=cin.value.trim(); if(!v) return; try{ localStorage.setItem(SP_CKEY, /^https?:\/\//.test(v)?v:"https://"+v); }catch{} cstat.textContent="cloud: saved · now Test"; };
+    cping.onclick=async()=>{ const u=cloudURL(); if(!u){ cstat.textContent="cloud: off"; return; } cstat.textContent="cloud: testing…"; try{ const r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ping:true})}); const j=await r.json(); cstat.textContent=(j&&j.pong)?("cloud: live · "+(j.model||"model")+(j.ready===false?" · warming":"")):"cloud: no reply"; }catch{ cstat.textContent="cloud: unreachable"; } };
+    cbtn.onclick=()=>{ cRow.style.display=(cRow.style.display==="none")?"":"none"; };
+    cRow.appendChild(cin); cRow.appendChild(csave); cRow.appendChild(cping); cRow.appendChild(cstat);
+    w.appendChild(cRow);
     const sbtn=el("button","chip","Stillness check"); sbtn.onclick=()=>this.beginSilence(); w.appendChild(sbtn);
     const tries=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.tries||0),0), hits=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.hits||0),0);
     const learned=SP_VOCAB.filter(x=>this.vocab[x]?.templates?.length).length;
@@ -1604,12 +1633,17 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     try{
       const win=this.ring.slice(-60);
       const cap=SS.prepare(win); if(!cap) return null;
-      const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),4000);
-      const res=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({frames:cap.frames,feat:Array.from(cap.data)}),signal:ctl.signal});
+      const dt=[]; for(let i=1;i<win.length;i++) dt.push(win[i].t-win[i-1].t); dt.sort((a,b)=>a-b);
+      const fps=dt.length?Math.max(8,Math.min(40,Math.round(1000/Math.max(1,dt[Math.floor(dt.length/2)])))):25;
+      const body={frames:cap.frames,feat:Array.from(cap.data),fps,
+        crops:win.filter(f=>f.c).map(f=>({t:Math.round(f.t),w:48,h:48,d:f.c}))};
+      const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),6000);
+      const res=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});
       clearTimeout(to);
       if(!res.ok) return null;
       const j=await res.json();
-      return j&&j.word?{word:j.word,similarity:j.similarity||0}:null;
+      if(j&&j.pong) return null;
+      return j&&j.word?{word:j.word,similarity:j.similarity||0,transcript:j.transcript||null}:null;
     }catch{ return null; }
   },
   lmLearn(word){
@@ -1921,7 +1955,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r23 · streaming";
+document.querySelector("#labver").textContent = "r24 · cloud slot";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
