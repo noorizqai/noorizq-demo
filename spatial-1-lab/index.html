@@ -1263,7 +1263,8 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     const tries=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.tries||0),0), hits=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.hits||0),0);
     const learned=SP_VOCAB.filter(x=>this.vocab[x]?.templates?.length).length;
     const acc=tries?Math.round(100*hits/tries):null, hist=spHist();
-    w.appendChild(el("p",null,`progress: ${learned}/${SP_VOCAB.length} taught · ${tries} test attempt${tries===1?"":"s"} · ${acc==null?"no tests yet":acc+"% read right"} · last rounds ${hist.slice(-8).map(r=>r.ok+"/"+r.n).join("  ")||"—"} · trend ${spTrend(hist)}`));
+    const askedC=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.asked||0),0), overC=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.overruled||0),0);
+    w.appendChild(el("p",null,`progress: ${learned}/${SP_VOCAB.length} taught · ${tries} test attempt${tries===1?"":"s"} · ${acc==null?"no tests yet":acc+"% read right"} · last rounds ${hist.slice(-8).map(r=>r.ok+"/"+r.n).join("  ")||"—"} · trend ${spTrend(hist)}${askedC?` · autocorrect asked ${askedC}\u00d7, you overruled ${overC}`:""}`));
     const confs=SP_VOCAB.flatMap(x=>Object.entries(this.vocab[x]?.conf||{}).map(([h,c])=>({from:x,to:h,c}))).sort((a,b)=>b.c-a.c).slice(0,2);
     if(confs.length) w.appendChild(el("p",null,`sharpen next: ${confs.map(c=>`\u201c${c.from}\u201d heard as \u201c${c.to}\u201d \u00d7${c.c}`).join(" · ")}`));
     play.appendChild(w); this.w=w;
@@ -1343,7 +1344,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
   frame(t,lm,bs){
     if(this.lipCv) this.drawLip(lm);
     if(bs && this.lipAvCv) this.drawAvatar(bs);
-    if(!bs || this.phase==="menu" || this.phase==="between" || this.phase==="saving") return;
+    if(!bs || this.phase==="menu" || this.phase==="between" || this.phase==="saving" || this.phase==="ask") return;
     if(lm) SS.ringPush(this.ring, t, lm, bs, MP.mat, MP.video);
     const v=TLCore.lipVec(bs);
     const e=this.restV ? v.reduce((s2,x,i)=>s2+Math.abs(x-this.restV[i]),0) : 0;
@@ -1418,13 +1419,34 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
   async judge(t, seq){
     const md=this.target.includes(" ")?2800:1900;
     let emb=null; try { emb=await this.embFor(t,md); } catch {}
-    let word=null, sim=null, d=null, via=null;
     const res=emb?SS.match(emb,this.vocab):null;
-    if(res&&res.sure&&res.best){ word=res.best.label; via="lip model"; sim=res.best.similarity; }
-    if(!word){
-      const m=spBest(seq,this.vocab);
-      if(m){ word=m.word; via="shape match"; d=m.d; }
+    const taught=(res&&res.ranked?res.ranked:[]).filter(r=>r.similarity>=SS.THRESH.protoMinSimilarity);
+    if(taught.length){
+      const margin=taught.length>1?taught[0].similarity-taught[1].similarity:1;
+      if(margin>=0.04||taught.length<2){
+        this.finishJudge(taught[0].label,"lip model",taught[0].similarity,null,emb,seq);
+        return;
+      }
+      /* autocorrect: the two leaders are too close to guess — ask, never guess wrong */
+      this.phase="ask"; this.askA=taught[0].label; this.askB=taught[1].label;
+      this.askEmb=emb; this.askSeq=seq;
+      const h=this.w.querySelector("h2"); h.style.color="";
+      h.textContent=`Autocorrect · “${this.askA}” or “${this.askB}”?`;
+      this.w.querySelector("p").textContent="The lip model is torn between two words. Pick the one you mouthed: your answer tunes it.";
+      const row=el("div","chips"); this.askRow=row;
+      const mk=(label)=>{ const b=el("button","chip primary",label); b.onclick=()=>this.resolveAsk(label); return b; };
+      row.appendChild(mk(this.askA)); row.appendChild(mk(this.askB));
+      const nb=el("button","chip","neither"); nb.onclick=()=>this.resolveAsk(null); row.appendChild(nb);
+      this.w.appendChild(row);
+      this.askTimer=setTimeout(()=>{ if(this.phase==="ask") this.resolveAsk(null); },10000);
+      return;
     }
+    let word=null, via=null, d=null;
+    const m=spBest(seq,this.vocab);
+    if(m){ word=m.word; via="shape match"; d=m.d; }
+    this.finishJudge(word,via,null,d,emb,seq);
+  },
+  finishJudge(word,via,sim,d,emb,seq){
     const ok=word===this.target;
     const st=this.vocab[this.target]; st.tries++; if(ok) st.hits++;
     if(word && !ok){ st.conf=st.conf||{}; st.conf[word]=(st.conf[word]||0)+1; }
@@ -1433,12 +1455,22 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     spSave(this.vocab); this.refreshChips();
     this.roundLog.push({ word:this.target, heard:word, ok, via, sim, d });
     const h=this.w&&this.w.querySelector?this.w.querySelector("h2"):null;
-    if(h){
+    if(h && this.phase!=="ask"){
       h.textContent = ok ? `✓ heard “${word}”` : (word ? `heard “${word}”` : "nothing matched");
       h.style.color = ok ? "var(--ok)" : "var(--bad)";
     }
     if(word) log("Silent speech test", `${ok?"✓":"✗"} mouthed “${this.target}” · heard ${word}${via==="lip model"&&sim!=null?` · lip model ${sim.toFixed(2)}`:" · shape match"}`, ok?"pass":"fail", SS.session?"the lip model reads your lip motion; every test refines it on this device":"lip model not loaded — shape matching used this round");
     this.judging=false;
+  },
+  resolveAsk(picked){
+    if(this.phase!=="ask") return;
+    clearTimeout(this.askTimer);
+    const st=this.vocab[this.target]; st.asked=(st.asked||0)+1;
+    if(picked && picked!==this.askA) st.overruled=(st.overruled||0)+1;
+    this.phase="test";
+    this.finishJudge(picked,"lip model · asked",null,null,this.askEmb,this.askSeq);
+    if(!picked){ const h=this.w.querySelector("h2"); if(h){ h.textContent="noted — neither matched"; h.style.color="var(--bad)"; } }
+    this.phase="between"; setTimeout(()=>this.nextRound(), 700);
   },
   finishRound(){
     const ok=this.roundLog.filter(r=>r.ok).length;
@@ -1732,7 +1764,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r17 · lip avatar";
+document.querySelector("#labver").textContent = "r18 · autocorrect";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
