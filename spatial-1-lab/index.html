@@ -96,7 +96,7 @@ h1 span{color:var(--dim);font-weight:450}
   <nav id="tests" aria-label="Tests"></nav>
   <div id="stagewrap"><div id="stage"><div id="play"></div><div id="overlay">
     <h2>The lab, nothing else</h2>
-    <p>Six tests and a benchmark panel on one blank page. Every test measures itself and writes its own verdict. Camera frames are read on this device only. Nothing is uploaded or kept.</p>
+    <p>Seven tests and a benchmark panel on one blank page. Every test measures itself and writes its own verdict. Camera frames are read on this device only. Nothing is uploaded or kept.</p>
     <button id="start">Start camera</button>
     <p style="font-size:12px">or run <a href="#" id="selflink" style="color:var(--violet2)">the self-check</a> or the <a href="#" id="benchlink" style="color:var(--violet2)">benchmarks</a>, no camera needed</p>
   </div></div></div>
@@ -900,7 +900,166 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Mouth a phrase w
   stop(){ this.mtr?.el.remove(); }
 };
 
-/* ---------- 7 · Benchmarks (live, in your browser) ---------- */
+/* ---------- 7 · The process ---------- */
+TESTS.process = { id:"process", name:"The process", desc:"The full spatial setup in one flow: stillness, gaze, a nod, silent speech, then a live approval. Ends with your profile.", needsCam:true,
+  start(){
+    this.stage = "still"; this.profile = {};
+    this.mtr = meters([{id:"a",label:"stage"}]); play.appendChild(this.mtr.el);
+    this.beginStill();
+  },
+  say(h,p){
+    setPlay(""); const w = el("div","prompt");
+    w.appendChild(el("h2",null,h)); if(p) w.appendChild(el("p",null,p));
+    play.appendChild(w); this.w = w; return w;
+  },
+  beginStill(){
+    this.stage="still"; this.t0=performance.now(); this.frames=0; this.seen=0;
+    this.mtr.bars.a.style.width="10%";
+    this.say("Sit still…","Reading your presence for two seconds. Then the flow runs itself.");
+  },
+  beginGaze(){
+    this.stage="gaze"; this.gi=0;
+    this.points=[{x:.5,y:.5},{x:.12,y:.15},{x:.88,y:.15},{x:.12,y:.85},{x:.88,y:.85}];
+    this.cal=[]; this.collecting=false; this.pt0=0;
+    this.mtr.bars.a.style.width="35%";
+    setPlay("");
+    this.dot=el("div","tgt"); play.appendChild(this.dot);
+    this.note=el("div","note","Follow the dot with your eyes. Glasses are fine; if reflections fight you, tilt the screen a little."); play.appendChild(this.note);
+    this.nextPoint();
+  },
+  nextPoint(){
+    if (this.gi >= this.points.length) return this.fitGaze();
+    const p=this.points[this.gi], r=stageRect(), q=px(p,r);
+    this.dot.style.left=q.x+"px"; this.dot.style.top=q.y+"px";
+    this.pt0=performance.now(); this.collecting=false;
+  },
+  fitGaze(){
+    this.dot.remove(); this.note.remove();
+    const model = TLCore.fitGaze(this.cal, 0.01);
+    if (!model){ this.profile.gazeFitPx=null; log("The process · gaze","calibration did not gather enough samples","fail","run the process again and hold still on each dot"); return this.beginNod(); }
+    this.gmodel=model; this.grefine=TLCore.refineGaze(this.cal, model.predict);
+    const fitPx=Math.round((this.grefine.err ?? model.err)*Math.max(stageRect().width, stageRect().height));
+    this.profile.gazeFitPx=fitPx;
+    log("The process · gaze", `fit error ${fitPx} px across 5 points`, fitPx<90?"pass":"fail", "your personal gaze model, kept on this device");
+    this.beginNod();
+  },
+  beginNod(){
+    this.stage="nod"; this.nodT0=performance.now();
+    this.mtr.bars.a.style.width="55%";
+    this.say("Nod once","A deliberate nod. The engine is watching for it.");
+  },
+  beginSpeech(){
+    this.stage="speech"; this.sT0=performance.now(); this.phase="baseline";
+    this.base=[]; this.sp=[]; this.cycles=0; this.state="closed"; this.firstAt=null;
+    this.mtr.bars.a.style.width="75%";
+    this.say("Sit still…","Two seconds to read your resting mouth. Then mouth \u201cbismillah\u201d once, lips only, no sound.");
+  },
+  beginDemo(){
+    this.stage="demo";
+    this.mtr.bars.a.style.width="92%";
+    if (!this.gmodel) return this.finish();
+    this.cardP={x:.5,y:.42}; this.dwellAt=0; this.nodArmed=false; this.demoT0=performance.now();
+    this.sm=TLCore.smoother(0.28, 0.008);
+    setPlay("");
+    this.card=el("div","cell"); this.card.style.cssText="position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:320px;padding:18px;text-align:center";
+    this.card.innerHTML='<small>suggested · low risk</small><b style="font-size:18px;font-family:inherit">Send the Ramadan box email?</b><div style="color:var(--dim);font-size:12.5px;margin-top:6px">Look at the card, then nod to approve.</div>';
+    play.appendChild(this.card);
+    this.cursor=el("div"); this.cursor.id="cursor"; play.appendChild(this.cursor);
+    this.note2=el("div","note","Gaze focuses. A nod approves. Nothing happens without you."); play.appendChild(this.note2);
+  },
+  finish(){
+    this.stage="done";
+    this.cursor?.remove(); this.card?.remove(); this.note2?.remove();
+    const p=this.profile;
+    const saved={...p, at:new Date().toISOString()};
+    try{ localStorage.setItem("nz_spatial_profile", JSON.stringify(saved)); }catch{}
+    const pass = (p.gazeFitPx??999)<90 && p.nodMs!=null && (p.speechCycles??0)>=1;
+    log("The process · profile", `gaze ${p.gazeFitPx??"—"} px · nod ${p.nodMs!=null?Math.round(p.nodMs)+" ms":"missed"} · speech ${p.speechCycles??0} cycle(s) · approval ${p.approved?"demonstrated":"not shown"}`, pass?"pass":"fail", "saved on this device as nz_spatial_profile; nothing left it");
+    centerMsg("Profile saved", `gaze ${p.gazeFitPx??"—"} px · nod ${p.nodMs!=null?Math.round(p.nodMs)+" ms":"missed"} · speech ${p.speechCycles??0} cycle(s)${p.approved?" · gaze + nod approval demonstrated":""}. This is the setup a stranger would run once; after it, Spatial-1 knows their eyes, their nod and their silent speech.`);
+  },
+  frame(t, lm, bs, hand){
+    if (this.stage==="still"){
+      this.frames++; if(lm) this.seen++;
+      if (t-this.t0 >= 2000){
+        this.profile.facePct=Math.round(100*this.seen/Math.max(1,this.frames));
+        log("The process · presence", `${this.profile.facePct}% of frames with a face`, this.profile.facePct>=80?"pass":"fail", "the gate that decides anything runs at all");
+        this.beginGaze();
+      }
+      return;
+    }
+    if (this.stage==="gaze"){
+      if(!lm||!bs) return;
+      const f=TLCore.gazeFeatures(lm,bs); if(!f) return;
+      if(!this.collecting && t-this.pt0>700) this.collecting=true;
+      if(this.collecting && t-this.pt0<1900){
+        this.cal.push({f, x:this.points[this.gi].x, y:this.points[this.gi].y});
+        const done=Math.min(1,(t-this.pt0-700)/1200);
+        this.dot.querySelector(".lab")?.remove();
+        this.dot.appendChild(el("span","lab",`${Math.round(done*100)}%`));
+      }
+      if(t-this.pt0>=1900){ this.gi++; this.nextPoint(); }
+      return;
+    }
+    if (this.stage==="nod"){
+      for (const e of eventsFor(t,lm,bs,hand)){
+        if (e==="nod"){ this.profile.nodMs=t-this.nodT0; log("The process · nod", `detected in ${Math.round(this.profile.nodMs)} ms`, "pass", "one deliberate nod, the medium-risk approval"); return this.beginSpeech(); }
+      }
+      if (t-this.nodT0>10000){ this.profile.nodMs=null; log("The process · nod","no nod within 10s","fail","bigger, slower nods read best"); return this.beginSpeech(); }
+      return;
+    }
+    if (this.stage==="speech"){
+      const a=TESTS.speech.art(bs); if(a==null) return;
+      if (this.phase==="baseline"){
+        this.base.push(a);
+        if (t-this.sT0>=2000){
+          const sorted=[...this.base].sort((x,y)=>x-y);
+          this.b=sorted[Math.floor(sorted.length/2)];
+          const mean=this.base.reduce((x,v)=>x+v,0)/this.base.length;
+          const sd=Math.sqrt(this.base.reduce((x,v)=>x+(v-mean)**2,0)/this.base.length);
+          this.hi=this.b+Math.max(0.07, sd*3+0.02); this.lo=this.b+Math.max(0.025, sd*1.5);
+          this.phase="speak"; this.sT0=t;
+          this.w.querySelector("h2").textContent="Mouth \u201cbismillah\u201d";
+        }
+        return;
+      }
+      const left=8000-(t-this.sT0);
+      this.sp.push(a);
+      if(!this.firstAt && a>this.lo) this.firstAt=t-this.sT0;
+      if(this.state==="closed" && a>this.hi) this.state="open";
+      else if(this.state==="open" && a<this.lo){ this.state="closed"; this.cycles++; }
+      this.w.querySelector("h2").textContent=`Mouth \u201cbismillah\u201d · ${this.cycles} cycle(s) · ${Math.max(0,Math.ceil(left/1000))}s`;
+      if (left<=0){
+        this.profile.speechCycles=this.cycles;
+        log("The process · silent speech", `${this.cycles} viseme cycle(s) in 8s`, this.cycles>=1?"pass":"fail", "suggests intent; never approves");
+        return this.beginDemo();
+      }
+      return;
+    }
+    if (this.stage==="demo"){
+      const f=lm&&bs?TLCore.gazeFeatures(lm,bs):null; if(!f) return;
+      let p=this.gmodel.predict(f); p=this.grefine.correct(p); p=this.sm(p);
+      const r=stageRect(), q=px(p,r);
+      this.cursor.style.left=q.x+"px"; this.cursor.style.top=q.y+"px";
+      const cp=px(this.cardP,r), d=Math.hypot(q.x-cp.x, q.y-cp.y);
+      if (d<120){
+        if(!this.dwellAt) this.dwellAt=t;
+        const prog=Math.min(1,(t-this.dwellAt)/800);
+        this.card.style.boxShadow=`0 0 0 ${Math.round(prog*3)}px var(--violet)`;
+        if(prog>=1 && !this.nodArmed){ this.nodArmed=true; this.card.querySelector("div").textContent="Focused. Now nod to approve."; }
+      } else this.dwellAt=0;
+      if (this.nodArmed){
+        for (const e of eventsFor(t,lm,bs,hand)){
+          if (e==="nod"){ this.profile.approved=true; return this.finish(); }
+        }
+      }
+      if (t-this.demoT0>20000) this.finish();
+      return;
+    }
+  },
+  stop(){ this.dot?.remove(); this.note?.remove(); this.cursor?.remove(); this.card?.remove(); this.note2?.remove(); this.mtr?.el.remove(); }
+};
+
+/* ---------- 8 · Benchmarks (live, in your browser) ---------- */
 function synthSamples(n=24){
   const out = [];
   for (let i=0;i<n;i++){
