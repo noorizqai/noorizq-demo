@@ -937,7 +937,8 @@ TESTS.face = { id:"face", name:"Face check", desc:"Live on your camera: face, la
     } else { this.c.face.textContent = "no"; this.c.pts.textContent = "—"; }
     this.c.iris.textContent = lm ? `${this.iris}/${this.seen}` : "—";
     if (STATUS.light != null){ this.lights.push(STATUS.light); this.c.light.textContent = String(Math.round(STATUS.light)); }
-    if (t - this.t0 >= 10000 && !this.done){
+    const clean = this.frames > 30 && this.seen === this.frames && this.iris === this.seen && this.lights.length && this.lights[this.lights.length-1] >= 40;
+    if ((t - this.t0 >= 4000 || (t - this.t0 >= 2500 && clean)) && !this.done){
       this.done = true;
       const pct = Math.round(100*this.seen/Math.max(1,this.frames));
       const ml = this.lights.length ? Math.round(this.lights.reduce((a,b)=>a+b,0)/this.lights.length) : null;
@@ -948,7 +949,7 @@ TESTS.face = { id:"face", name:"Face check", desc:"Live on your camera: face, la
       if (pass){
         const note = play.querySelector(".note");
         if (note) note.textContent = "Your face reads live, on-device. Opening your silent speech drill…";
-        setTimeout(() => { if (ACTIVE === TESTS.face) select("speech"); }, 1800);
+        setTimeout(() => { if (ACTIVE === TESTS.face) select("speech"); }, 800);
       } else {
         const note = play.querySelector(".note");
         if (note) note.textContent = "Frame rate or light too low — but nothing is blocking you. Open the drill anyway:";
@@ -1774,7 +1775,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r19 · quick gate";
+document.querySelector("#labver").textContent = "r20 · fast gate";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
