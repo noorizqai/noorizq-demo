@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r5";</script>
+<script>const LAB_REV="r6";</script>
 <meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -601,7 +601,7 @@ addEventListener("keydown", (e)=>{
 /* ---------- 1 · Gaze drill ---------- */
 TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built for glasses, then eight targets measure your aim.", needsCam:true,
   start(){
-    this.cal = []; this.model = null; this.refine = null; this.buf = []; this.tries = 0;
+    this.cal = []; this.model = null; this.refine = null; this.buf = []; this.tries = 0; this.fs = null; this.sm = null; this.smAlpha = null;
     this.phase = "cal"; this.i = 0;
     this.points = [{x:.5,y:.5},{x:.08,y:.12},{x:.5,y:.08},{x:.92,y:.12},{x:.08,y:.5},{x:.92,y:.5},{x:.08,y:.88},{x:.5,y:.92},{x:.92,y:.88}];
     this.t0 = 0; this.samples = []; this.errs = []; this.targets = []; this.ti = -1; this.dwellAt = 0; this.minErr = 1e9; this.cursor = null;
@@ -639,9 +639,13 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built 
     if (!this.model) return;
     const f = lm && bs ? TLCore.gazeFeatures(lm, bs) : null;
     const r = stageRect();
-    if (f){
+    if (f && this.fs){
+      if (this.fs.robust) f = f.map((v,i)=> (i>=1 && i<=4) ? 0 : v);
+      let ok = true;
+      for (let i=1;i<f.length;i++){ const z = Math.abs((f[i]-this.fs.mu[i])/this.fs.sd[i]); if (z > 6){ ok = false; break; } }
+      if (ok){
       let p = this.model.predict(f); p = this.refine.correct(p);
-      this.sm = this.sm || TLCore.smoother(0.28, 0.008); p = this.sm(p);
+      this.sm = this.sm || TLCore.smoother(this.smAlpha||0.28, 0.008); p = this.sm(p);
       this.cursor ??= (()=>{ const c = el("div"); c.id="cursor"; play.appendChild(c); return c; })();
       const q = px(p, r); this.cursor.style.left = q.x+"px"; this.cursor.style.top = q.y+"px";
       const tg = this.targets[this.ti];
@@ -660,6 +664,7 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built 
           }
         } else { this.dwellAt = 0; }
       }
+      }
     }
     if (this.ti === -1 && this.phase === "test") this.nextTarget();
   },
@@ -674,18 +679,35 @@ TESTS.gaze = { id:"gaze", name:"Gaze drill", desc:"Nine-point calibration built 
     this.targets.push({ p, el:t }); this.ti = this.targets.length-1; this.dwellAt = 0; this.minErr = 1e9;
   },
   fit(){
-    const model = TLCore.fitGaze(this.cal, 0.01);
+    /* glasses-proof: lens reflections poison the iris signal, so two models race —
+       one uses the iris, one drops it (dims 1..4) for eye corners + head pose —
+       and the steadier one on held-out calibration points wins. */
+    const robs = (q) => ({ f: q.f.map((v,i)=> (i>=1 && i<=4) ? 0 : v), x: q.x, y: q.y });
+    const allF = this.cal, allR = this.cal.map(robs);
+    const held = (q,i) => (Math.floor(i/2) % 3 === 1);
+    const trF = allF.filter((q,i)=>!held(q,i)), heF = allF.filter((q,i)=>held(q,i));
+    const trR = allR.filter((q,i)=>!held(q,i)), heR = allR.filter((q,i)=>held(q,i));
+    const val = (m,set) => m && set.length ? Math.sqrt(set.reduce((a,q)=>{ const w=m.predict(q.f); return a+(w.x-q.x)**2+(w.y-q.y)**2; },0)/set.length) : 9;
+    const eF = val(TLCore.fitGaze(trF, 0.01), heF), eR = val(TLCore.fitGaze(trR, 0.01), heR);
+    const useR = eR <= eF;
+    let model = TLCore.fitGaze(useR ? allR : allF, 0.01) || TLCore.fitGaze(useR ? allF : allR, 0.01);
     if (!model){
       log("Gaze calibration", "not enough clean samples", "fail", "hold still on each dot; the drill collects them itself");
       centerMsg("Calibration needs more samples","Look at the dot a little longer, then run the drill again.");
       this.phase = "done"; return;
     }
-    this.model = model; this.refine = TLCore.refineGaze(this.cal, model.predict);
-    window.__labGaze = { model, refine: this.refine };
-    const fitErr = this.refine.err ?? this.model.err;
-    const fitPx = Math.round(fitErr * Math.max(stageRect().width, stageRect().height));
-    log("Gaze calibration", `fit error ${fitPx} px from ${this.cal.length} samples`, fitErr>0.08?"fail":"pass",
-        fitErr>0.08?"noisy fit: glasses reflections or head drift. Run the drill once more, holding still on each dot.":"personal gaze model built on this device");
+    const fs = useR ? allR : allF;
+    const mu = fs[0].f.map((_,i)=>fs.reduce((a,q)=>a+q.f[i],0)/fs.length);
+    const sd = mu.map((m,i)=>Math.max(1e-4, Math.sqrt(fs.reduce((a,q)=>a+(q.f[i]-m)**2,0)/fs.length)));
+    this.fs = { mu, sd, robust: useR };
+    this.model = model; this.refine = TLCore.refineGaze(fs, model.predict);
+    window.__labGaze = { model, refine: this.refine, robust: useR };
+    const vPx = (e) => Math.round(e * Math.max(stageRect().width, stageRect().height));
+    const chosen = useR ? eR : eF, other = useR ? eF : eR;
+    const rough = chosen > 0.15;
+    if (rough) this.smAlpha = 0.18;
+    log("Gaze calibration", `${useR?"corner+head":"iris"} model · held-out ${vPx(chosen)} px vs ${vPx(other)} px · ${this.cal.length} samples`, rough?"fail":"pass",
+        rough?"both models struggled behind the lenses: run the drill once more in even light, holding still on each dot":`${useR?"iris signal dropped: steadier behind glasses":"iris model is your steadier fit"} · cursor ignores outlier frames`);
     this.phase = "test";
     this.msg.remove(); this.dot.remove();
     const w = centerMsg("Calibrated","Eight targets coming up. Look at each one until it pops.");
@@ -1179,7 +1201,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r5 · lip-template speech";
+document.querySelector("#labver").textContent = "r6 · glasses-proof gaze";
 addTests();
 </script>
 </body>
