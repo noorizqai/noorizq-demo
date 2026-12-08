@@ -1280,16 +1280,15 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     if(confs.length) w.appendChild(el("p",null,`sharpen next: ${confs.map(c=>`\u201c${c.from}\u201d heard as \u201c${c.to}\u201d \u00d7${c.c}`).join(" · ")}`));
     play.appendChild(w); this.w=w;
     this.mtr=meters([{id:"a",label:"lips"}]); play.appendChild(this.mtr.el);
-    const avWrap=el("div");
-    const av=document.createElement("canvas"); av.width=420; av.height=220;
-    av.style.cssText="width:100%;max-width:420px;border:1px solid var(--line);border-radius:14px;display:block;background:#0b1020;margin-top:10px";
-    avWrap.appendChild(el("small",null,"lip avatar · your mouth, drawn live from the 52 expression points"));
-    avWrap.appendChild(av); play.appendChild(avWrap); this.avWrap=avWrap; this.lipAvCv=av;
-    const lipWrap=el("div");
-    const cv=document.createElement("canvas"); cv.width=320; cv.height=240;
-    cv.style.cssText="width:100%;max-width:420px;border:1px solid var(--line);border-radius:14px;display:block;background:#0b1020;margin-top:10px";
-    lipWrap.appendChild(el("small",null,"lip tracker · live contours, mirrored like your camera"));
-    lipWrap.appendChild(cv); play.appendChild(lipWrap); this.lipWrap=lipWrap; this.lipCv=cv;
+    /* camera never shown: it reads lips only; the AI avatar lives in the corner, in every phase */
+    this.avCard?.remove();
+    const avCard=el("div"); avCard.style.cssText="position:absolute;right:14px;bottom:44px;z-index:3;background:rgba(15,11,26,.88);border:1px solid var(--line);border-radius:12px;padding:8px";
+    const av=document.createElement("canvas"); av.width=200; av.height=100;
+    av.style.cssText="width:200px;height:100px;display:block;background:#0b1020;border-radius:8px";
+    avCard.appendChild(av);
+    const avl=el("small",null,"lip avatar · camera reads lips only, video never shown"); avl.style.cssText="display:block;font:10px var(--mono);color:var(--dim);margin-top:4px";
+    avCard.appendChild(avl);
+    stage.appendChild(avCard); this.avCard=avCard; this.lipAvCv=av;
     play.appendChild(el("div","note","Silent speech suggests. It never approves. Approval stays with a deliberate nod. Your takes live on this device only."));
     this.refreshChips();
   },
@@ -1353,7 +1352,6 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     return await SS.infer(cap);
   },
   frame(t,lm,bs){
-    if(this.lipCv) this.drawLip(lm);
     if(bs && this.lipAvCv) this.drawAvatar(bs);
     if(!bs || this.phase==="menu" || this.phase==="between" || this.phase==="saving" || this.phase==="ask") return;
     if(lm) SS.ringPush(this.ring, t, lm, bs, MP.mat, MP.video);
@@ -1541,23 +1539,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     ctx.fillStyle="rgba(207,195,236,.55)";
     for(const sx of [-1,1]){ ctx.beginPath(); ctx.arc(cx+sx*hw, cy, 2.2, 0, 7); ctx.fill(); }
   },
-  drawLip(lm){
-    const cv=this.lipCv; if(!cv) return;
-    const ctx=this.lipCtx||(this.lipCtx=cv.getContext("2d"));
-    const W=cv.width, H=cv.height;
-    ctx.fillStyle="#0b1020"; ctx.fillRect(0,0,W,H);
-    if(MP.video&&MP.video.readyState>=2){ try{ ctx.save(); ctx.translate(W,0); ctx.scale(-1,1); ctx.drawImage(MP.video,0,0,W,H); ctx.restore(); }catch{} }
-    if(lm){
-      const px=(p2)=>(1-p2.x)*W, py=(p2)=>p2.y*H;
-      const line=(idxs)=>{ ctx.beginPath(); idxs.forEach((i,k)=>{ const p2=lm[i]; if(!p2) return; if(k===0) ctx.moveTo(px(p2),py(p2)); else ctx.lineTo(px(p2),py(p2)); }); ctx.closePath(); ctx.stroke(); };
-      ctx.lineWidth=2;
-      ctx.strokeStyle=this.hot?"#39d98a":"rgba(122,162,247,.95)";
-      ctx.shadowColor=this.hot?"rgba(57,217,138,.65)":"rgba(0,0,0,0)"; ctx.shadowBlur=this.hot?8:0;
-      line(SP_OUTER); line(SP_INNER);
-      ctx.shadowBlur=0;
-    }
-  },
-  stop(){ this.mtr?.el.remove(); this.lipWrap?.remove(); this.avWrap?.remove(); this.lipCv=null; this.lipAvCv=null; }
+  stop(){ this.mtr?.el.remove(); this.avCard?.remove(); this.lipCv=null; this.lipAvCv=null; }
 };
 
 /* ---------- 7 · The process ---------- */
@@ -1775,7 +1757,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r20 · fast gate";
+document.querySelector("#labver").textContent = "r21 · clean stage";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
