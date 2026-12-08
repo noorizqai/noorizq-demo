@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
 <script>const LAB_REV="r15";</script>
-<meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
+<meta name="description" content="Spatial-1 silent-speech lab: one deep test that measures itself, on-device. Lip model, mastery tracking, stillness check. Nothing uploaded."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0}
@@ -54,7 +54,7 @@ h1 span{color:var(--dim);font-weight:450}
 #copy{font:inherit;font-size:13px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
 #copy:hover{color:var(--ink);border-color:var(--violet)}
 /* stage widgets */
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.chip{font:inherit;background:#241b3a;color:#cfc3ec;border:1px solid #3c2f5e;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:13px}.chip:hover{border-color:#7a5cff}.chip.on{background:#2c2148;color:#fff;border-color:#7a5cff}.chip.primary{background:#7a5cff;color:#fff;border-color:#7a5cff;font-weight:600;padding:10px 22px}.tgt{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.chip{font:inherit;background:#241b3a;color:#cfc3ec;border:1px solid #3c2f5e;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:13px}.chip:hover{border-color:#7a5cff}.chip.on{background:#2c2148;color:#fff;border-color:#7a5cff}.chip.gold{border-color:#d9b239;color:#f2d98a}.chip.primary{background:#7a5cff;color:#fff;border-color:#7a5cff;font-weight:600;padding:10px 22px}.tgt{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center}
 .tgt .ring{position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--gold)}
 .tgt .lab{font-size:12px}
 .tgt.hit{border-color:var(--ok)}
@@ -97,10 +97,10 @@ h1 span{color:var(--dim);font-weight:450}
 <div id="main">
   <nav id="tests" aria-label="Tests"></nav>
   <div id="stagewrap"><div id="stage"><div id="play"></div><div id="overlay">
-    <h2>The lab, nothing else</h2>
-    <p>Seven tests and a benchmark panel on one blank page. Every test measures itself and writes its own verdict. Camera frames are read on this device only. Nothing is uploaded or kept.</p>
+    <h2>Silent speech, deep</h2>
+    <p>One deep test: silent speech. Teach words and phrases, run test rounds, prove stillness, watch accuracy compound. Camera frames are read on this device only. Nothing is uploaded or kept.</p>
     <button id="start">Start camera</button>
-    <p style="font-size:12px">or run <a href="#" id="selflink" style="color:var(--violet2)">the self-check</a> or the <a href="#" id="benchlink" style="color:var(--violet2)">benchmarks</a>, no camera needed</p>
+    <p style="font-size:12px">or run <a href="#" id="selflink" style="color:var(--violet2)">the self-check</a>, no camera needed</p>
   </div></div></div>
   <aside id="rail"><div class="rh">Verdicts, as measured</div><div id="log"></div><button id="copy">Copy results</button></aside>
 </div>
@@ -451,7 +451,7 @@ if (typeof globalThis !== "undefined") globalThis.TLCore = TLCore;
 </script>
 <script>
 "use strict";
-/* Spatial-1 lab · one blank page, five measuring tests + benchmarks. Engine: TLCore, the same core the product runs. */
+/* Spatial-1 lab · one deep test: silent speech. Engine: TLCore, the same core the product runs. */
 const $ = (s) => document.querySelector(s);
 const stage = document.querySelector("#stage"), play = document.querySelector("#play");
 const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
@@ -648,7 +648,7 @@ function select(id){
 function addTests(){
   const nav = document.querySelector("#tests");
   let n = 0;
-  for (const t of Object.values(TESTS)){
+  for (const t of Object.values(TESTS).filter(t=>t.id==="speech")){
     n++;
     const b = el("button","tcard");
     b.dataset.id = t.id;
@@ -662,7 +662,7 @@ function addTests(){
 }
 addEventListener("keydown", (e)=>{
   if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-  const list = Object.values(TESTS);
+  const list = Object.values(TESTS).filter(t=>t.id==="speech");
   const n = parseInt(e.key,10);
   if (n >= 1 && n <= list.length) list[n-1].onclick();
 });
@@ -1219,10 +1219,16 @@ const SS = (() => {
   return { frameFeatures, sequenceFeatures, resample, resampleTimed, prepare, cosine, prototypeOf, match, infer, ringPush, readyPromise, status, FEAT, FPS, THRESH };
 })();
 
-const SP_VOCAB = ["yes","no","stop","bismillah","send it","open the shop","not now","thank you"];
+const SP_VOCAB = ["yes","no","stop","bismillah","send it","open the shop","not now","thank you","approve","next","read it","help"];
 const SP_KEY = "nz_speech_vocab";
 function spLoad(){ try { return JSON.parse(localStorage.getItem(SP_KEY)) || {}; } catch { return {}; } }
 function spSave(v){ try { localStorage.setItem(SP_KEY, JSON.stringify(v)); } catch {} }
+const SP_HKEY="nz_speech_hist";
+function spHist(){ try { return JSON.parse(localStorage.getItem(SP_HKEY))||[]; } catch { return []; } }
+function spHistPush(ok,n){ const h=spHist(); h.push({ok,n,t:Date.now()}); while(h.length>40) h.shift(); try { localStorage.setItem(SP_HKEY,JSON.stringify(h)); } catch {} }
+function spTrend(h){ if(h.length<4) return "too early"; const half=Math.floor(h.length/2), a=h.slice(0,half), b=h.slice(half);
+  const ra=a.reduce((s2,r)=>s2+r.ok,0)/Math.max(1,a.reduce((s2,r)=>s2+r.n,0)), rb=b.reduce((s2,r)=>s2+r.ok,0)/Math.max(1,b.reduce((s2,r)=>s2+r.n,0));
+  return rb>ra+0.05?"rising":rb<ra-0.05?"dipping":"steady"; }
 function spBest(seq, vocab){
   const rs = TLCore.resample(seq), ranked = [];
   for (const [w, st] of Object.entries(vocab)){
@@ -1236,7 +1242,7 @@ function spBest(seq, vocab){
 }
 const SP_OUTER=[61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
 const SP_INNER=[78,95,88,178,87,14,317,402,318,324,308,415,310,311,312,13,82,81,80,191];
-TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"A growing silent vocabulary read by a real lip model: teach a word or phrase, then a test round reads your lips. Every test refines your prototypes.", needsCam:true,
+TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, deep: teach words and phrases, run test rounds, prove stillness. Mastery and accuracy compound on this device.", needsCam:true,
   /* silent speech is a sensor here, never an approver: it suggests, a nod confirms */
   art(bs){ if(!bs) return null; return Math.max(bs.jawOpen ?? 0, (bs.mouthFunnel ?? 0)*0.9, (bs.mouthPucker ?? 0)*0.9, bs.mouthPressLeft ?? 0, bs.mouthPressRight ?? 0); },
   start(){ SS.readyPromise.then(()=>{ if(this.phase==="menu") this.menu(); }); this.menu(); },
@@ -1253,6 +1259,13 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"A growing silent
     w.appendChild(list);
     w.appendChild(el("p",null,"Pick a word to teach it: mouth it three times, lips only, no sound. Then Test me: the engine mouths nothing, it reads yours. A real lip-motion model matches what it sees against your takes; every test refines them."));
     const tbtn=el("button","chip primary","Test me"); tbtn.onclick=()=>this.beginTest(); w.appendChild(tbtn);
+    const sbtn=el("button","chip","Stillness check"); sbtn.onclick=()=>this.beginSilence(); w.appendChild(sbtn);
+    const tries=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.tries||0),0), hits=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.hits||0),0);
+    const learned=SP_VOCAB.filter(x=>this.vocab[x]?.templates?.length).length;
+    const acc=tries?Math.round(100*hits/tries):null, hist=spHist();
+    w.appendChild(el("p",null,`progress: ${learned}/${SP_VOCAB.length} taught · ${tries} test attempt${tries===1?"":"s"} · ${acc==null?"no tests yet":acc+"% read right"} · last rounds ${hist.slice(-8).map(r=>r.ok+"/"+r.n).join("  ")||"—"} · trend ${spTrend(hist)}`));
+    const confs=SP_VOCAB.flatMap(x=>Object.entries(this.vocab[x]?.conf||{}).map(([h,c])=>({from:x,to:h,c}))).sort((a,b)=>b.c-a.c).slice(0,2);
+    if(confs.length) w.appendChild(el("p",null,`sharpen next: ${confs.map(c=>`\u201c${c.from}\u201d heard as \u201c${c.to}\u201d \u00d7${c.c}`).join(" · ")}`));
     play.appendChild(w); this.w=w;
     this.mtr=meters([{id:"a",label:"lips"}]); play.appendChild(this.mtr.el);
     const lipWrap=el("div");
@@ -1263,7 +1276,9 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"A growing silent
     play.appendChild(el("div","note","Silent speech suggests. It never approves. Approval stays with a deliberate nod. Your takes live on this device only."));
     this.refreshChips();
   },
-  refreshChips(){ for (const word of SP_VOCAB){ const st=this.vocab[word]; if(!this.chips[word]) return; this.chips[word].textContent = st ? `${word} · ${st.hits}/${st.tries}` : word; this.chips[word].classList.toggle("on", !!st); } },
+  refreshChips(){ for (const word of SP_VOCAB){ const st=this.vocab[word]; const c=this.chips[word]; if(!c) return;
+    c.textContent = st ? (st.tries ? `${word} · ${st.hits}/${st.tries} · ${Math.round(100*st.hits/st.tries)}%` : `${word} · taught`) : word;
+    c.classList.toggle("on", !!st); c.classList.toggle("gold", !!st && st.tries>=5 && st.hits/st.tries>=0.85); } },
   learn(word){
     this.phase="learn"; this.target=word; this.vs=[]; this.reps=[]; this.pend=[]; this.ring=[]; this.restV=null; this.seg=null; this.t0=performance.now();
     setPlay(""); const w=el("div","prompt");
@@ -1277,6 +1292,14 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"A growing silent
     if(!learned.length){ centerMsg("Learn a word first","Teach one word, then the test round can run."); return; }
     this.queue=[]; for(let i=0;i<5;i++) this.queue.push(learned[Math.floor(Math.random()*learned.length)]);
     this.ri=-1; this.score=0; this.roundLog=[]; this.nextRound();
+  },
+  beginSilence(){
+    this.phase="silence"; this.t0=performance.now(); this.maxE=0; this.seg=TLCore.lipSegmenter({ start:0.28, stop:0.16, maxDur:1900 });
+    setPlay(""); const w=el("div","prompt");
+    w.appendChild(el("small",null,"silent speech · stillness check"));
+    w.appendChild(el("h2",null,"Sit perfectly still\u2026"));
+    w.appendChild(el("p",null,"Four seconds. Lips closed, no mouthing. The deep test proves the engine reads nothing when you say nothing."));
+    play.appendChild(w); this.w=w;
   },
   nextRound(){
     this.ri++;
@@ -1321,6 +1344,12 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"A growing silent
     this.maxE=Math.max(this.maxE||0,e);
     this.hot=(this.phase==="learn"||this.phase==="test")&&e>(this.startTh||0.28);
     this.mtr.bars.a.style.width=Math.min(100, e*220)+"%";
+    if(this.phase==="silence"){
+      const seq=this.seg.update(t,bs);
+      if(seq){ this.phase="between"; log("Stillness check","a silent period produced an utterance","fail",`the segmenter fired on stillness (max lip energy ${(this.maxE||0).toFixed(2)}) \u2014 thresholds need raising`); centerMsg("Stillness check failed","The engine read lips in silence. Run it again; if it repeats, tell Fo."); setTimeout(()=>this.menu(),700); return; }
+      if(t-this.t0>=4000){ this.phase="between"; log("Stillness check","4s of stillness: zero utterances","pass","the engine stayed silent when you were silent \u2014 false fires stay off the vocabulary"); centerMsg("Stillness check passed","Four seconds silent, zero false reads."); setTimeout(()=>this.menu(),700); return; }
+      return;
+    }
     if(this.phase==="learn"){
       this.vs.push(v);
       if(!this.restV && t-this.t0>=2000){
@@ -1392,6 +1421,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"A growing silent
     }
     const ok=word===this.target;
     const st=this.vocab[this.target]; st.tries++; if(ok) st.hits++;
+    if(word && !ok){ st.conf=st.conf||{}; st.conf[word]=(st.conf[word]||0)+1; }
     this.addSample(this.target, seq);
     if(emb) this.addEmb(this.target, emb);
     spSave(this.vocab); this.refreshChips();
@@ -1406,6 +1436,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"A growing silent
   },
   finishRound(){
     const ok=this.roundLog.filter(r=>r.ok).length;
+    spHistPush(ok, this.roundLog.length);
     const via=SS.session?"lip model":"shape match";
     const confused=this.roundLog.filter(r=>!r.ok && r.heard).map(r=>`“${r.word}” heard as “${r.heard}”`).join(", ");
     const learned=SP_VOCAB.filter(x=>this.vocab[x]?.templates?.length).length;
@@ -1641,7 +1672,6 @@ TESTS.bench = { id:"bench", name:"Benchmarks", desc:"Spatial-1 measured live in 
 
 /* ---------- boot ---------- */
 document.querySelector("#selflink").onclick = (e)=>{ e.preventDefault(); select("self"); };
-document.querySelector("#benchlink").onclick = (e)=>{ e.preventDefault(); select("bench"); };
 document.querySelector("#start").onclick = async () => {
   const b = document.querySelector("#start"); b.textContent = "loading…";
   const okVision = await loadVision(); if (!okVision) { b.textContent="Start camera"; return; }
@@ -1649,7 +1679,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r15 · lip model";
+document.querySelector("#labver").textContent = "r16 · speech deep";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
