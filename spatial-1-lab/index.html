@@ -1260,6 +1260,11 @@ function visSegs(seq){
   const segs=[]; for(let k=0;k<idx.length-1;k++){ const part=seq.slice(idx[k],idx[k+1]); if(part.length>=6) segs.push(part); }
   return segs.length?segs:[seq];
 }
+const SP_LKEY="nz_speech_lm";
+function lmLoad(){ try { return JSON.parse(localStorage.getItem(SP_LKEY))||{bigrams:{},count:0,last:null}; } catch { return {bigrams:{},count:0,last:null}; } }
+function lmSave(l){ try { localStorage.setItem(SP_LKEY,JSON.stringify(l)); } catch {} }
+const SP_CKEY="nz_speech_cloud";
+function cloudURL(){ try { return localStorage.getItem(SP_CKEY)||null; } catch { return null; } }
 function spBest(seq, vocab){
   const rs = TLCore.resample(seq), ranked = [];
   for (const [w, st] of Object.entries(vocab)){
@@ -1278,7 +1283,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
   art(bs){ if(!bs) return null; return Math.max(bs.jawOpen ?? 0, (bs.mouthFunnel ?? 0)*0.9, (bs.mouthPucker ?? 0)*0.9, bs.mouthPressLeft ?? 0, bs.mouthPressRight ?? 0); },
   start(){ SS.readyPromise.then(()=>{ if(this.phase==="menu") this.menu(); }); this.menu(); },
   menu(){
-    this.phase="menu"; this.done=false; this.vocab=spLoad(); this.visV=visLoad();
+    this.phase="menu"; this.done=false; this.vocab=spLoad(); this.visV=visLoad(); this.lm=lmLoad();
     setPlay(""); const w=el("div","prompt");
     w.appendChild(el("small",null,`silent speech · teach → test · lip model ${SS.status()} · mic is never used`));
     w.appendChild(el("h2",null,"Your silent vocabulary"));
@@ -1295,6 +1300,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     w.appendChild(vlist);
     w.appendChild(el("p",null,"Teach each shape once (two takes: mouth \u201cmmm\u201d for mm, \u201cooh\u201d for oo). New words are then read as a sequence of your shapes."));
     const tbtn=el("button","chip primary","Test me"); tbtn.onclick=()=>this.beginTest(); w.appendChild(tbtn);
+    const strbtn=el("button","chip primary","Stream me"); strbtn.onclick=()=>this.beginStream(); w.appendChild(strbtn);
     const sbtn=el("button","chip","Stillness check"); sbtn.onclick=()=>this.beginSilence(); w.appendChild(sbtn);
     const tries=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.tries||0),0), hits=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.hits||0),0);
     const learned=SP_VOCAB.filter(x=>this.vocab[x]?.templates?.length).length;
@@ -1333,6 +1339,54 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     if(!learned.length){ centerMsg("Learn a word first","Teach one word, then the test round can run."); return; }
     this.queue=[]; for(let i=0;i<5;i++) this.queue.push(learned[Math.floor(Math.random()*learned.length)]);
     this.ri=-1; this.score=0; this.roundLog=[]; this.nextRound();
+  },
+  beginStream(){
+    const learned=SP_VOCAB.filter(x=>this.vocab[x]?.templates?.length);
+    if(!learned.length){ centerMsg("Learn a word first","Teach one word, then streaming can run."); return; }
+    this.phase="stream"; this.seg=TLCore.lipSegmenter({ start:0.28, stop:0.16, maxDur:1900 });
+    this.streamLog=[]; this.ring=[]; this.t0=performance.now(); this.lastTick=0;
+    setPlay(""); const w=el("div","prompt");
+    w.appendChild(el("small",null,"silent speech · streaming · live reads"));
+    w.appendChild(el("h2",null,"Mouth away, I read live"));
+    w.appendChild(el("p",null,"Mouth words one after another, lips only. Each read appears below as it lands. Stop when done."));
+    const part=el("p"); part.id="ssPartial"; part.textContent="live shapes: \u2014"; w.appendChild(part);
+    const list=el("div"); list.id="ssStreamList"; w.appendChild(list);
+    const stop=el("button","chip","Stop streaming"); stop.onclick=()=>this.menu(); w.appendChild(stop);
+    play.appendChild(w); this.w=w;
+  },
+  async judgeStream(seq){
+    const t=performance.now();
+    let emb=null; try { emb=await this.embFor(t,1900); } catch {}
+    let obs=null; try { obs=await this.visObserve(seq); } catch {}
+    const r=await this.rankAll(emb,obs);
+    let word=null, via="unknown", s=null;
+    if(r.taught.length&&r.sorted.length){ word=r.sorted[0].label; via=r.via; s=r.score; }
+    else if(r.composed){ word=r.composed.w; via=r.composed.via; s=r.composed.s; }
+    else { const m=spBest(seq,this.vocab); if(m){ word=m.word; via="shape match"; } }
+    this.streamLog.push({ word, via, s, t:Date.now() });
+    if(word) this.lmLearn(word);
+    this.renderStream();
+    log("Stream read", word?`heard \u201c${word}\u201d via ${via}${s!=null?` \u00b7 ${s.toFixed(2)}`:""}`:"nothing matched this time", word?"pass":"fail","streaming keeps reading while you mouth; Stop any time");
+  },
+  renderStream(){
+    const list=this.w&&this.w.querySelector?this.w.querySelector("#ssStreamList"):null; if(!list) return;
+    list.textContent="";
+    for(const r2 of this.streamLog.slice(-8)){
+      const line=el("p",null,`${r2.word?`\u201c${r2.word}\u201d`:"nothing matched"} \u00b7 ${r2.via}${r2.s!=null?` \u00b7 ${r2.s.toFixed(2)}`:""}`);
+      list.appendChild(line);
+    }
+  },
+  async partialVis(){
+    if(!SS.session||this.phase!=="stream") return;
+    const win=this.ring.slice(-10);
+    if(win.length<6) return;
+    const cap=SS.prepare(win); if(!cap) return;
+    const e=await SS.infer(cap); if(!e) return;
+    const m=SS.match(e,this.visV||{});
+    if(m.best&&m.best.similarity>=0.6){
+      const p=this.w&&this.w.querySelector?this.w.querySelector("#ssPartial"):null;
+      if(p) p.textContent=`live shapes: ${m.best.label} ${m.best.similarity.toFixed(2)}`;
+    }
   },
   beginSilence(){
     this.phase="silence"; this.t0=performance.now(); this.maxE=0; this.seg=TLCore.lipSegmenter({ start:0.28, stop:0.16, maxDur:1900 });
@@ -1453,6 +1507,12 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
       }
       return;
     }
+    if(this.phase==="stream"){
+      const seq=this.seg.update(t,bs);
+      if(seq){ this.judgeStream(seq); this.seg=TLCore.lipSegmenter({ start:0.28, stop:0.16, maxDur:1900 }); }
+      if(t-(this.lastTick||0)>600){ this.lastTick=t; this.partialVis(); }
+      return;
+    }
   },
   async finalizeLearn(){
     try { await Promise.all(this.pend); } catch {}
@@ -1474,14 +1534,16 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     const md=this.target.includes(" ")?2800:1900;
     let emb=null; try { emb=await this.embFor(t,md); } catch {}
     let obs=null; try { obs=await this.visObserve(seq); } catch {}
-    const res=emb?SS.match(emb,this.vocab):null;
-    const taught=(res&&res.ranked?res.ranked:[]).filter(r=>r.similarity>=SS.THRESH.protoMinSimilarity);
-    if(taught.length){
-      const comb=r=>r.similarity*0.65+(obs&&obs.length?visSimObs(obs,wordVis(r.label)):0)*0.35;
-      const sorted=(taught.length>1&&obs&&obs.length)?[...taught].sort((a,b)=>comb(b)-comb(a)):taught;
-      const margin=(sorted.length>1&&obs&&obs.length)?comb(sorted[0])-comb(sorted[1]):(taught.length>1?taught[0].similarity-taught[1].similarity:1);
-      if(margin>=(obs&&obs.length?0.05:0.04)||sorted.length<2){
-        this.finishJudge(sorted[0].label,obs&&obs.length?"lip model + shapes":"lip model",comb(sorted[0]),null,emb,seq);
+    const r=await this.rankAll(emb,obs);
+    const sorted=r.sorted;
+    if(r.taught.length){
+      if(r.margin>=r.thr||r.sorted.length<2){
+        this.finishJudge(r.sorted[0].label,r.via,r.score,null,emb,seq);
+        return;
+      }
+      const cp=await this.cloudPass();
+      if(cp&&r.sorted.some(x=>x.label===cp.word)){
+        this.finishJudge(cp.word,"cloud + lip model",cp.similarity,null,emb,seq);
         return;
       }
       /* autocorrect: the two leaders are too close to guess — ask, never guess wrong */
@@ -1498,23 +1560,69 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
       this.askTimer=setTimeout(()=>{ if(this.phase==="ask") this.resolveAsk(null); },10000);
       return;
     }
-    if(obs&&obs.length){
-      const cand=SP_VOCAB.map(w=>({w,s:visSimObs(obs,wordVis(w))})).sort((a,b)=>b.s-a.s);
-      if(cand[0]&&cand[0].s>=0.7){
-        const tnow=!!(this.vocab[cand[0].w]?.templates||[]).length;
-        this.finishJudge(cand[0].w,tnow?"shapes":"shapes · composed",cand[0].s,null,emb,seq);
-        return;
-      }
+    if(r.composed){
+      this.finishJudge(r.composed.w,r.composed.via,r.composed.s,null,emb,seq);
+      return;
     }
     let word=null, via=null, d=null;
     const m=spBest(seq,this.vocab);
     if(m){ word=m.word; via="shape match"; d=m.d; }
     this.finishJudge(word,via,null,d,emb,seq);
   },
+  async rankAll(emb,obs){
+    const res=emb?SS.match(emb,this.vocab):null;
+    const taught=(res&&res.ranked?res.ranked:[]).filter(r=>r.similarity>=SS.THRESH.protoMinSimilarity);
+    const useVis=!!(obs&&obs.length&&VISEMES.some(v=>(this.visV[v]?.emb||[]).length));
+    const lmOn=!!(this.lm&&this.lm.count>=3&&this.lm.last);
+    const comb=r=>{
+      let s=r.similarity*0.65+(useVis?visSimObs(obs,wordVis(r.label)):0)*0.35;
+      if(lmOn) s=s*0.8+this.lmPrior(r.label)*0.2;
+      return s;
+    };
+    const reRank=taught.length>1&&(useVis||lmOn);
+    const sorted=reRank?[...taught].sort((a,b)=>comb(b)-comb(a)):taught;
+    const margin=reRank?comb(sorted[0])-comb(sorted[1]):(taught.length>1?taught[0].similarity-taught[1].similarity:1);
+    const via=useVis?"lip model + shapes":"lip model";
+    let composed=null;
+    if(!taught.length&&useVis){
+      const cand=SP_VOCAB.map(w=>({w,s:visSimObs(obs,wordVis(w))*(lmOn?0.85+0.15*this.lmPrior(w):1)})).sort((a,b)=>b.s-a.s);
+      if(cand[0]&&cand[0].s>=0.7) composed={ w:cand[0].w, s:cand[0].s, via:(this.vocab[cand[0].w]?.templates||[]).length?"shapes":"shapes · composed" };
+    }
+    return { taught, sorted, margin, thr:(useVis||lmOn)?0.05:0.04, comb, via, composed, score:taught.length?comb(sorted[0]):null };
+  },
+  lmPrior(w){
+    const l=this.lm||{bigrams:{},count:0,last:null};
+    if(!l.last||l.count<3) return 0.5;
+    const pref=l.last+"|"; let tot=0;
+    for(const k in l.bigrams){ if(k.startsWith(pref)) tot+=l.bigrams[k]; }
+    const taught=Math.max(1,SP_VOCAB.filter(x=>this.vocab[x]?.templates?.length).length);
+    const row=l.bigrams[pref+w]||0;
+    return Math.min(1,((row+0.5)/(tot+0.5*taught))*taught);
+  },
+  async cloudPass(){
+    const url=cloudURL(); if(!url||!SS.session) return null;
+    try{
+      const win=this.ring.slice(-60);
+      const cap=SS.prepare(win); if(!cap) return null;
+      const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),4000);
+      const res=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({frames:cap.frames,feat:Array.from(cap.data)}),signal:ctl.signal});
+      clearTimeout(to);
+      if(!res.ok) return null;
+      const j=await res.json();
+      return j&&j.word?{word:j.word,similarity:j.similarity||0}:null;
+    }catch{ return null; }
+  },
+  lmLearn(word){
+    if(!word) return;
+    const l=this.lm=lmLoad();
+    if(l.last&&l.last!==word){ const k=l.last+"|"+word; l.bigrams[k]=(l.bigrams[k]||0)+1; l.count++; }
+    l.last=word; lmSave(l);
+  },
   finishJudge(word,via,sim,d,emb,seq){
     const ok=word===this.target;
     const st=this.vocab[this.target]; st.tries++; if(ok) st.hits++;
     if(word && !ok){ st.conf=st.conf||{}; st.conf[word]=(st.conf[word]||0)+1; }
+    if(word) this.lmLearn(word);
     this.addSample(this.target, seq);
     if(emb) this.addEmb(this.target, emb);
     spSave(this.vocab); this.refreshChips();
@@ -1813,7 +1921,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r22 · visemes";
+document.querySelector("#labver").textContent = "r23 · streaming";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
