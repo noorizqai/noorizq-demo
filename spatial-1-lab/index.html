@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r13";</script>
+<script>const LAB_REV="r14";</script>
 <meta name="description" content="Spatial-1 standalone lab: gaze, gesture and face tests that measure themselves, on-device, with live benchmarks against the cloud-model approach."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -980,7 +980,7 @@ TESTS.self = { id:"self", name:"Self-check", desc:"The engine proves itself: the
 
 
 /* ---------- 6 · Silent speech drill ---------- */
-const SP_VOCAB = ["yes","no","stop","bismillah","send it"];
+const SP_VOCAB = ["yes","no","stop","bismillah","send it","open the shop","not now","thank you"];
 const SP_KEY = "nz_speech_vocab";
 function spLoad(){ try { return JSON.parse(localStorage.getItem(SP_KEY)) || {}; } catch { return {}; } }
 function spSave(v){ try { localStorage.setItem(SP_KEY, JSON.stringify(v)); } catch {} }
@@ -1066,7 +1066,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"A growing silent
         let drift=0; for(let i=1;i<n;i++) drift+=Math.hypot(...this.vs[i].map((x,j)=>x-this.vs[i-1][j]));
         drift/=(n-1)||1;
         this.startTh=Math.max(0.12, drift*6); this.stopTh=Math.max(0.07, drift*3);
-        this.maxDur = this.target==="send it" ? 2600 : 1900;
+        this.maxDur = this.target.includes(" ") ? 2800 : 1900;
         this.seg=TLCore.lipSegmenter({ start:this.startTh, stop:this.stopTh, maxDur:this.maxDur });
         this.reps=[]; this.t0=t; this.need=3;
         this.w.querySelector("h2").textContent=`Mouth “${this.target}”`;
@@ -1093,7 +1093,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"A growing silent
       return;
     }
     if(this.phase==="test"){
-      const left=12000-(t-this.t0);
+      const left=(this.target.includes(" ")?14000:12000)-(t-this.t0);
       const seq=this.seg.update(t,bs);
       if(seq && !this.heard){
         this.heard=seq;
@@ -1344,7 +1344,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r13 · speech trainer";
+document.querySelector("#labver").textContent = "r14 · phrases";
 addTests();
 </script>
 </body>
