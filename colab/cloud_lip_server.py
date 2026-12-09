@@ -77,6 +77,7 @@ async def root(req: Request):
     except Exception as e:
         return {"word": None, "similarity": 0, "error": f"{type(e).__name__}: {e}"}
 
+subprocess.run("pkill -f cloudflared; fuser -k 7860/tcp; sleep 1", shell=True, capture_output=True)
 nest_asyncio.apply()
 cfg = uvicorn.Config(api, host="0.0.0.0", port=7860, log_level="warning")
 srv = uvicorn.Server(cfg)
@@ -87,12 +88,14 @@ print("server up on :7860")
 # public URL via cloudflared quick tunnel (no account needed)
 subprocess.run("wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -O /usr/local/bin/cloudflared && chmod +x /usr/local/bin/cloudflared", shell=True)
 tun = subprocess.Popen(["cloudflared","tunnel","--url","http://localhost:7860","--no-autoupdate"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+import re
 url = None
+buf = ""
 t0 = time.time()
-while time.time() - t0 < 60 and not url:
-    line = tun.stdout.readline().decode(errors="ignore")
-    if "trycloudflare.com" in line:
-        url = "https://" + line.split("https://")[1].split()[0].strip()
+while time.time() - t0 < 90 and not url:
+    buf += tun.stdout.readline().decode(errors="ignore")
+    m = re.search(r"https://[A-Za-z0-9-]+\.trycloudflare\.com", buf)
+    if m: url = m.group(0)
 print()
 print("=" * 60)
 print("PASTE THIS INTO THE LAB -> Cloud -> paste -> Save -> Test:")
