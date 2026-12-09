@@ -78,12 +78,22 @@ async def root(req: Request):
         return {"word": None, "similarity": 0, "error": f"{type(e).__name__}: {e}"}
 
 subprocess.run("pkill -f cloudflared; fuser -k 7860/tcp; sleep 1", shell=True, capture_output=True)
-nest_asyncio.apply()
-cfg = uvicorn.Config(api, host="0.0.0.0", port=7860, log_level="warning")
-srv = uvicorn.Server(cfg)
-threading.Thread(target=srv.run, daemon=True).start()
-time.sleep(2)
-print("server up on :7860")
+import urllib.request
+def port_live():
+    try:
+        req = urllib.request.Request("http://127.0.0.1:7860/", data=b'{"ping":true}', headers={"content-type":"application/json"})
+        return b'"pong"' in urllib.request.urlopen(req, timeout=3).read()
+    except Exception:
+        return False
+if port_live():
+    print("server already running, reusing it")
+else:
+    nest_asyncio.apply()
+    cfg = uvicorn.Config(api, host="0.0.0.0", port=7860, log_level="warning")
+    srv = uvicorn.Server(cfg)
+    threading.Thread(target=srv.run, daemon=True).start()
+    time.sleep(2)
+    print("server up on :7860")
 
 # public URL via cloudflared quick tunnel (no account needed)
 subprocess.run("wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -O /usr/local/bin/cloudflared && chmod +x /usr/local/bin/cloudflared", shell=True)
