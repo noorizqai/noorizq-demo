@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r24";</script>
+<script>const LAB_REV="r25";</script>
 <meta name="description" content="Spatial-1 silent-speech lab: one deep test that measures itself, on-device. Lip model, mastery tracking, stillness check. Nothing uploaded."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -1326,7 +1326,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     const cping=el("button","chip","Test");
     const cstat=el("small",null, cloudURL()?"cloud: on · paste the notebook URL, then Test":"cloud: off · paste the notebook URL, then Test");
     csave.onclick=()=>{ const v=cin.value.trim(); if(!v) return; try{ localStorage.setItem(SP_CKEY, /^https?:\/\//.test(v)?v:"https://"+v); }catch{} cstat.textContent="cloud: saved · now Test"; log("Cloud link", "saved on this device, only this device sends to it", "pass", "press Test to check the host answers"); };
-    cping.onclick=async()=>{ const u=cloudURL(); if(!u){ cstat.textContent="cloud: off"; return; } cstat.textContent="cloud: testing…"; try{ const r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ping:true})}); const j=await r.json(); if(j&&j.pong){ cstat.textContent="cloud: live · "+(j.model||"model")+(j.ready===false?" · warming":""); log("Cloud test", (j.model||"model")+(j.ready===false?" · warming":""), "pass", "the GPU host answered; hard reads now use it"); } else { cstat.textContent="cloud: no reply"; log("Cloud test", "no model reply", "fail", "the host answered but not with a model"); } }catch(e){ cstat.textContent="cloud: unreachable"; log("Cloud test", "unreachable", "fail", String(e&&e.message||e)); } };
+    cping.onclick=async()=>{ const u=cloudURL(); if(!u){ cstat.textContent="cloud: off"; return; } cstat.textContent="cloud: testing…"; try{ const r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ping:true})}); const j=await r.json(); if(j&&j.pong){ cstat.textContent="cloud: live · "+(j.model||"model")+(j.ready===false?" · warming":""); log("Cloud test", (j.model||"model")+(j.ready===false?" · warming":""), "pass", "the GPU host answered; reads now use it"); } else { cstat.textContent="cloud: no reply"; log("Cloud test", "no model reply", "fail", "the host answered but not with a model"); } }catch(e){ cstat.textContent="cloud: unreachable"; log("Cloud test", "unreachable", "fail", String(e&&e.message||e)); } };
     cbtn.onclick=()=>{ cRow.style.display=(cRow.style.display==="none")?"":"none"; };
     cRow.appendChild(cin); cRow.appendChild(csave); cRow.appendChild(cping); cRow.appendChild(cstat);
     w.appendChild(cRow);
@@ -1571,8 +1571,9 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
         return;
       }
       const cp=await this.cloudPass();
-      if(cp&&r.sorted.some(x=>x.label===cp.word)){
-        this.finishJudge(cp.word,"cloud + lip model",cp.similarity,null,emb,seq);
+      if(cp&&cp.transcript){
+        const hit=r.sorted.some(x=>x.label===cp.transcript);
+        this.finishJudge(cp.transcript,hit?"cloud + lip model":"cloud read",cp.similarity,null,emb,seq);
         return;
       }
       /* autocorrect: the two leaders are too close to guess — ask, never guess wrong */
@@ -1596,6 +1597,10 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     let word=null, via=null, d=null;
     const m=spBest(seq,this.vocab);
     if(m){ word=m.word; via="shape match"; d=m.d; }
+    if(!word){
+      const cp2=await this.cloudPass();
+      if(cp2&&cp2.transcript){ this.finishJudge(cp2.transcript,"cloud read",cp2.similarity,null,emb,seq); return; }
+    }
     this.finishJudge(word,via,null,d,emb,seq);
   },
   async rankAll(emb,obs){
@@ -1643,7 +1648,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
       if(!res.ok) return null;
       const j=await res.json();
       if(j&&j.pong) return null;
-      return j&&j.word?{word:j.word,similarity:j.similarity||0,transcript:j.transcript||null}:null;
+      return j&&(j.word||j.transcript)?{word:j.word,similarity:j.similarity||0,transcript:j.transcript||null}:null;
     }catch{ return null; }
   },
   lmLearn(word){
@@ -1666,7 +1671,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
       h.textContent = ok ? `✓ heard “${word}”` : (word ? `heard “${word}”` : "nothing matched");
       h.style.color = ok ? "var(--ok)" : "var(--bad)";
     }
-    if(word) log("Silent speech test", `${ok?"✓":"✗"} mouthed “${this.target}” · heard ${word}${String(via).startsWith("lip model")&&sim!=null?` · lip model ${sim.toFixed(2)}`:" · shape match"}`, ok?"pass":"fail", SS.session?"the lip model reads your lip motion; every test refines it on this device":"lip model not loaded — shape matching used this round");
+    if(word) log("Silent speech test", `${ok?"✓":"✗"} mouthed “${this.target}” · heard ${word}${via==="shape match"?" · shape match":(sim!=null?` · ${via} ${sim.toFixed(2)}`:"")}`, ok?"pass":"fail", SS.session?"the lip model reads your lip motion; every test refines it on this device":"lip model not loaded — shape matching used this round");
     this.judging=false;
   },
   resolveAsk(picked){
@@ -1955,7 +1960,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r24 · cloud slot";
+document.querySelector("#labver").textContent = "r25 · cloud read";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
