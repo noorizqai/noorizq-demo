@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r28";</script>
+<script>const LAB_REV="r29";</script>
 <meta name="description" content="Spatial-1 silent-speech lab: one deep test that measures itself, on-device. Lip model, mastery tracking, stillness check. Nothing uploaded."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -1325,10 +1325,11 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     const csave=el("button","chip primary","Save");
     const cping=el("button","chip","Test");
     const cstat=el("small",null, cloudURL()?"cloud: on · paste the notebook URL, then Test":"cloud: off · paste the notebook URL, then Test");
+    const lmstat=el("small",null,`lip model: ${SS.status().slice(0,60)}`);
     csave.onclick=()=>{ const v=cin.value.trim(); if(!v) return; try{ localStorage.setItem(SP_CKEY, /^https?:\/\//.test(v)?v:"https://"+v); }catch{} cstat.textContent="cloud: saved · now Test"; log("Cloud link", "saved on this device, only this device sends to it", "pass", "press Test to check the host answers"); };
     cping.onclick=async()=>{ const u=cloudURL(); if(!u){ cstat.textContent="cloud: off"; return; } cstat.textContent="cloud: testing…"; try{ const r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ping:true})}); const j=await r.json(); if(j&&j.pong){ cstat.textContent="cloud: live · "+(j.model||"model")+(j.ready===false?" · warming":""); log("Cloud test", (j.model||"model")+(j.ready===false?" · warming":""), "pass", "the GPU host answered; reads now use it"); } else { cstat.textContent="cloud: no reply"; log("Cloud test", "no model reply", "fail", "the host answered but not with a model"); } }catch(e){ cstat.textContent="cloud: unreachable"; log("Cloud test", "unreachable", "fail", String(e&&e.message||e)); } };
     cbtn.onclick=()=>{ cRow.style.display=(cRow.style.display==="none")?"":"none"; };
-    cRow.appendChild(cin); cRow.appendChild(csave); cRow.appendChild(cping); cRow.appendChild(cstat);
+    cRow.appendChild(cin); cRow.appendChild(csave); cRow.appendChild(cping); cRow.appendChild(cstat); cRow.appendChild(lmstat);
     w.appendChild(cRow);
     const sbtn=el("button","chip","Stillness check"); sbtn.onclick=()=>this.beginSilence(); w.appendChild(sbtn);
     const tries=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.tries||0),0), hits=SP_VOCAB.reduce((s2,x)=>s2+(this.vocab[x]?.hits||0),0);
@@ -1375,7 +1376,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     this.phase="stream"; this.seg=TLCore.lipSegmenter({ start:0.28, stop:0.16, maxDur:1900 });
     this.streamLog=[]; this.ring=[]; this.t0=performance.now(); this.lastTick=0;
     setPlay(""); const w=el("div","prompt");
-    w.appendChild(el("small",null,"silent speech · streaming · live reads · r28"));
+    w.appendChild(el("small",null,`silent speech · streaming · live reads · r29 · lip model: ${SS.status().slice(0,60)} · cloud: ${cloudURL()?"on":"off"}`));
     w.appendChild(el("h2",null,"Mouth away, I read live"));
     w.appendChild(el("p",null,"Mouth words one after another, lips only. Each read appears below as it lands. Stop when done."));
     const part=el("p"); part.id="ssPartial"; part.textContent="live shapes: \u2014"; w.appendChild(part);
@@ -1392,7 +1393,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     if(r.taught.length&&r.sorted.length){ word=r.sorted[0].label; via=r.via; s=r.score; }
     else if(r.composed){ word=r.composed.w; via=r.composed.via; s=r.composed.s; }
     else { const m=spBest(seq,this.vocab); if(m){ word=m.word; via="shape match"; } }
-    if(cloudURL()&&SS.session){
+    if(cloudURL()){
       const cp=await this.cloudPass();
       if(cp&&(cp.transcript||cp.word)){
         const cw=cp.transcript||cp.word;
@@ -1400,7 +1401,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
         word=cw; via=hit?"cloud + lip model":"cloud read"; s=cp.similarity||null;
       } else {
         const lc=this.lastCloud;
-        const why=!lc?"cloud off":lc.k==="fetch"?"cloud unreachable":lc.k==="http"?`cloud http ${lc.v}`:lc.k==="resp"?(lc.v&&lc.v.error?`cloud error: ${String(lc.v.error).slice(0,60)}`:"cloud read nothing"):"cloud ?";
+        const why=!lc?"cloud off":lc.k==="prep"?"cloud: window not ready":lc.k==="fetch"?"cloud unreachable":lc.k==="http"?`cloud http ${lc.v}`:lc.k==="resp"?(lc.v&&lc.v.error?`cloud error: ${String(lc.v.error).slice(0,60)}`:"cloud read nothing"):"cloud ?";
         via=via==="unknown"?why:via+" · "+why;
       }
     }
@@ -1646,11 +1647,11 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     return Math.min(1,((row+0.5)/(tot+0.5*taught))*taught);
   },
   async cloudPass(){
-    const url=cloudURL(); if(!url||!SS.session){ this.lastCloud={k:"off"}; return null; }
+    const url=cloudURL(); if(!url){ this.lastCloud={k:"off"}; return null; }
     this.lastCloud=null;
     try{
       const win=this.ring.slice(-60);
-      const cap=SS.prepare(win); if(!cap) return null;
+      const cap=SS.prepare(win); if(!cap){ this.lastCloud={k:"prep"}; return null; }
       const dt=[]; for(let i=1;i<win.length;i++) dt.push(win[i].t-win[i-1].t); dt.sort((a,b)=>a-b);
       const fps=dt.length?Math.max(8,Math.min(40,Math.round(1000/Math.max(1,dt[Math.floor(dt.length/2)])))):25;
       const body={frames:cap.frames,feat:Array.from(cap.data),fps,
@@ -1974,7 +1975,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r28 · cloud-first stream";
+document.querySelector("#labver").textContent = "r29 · cloud-first stream";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
