@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r26";</script>
+<script>const LAB_REV="r27";</script>
 <meta name="description" content="Spatial-1 silent-speech lab: one deep test that measures itself, on-device. Lip model, mastery tracking, stillness check. Nothing uploaded."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -1375,7 +1375,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     this.phase="stream"; this.seg=TLCore.lipSegmenter({ start:0.28, stop:0.16, maxDur:1900 });
     this.streamLog=[]; this.ring=[]; this.t0=performance.now(); this.lastTick=0;
     setPlay(""); const w=el("div","prompt");
-    w.appendChild(el("small",null,"silent speech · streaming · live reads"));
+    w.appendChild(el("small",null,"silent speech · streaming · live reads · r27"));
     w.appendChild(el("h2",null,"Mouth away, I read live"));
     w.appendChild(el("p",null,"Mouth words one after another, lips only. Each read appears below as it lands. Stop when done."));
     const part=el("p"); part.id="ssPartial"; part.textContent="live shapes: \u2014"; w.appendChild(part);
@@ -1398,6 +1398,8 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
         const cw=cp.transcript||cp.word;
         const hit=r.taught.some(x=>x.label===cw);
         word=cw; via=hit?"cloud + lip model":"cloud read"; s=cp.similarity||null;
+      } else {
+        via=via==="unknown"?"cloud unreachable":via+" · cloud unreachable";
       }
     }
     this.streamLog.push({ word, via, s, t:Date.now() });
@@ -1968,7 +1970,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r26 · cloud-first stream";
+document.querySelector("#labver").textContent = "r27 · cloud-first stream";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
