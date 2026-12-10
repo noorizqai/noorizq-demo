@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r25";</script>
+<script>const LAB_REV="r26";</script>
 <meta name="description" content="Spatial-1 silent-speech lab: one deep test that measures itself, on-device. Lip model, mastery tracking, stillness check. Nothing uploaded."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -1392,6 +1392,14 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     if(r.taught.length&&r.sorted.length){ word=r.sorted[0].label; via=r.via; s=r.score; }
     else if(r.composed){ word=r.composed.w; via=r.composed.via; s=r.composed.s; }
     else { const m=spBest(seq,this.vocab); if(m){ word=m.word; via="shape match"; } }
+    if(cloudURL()&&SS.session){
+      const cp=await this.cloudPass();
+      if(cp&&(cp.transcript||cp.word)){
+        const cw=cp.transcript||cp.word;
+        const hit=r.taught.some(x=>x.label===cw);
+        word=cw; via=hit?"cloud + lip model":"cloud read"; s=cp.similarity||null;
+      }
+    }
     this.streamLog.push({ word, via, s, t:Date.now() });
     if(word) this.lmLearn(word);
     this.renderStream();
@@ -1642,7 +1650,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
       const fps=dt.length?Math.max(8,Math.min(40,Math.round(1000/Math.max(1,dt[Math.floor(dt.length/2)])))):25;
       const body={frames:cap.frames,feat:Array.from(cap.data),fps,
         crops:win.filter(f=>f.c).map(f=>({t:Math.round(f.t),w:48,h:48,d:f.c}))};
-      const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),6000);
+      const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),12000);
       const res=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});
       clearTimeout(to);
       if(!res.ok) return null;
@@ -1960,7 +1968,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r25 · cloud read";
+document.querySelector("#labver").textContent = "r26 · cloud-first stream";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
