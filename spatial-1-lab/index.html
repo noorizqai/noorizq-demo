@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r31";</script>
+<script>const LAB_REV="r32";</script>
 <meta name="description" content="Spatial-1 silent-speech lab: one deep test that measures itself, on-device. Lip model, mastery tracking, stillness check. Nothing uploaded."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -1298,6 +1298,9 @@ function ptMatch(read,list){
   for(const p of list){ const b=tok(p); let inter=0; for(const t of a) if(b.includes(t)) inter++; const sc=2*inter/(a.length+b.length); if(sc>bs){bs=sc;best=p;} }
   return bs>=0.34?best:null;
 }
+const IT_KEY="nz_intent_train";
+function itSave(it){ try{ localStorage.setItem(IT_KEY, JSON.stringify({phrases:it.phrases,d:it.d})); }catch(e){} }
+function itLoad(){ try{ const j=JSON.parse(localStorage.getItem(IT_KEY)||"null"); return (j&&Array.isArray(j.phrases)&&Array.isArray(j.d))?j:null; }catch(e){ return null; } }
 function spBest(seq, vocab){
   const rs = TLCore.resample(seq), ranked = [];
   for (const [w, st] of Object.entries(vocab)){
@@ -1334,7 +1337,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     w.appendChild(el("p",null,"Teach each shape once (two takes: mouth \u201cmmm\u201d for mm, \u201cooh\u201d for oo). New words are then read as a sequence of your shapes."));
     const tbtn=el("button","chip primary","Test me"); tbtn.onclick=()=>this.beginTest(); w.appendChild(tbtn);
     const strbtn=el("button","chip primary","Stream me"); strbtn.onclick=()=>this.beginStream(); w.appendChild(strbtn);
-    const pbtn=el("button","chip primary","Phrase test"); pbtn.onclick=()=>this.beginPhraseTest(); w.appendChild(pbtn);
+    const ibtn=el("button","chip primary","Intent test"); ibtn.onclick=()=>this.beginIntentTest(); w.appendChild(ibtn);
     const cbtn=el("button","chip","Cloud"); w.appendChild(cbtn);
     const cRow=el("div","chips"); cRow.style.display="none";
     const cin=el("input"); cin.type="text"; cin.placeholder="paste the GPU server URL"; cin.value=cloudURL()||"";
@@ -1392,7 +1395,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     this.phase="stream"; this.seg=TLCore.lipSegmenter({ start:0.28, stop:0.16, maxDur:1900 });
     this.streamLog=[]; this.ring=[]; this.t0=performance.now(); this.lastTick=0;
     setPlay(""); const w=el("div","prompt");
-    w.appendChild(el("small",null,`silent speech · streaming · live reads · r31 · lip model: ${SS.status().slice(0,60)} · cloud: ${cloudURL()?"on":"off"}`));
+    w.appendChild(el("small",null,`silent speech · streaming · live reads · r32 · lip model: ${SS.status().slice(0,60)} · cloud: ${cloudURL()?"on":"off"}`));
     w.appendChild(el("h2",null,"Mouth away, I read live"));
     w.appendChild(el("p",null,"Mouth words one after another, lips only. Each read appears below as it lands. Stop when done."));
     const part=el("p"); part.id="ssPartial"; part.textContent="live shapes: \u2014"; w.appendChild(part);
@@ -1421,15 +1424,29 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
         via=via==="unknown"?why:via+" · "+why;
       }
     }
-    if(this.pt){
-      const g=word?ptMatch(String(word),this.pt.list):null; const hit=!!g&&g===this.pt.list[this.pt.i];
-      this.pt.tries++; if(hit) this.pt.hits++;
-      const line=`${hit?"✓":"✗"} ${word?`heard “${word}”`:"nothing matched"}${g&&!hit?` · nearest: ${g}`:""}${hit?"":` · expected “${this.pt.list[this.pt.i]}”`}`;
-      this.ptLog&&this.ptLog.appendChild(el("div",null,line));
-      this.ptScore&&(this.ptScore.textContent=`score ${this.pt.hits} of ${this.pt.tries} · ${Math.round(100*this.pt.hits/this.pt.tries)}% · phrase ${Math.min(this.pt.i+1,this.pt.list.length)} of ${this.pt.list.length}`);
+    if(this.it){
+      const st=this.it.d[this.it.i]||(this.it.d[this.it.i]={texts:[],embs:[]});
+      if(this.it.step==="train"){
+        if(word&&String(via||"").startsWith("cloud")){
+          if(st.texts.length<3) st.texts.push(String(word));
+          if(emb&&st.embs.length<3) st.embs.push(emb.map(v=>Math.round(v*1e4)/1e4));
+          itSave(this.it);
+          const n=Math.min(3,st.texts.length);
+          this.itLog&&this.itLog.appendChild(el("div",null,`take ${n}/3 · read “${word}”`));
+          this.itN&&(this.itN.textContent=`phrase ${this.it.i+1} of 10 · takes ${n}/3`);
+          if(st.texts.length>=3){ this.it.i++; if(this.it.i>=this.it.phrases.length){ this.itTrainDone(); } else this.itRender(); }
+        } else {
+          this.itLog&&this.itLog.appendChild(el("div",null,word?"that read wasn't from the GPU — again":"nothing read — mouth it again"));
+        }
+      } else {
+        const g=this.itGuess(word,emb); const tgt=this.it.phrases[this.it.i]; const ok=g===tgt;
+        this.it.tries++; if(ok) this.it.hits++;
+        this.itLog&&this.itLog.appendChild(el("div",null,`${ok?"✓":"✗"} mouthed “${tgt}” · heard “${word||"—"}”${g?` · guessed “${g}”`:" · no guess"}`));
+        this.itN&&(this.itN.textContent=`score ${this.it.hits}/${this.it.tries} · phrase ${Math.min(this.it.i+1,this.it.phrases.length)} of ${this.it.phrases.length}`);
+      }
     }
     this.streamLog.push({ word, via, s, t:Date.now() });
-    if(word) this.lmLearn(word);
+    if(word&&!this.it&&!this.pt) this.lmLearn(word);
     this.renderStream();
     log("Stream read", word?`heard \u201c${word}\u201d via ${via}${s!=null?` \u00b7 ${s.toFixed(2)}`:""}`:"nothing matched this time", word?"pass":"fail","streaming keeps reading while you mouth; Stop any time");
   },
@@ -1713,6 +1730,59 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     if(p.tries) log("Phrase test", `${p.hits}/${p.tries} · ${pct}% · closed set of 10`, pct>=60?"pass":"fail", "each read matched to its nearest of the 10 phrases; repeats count as extra tries");
     this.pt=null;
   },
+  beginIntentTest(){
+    const phrases=["send the invoice","confirm the order","what are today's sales","post the update","email the supplier","check the stock","refund the customer","update the website","book the meeting","show me the numbers"];
+    const saved=itLoad(); const d=(saved&&JSON.stringify(saved.phrases)===JSON.stringify(phrases))?saved.d:phrases.map(()=>({texts:[],embs:[]}));
+    const takes=d.reduce((a,x)=>a+Math.min(3,(x&&x.texts?x.texts.length:0)),0);
+    this.it={phrases,d,step:takes>=30?"test":"train",i:takes>=30?0:Math.min(9,Math.floor(takes/3)),hits:0,tries:0};
+    itSave(this.it);
+    this.phase="stream"; this.seg=this.mkSeg(null); this.t0=performance.now(); this.heard=null; this.judging=false; this.ring=[]; this.streamLog=[]; this.lastTick=0;
+    setPlay(""); const w=el("div","prompt"); play.appendChild(w); this.w=w; this.itW=w; this.itRender();
+  },
+  itRender(){
+    const w=this.itW; if(!w||!this.it) return; w.textContent="";
+    const it=this.it;
+    if(it.step==="train"){
+      const st=it.d[it.i]||{texts:[],embs:[]};
+      w.appendChild(el("small",null,`intent test · training · r32 · lip model: ${SS.status().slice(0,40)} · cloud: ${cloudURL()?"on":"off"}`));
+      this.itH=el("h2",null,it.phrases[it.i]); w.appendChild(this.itH);
+      w.appendChild(el("p",null,"Mouth it 3 times, lips only. Each take the GPU reads is stored on this device; training survives a page reload."));
+      this.itN=el("p",null,`phrase ${it.i+1} of 10 · takes ${Math.min(3,st.texts.length)}/3`); w.appendChild(this.itN);
+    } else {
+      w.appendChild(el("small",null,"intent test · mouth each phrase once, in order, then press Next"));
+      this.itH=el("h2",null,`Phrase ${it.i+1} of 10: ${it.phrases[it.i]}`); w.appendChild(this.itH);
+      const side=el("div"); side.style.fontSize="13px"; side.style.opacity="0.8"; side.style.lineHeight="1.7";
+      it.phrases.forEach((p,k)=>side.appendChild(el("div",null,`${k+1}. ${p}${k===it.i?" ←":""}`)));
+      w.appendChild(side);
+      this.itN=el("p",null,`score ${it.hits}/${it.tries}`); w.appendChild(this.itN);
+      const nb=el("button","chip primary","Next phrase"); nb.onclick=()=>{ if(!this.it||this.it.step!=="test")return; this.it.i++; if(this.it.i>=this.it.phrases.length) this.itFinish(); else this.itRender(); };
+      w.appendChild(nb);
+    }
+    this.itLog=el("div"); w.appendChild(this.itLog);
+    const stp=el("button","chip","Stop test"); stp.onclick=()=>{ this.it=null; this.menu(); };
+    w.appendChild(stp);
+  },
+  itTrainDone(){
+    if(!this.it) return; this.it.step="test"; this.it.i=0; this.it.hits=0; this.it.tries=0; this.itRender();
+    log("Intent training","10 phrases × 3 takes stored on this device","pass","now the test: mouth each phrase once, in order, press Next between phrases");
+  },
+  itGuess(word,emb){
+    const tok=s=>String(s||"").toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean);
+    const a=tok(word); let best=null,bs=0;
+    this.it.phrases.forEach((p,idx)=>{ const d=this.it.d[idx]||{texts:[],embs:[]};
+      let cs=0; if(a.length&&d.texts.length){ for(const t of d.texts){ const b=tok(t); let inter=0; for(const x of a) if(b.includes(x)) inter++; cs=Math.max(cs,2*inter/(a.length+b.length)); } }
+      let ls=0; if(emb&&d.embs.length){ for(const v of d.embs){ let dot=0,na=0,nb=0; const n=Math.min(emb.length,v.length); for(let k=0;k<n;k++){ dot+=emb[k]*v[k]; na+=emb[k]*emb[k]; nb+=v[k]*v[k]; } if(na>0&&nb>0) ls=Math.max(ls,dot/Math.sqrt(na*nb)); } }
+      const sc=(cs>0?0.5*cs:0)+(ls>0?0.5*ls:0);
+      if(sc>bs){bs=sc;best=p;}
+    });
+    return bs>0.05?best:null;
+  },
+  itFinish(){
+    if(!this.it) return; const it=this.it; const pct=it.tries?Math.round(100*it.hits/it.tries):0;
+    this.itH&&(this.itH.textContent=`Done: ${it.hits} of 10 · ${pct}%`);
+    if(it.tries) log("Intent test",`${it.hits}/10 · ${pct}% · 10 business intents, trained on your takes`,it.hits>=7?"pass":"fail","each read was matched to your stored takes; the phrases stay listed on the side");
+    this.it=null;
+  },
   lmLearn(word){
     if(!word) return;
     const l=this.lm=lmLoad();
@@ -1762,7 +1832,6 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     const ctx=this.avCtx||(this.avCtx=cv.getContext("2d"));
     const W=cv.width, H=cv.height;
     ctx.fillStyle="#0b1020"; ctx.fillRect(0,0,W,H);
-    try{ SS.drawLastCrop&&SS.drawLastCrop(ctx,W,H); }catch(e){}
     const avg=(...v)=>v.reduce((a,x)=>a+(x??0),0)/v.length;
     const jaw=Math.min(1,bs.jawOpen??0), fun=bs.mouthFunnel??0, puk=bs.mouthPucker??0;
     const press=avg(bs.mouthPressLeft,bs.mouthPressRight);
@@ -2023,7 +2092,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r31 · cloud-first stream";
+document.querySelector("#labver").textContent = "r32 · intent test";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
