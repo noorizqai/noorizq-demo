@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Spatial-1 · lab</title>
-<script>const LAB_REV="r29";</script>
+<script>const LAB_REV="r30";</script>
 <meta name="description" content="Spatial-1 silent-speech lab: one deep test that measures itself, on-device. Lip model, mastery tracking, stillness check. Nothing uploaded."/>
 <style>
 :root{--bg:#0b0713;--panel:#140d20;--panel2:#181028;--line:#2a1e3f;--ink:#efeaff;--dim:#a99cc4;--violet:#8b5cf6;--violet2:#a78bfa;--gold:#e8c37a;--ok:#4ade80;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -1227,9 +1227,10 @@ const SS = (() => {
     try{
       if(!lm||!video||!video.videoWidth) return null;
       if(!MC.cv){ MC.cv=document.createElement("canvas"); MC.ctx=MC.cv.getContext("2d",{willReadFrequently:true}); }
-      const cx=((lm[61]?.x??lm[13].x)+(lm[291]?.x??lm[14].x))/2, cy=(lm[13].y+lm[14].y)/2;
+      const cx=((lm[61]?.x??lm[13].x)+(lm[291]?.x??lm[14].x))/2, cy=((lm[0]?.y??lm[13].y)+(lm[17]?.y??lm[14].y))/2;
       const vw=video.videoWidth, vh=video.videoHeight;
-      const side=Math.round(Math.min(0.16*vw, 0.22*vh)); if(side<12) return null;
+      const mw=Math.abs((lm[291]?.x??lm[14].x)-(lm[61]?.x??lm[13].x))*vw;
+      const side=Math.round(Math.max(40,Math.min(Math.min(vw,vh),mw*1.6))); if(side<12) return null;
       const sx=Math.max(0,Math.min(vw-side,Math.round(cx*vw-side/2))), sy=Math.max(0,Math.min(vh-side,Math.round(cy*vh-side/2)));
       MC.cv.width=48; MC.cv.height=48;
       MC.ctx.drawImage(video,sx,sy,side,side,0,0,48,48);
@@ -1245,7 +1246,15 @@ const SS = (() => {
     arr.push(e);
     if(arr.length>320) arr.shift();
   }
-  return { frameFeatures, sequenceFeatures, resample, resampleTimed, prepare, cosine, prototypeOf, match, infer, ringPush, readyPromise, status, FEAT, FPS, THRESH };
+  function drawLastCrop(ctx,W,H){
+    if(!MC.cv||!MC.cv.width) return;
+    try{
+      const s=64,x=W-s-6,y=6;
+      ctx.globalAlpha=0.92; ctx.drawImage(MC.cv,x,y,s,s); ctx.globalAlpha=1;
+      ctx.strokeStyle="rgba(150,170,255,0.55)"; ctx.strokeRect(x+0.5,y+0.5,s,s);
+    }catch{}
+  }
+  return { frameFeatures, sequenceFeatures, resample, resampleTimed, prepare, cosine, prototypeOf, match, infer, ringPush, drawLastCrop, readyPromise, status, FEAT, FPS, THRESH };
 })();
 
 const SP_VOCAB = ["yes","no","stop","bismillah","send it","open the shop","not now","thank you","approve","next","read it","help"];
@@ -1376,7 +1385,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     this.phase="stream"; this.seg=TLCore.lipSegmenter({ start:0.28, stop:0.16, maxDur:1900 });
     this.streamLog=[]; this.ring=[]; this.t0=performance.now(); this.lastTick=0;
     setPlay(""); const w=el("div","prompt");
-    w.appendChild(el("small",null,`silent speech · streaming · live reads · r29 · lip model: ${SS.status().slice(0,60)} · cloud: ${cloudURL()?"on":"off"}`));
+    w.appendChild(el("small",null,`silent speech · streaming · live reads · r30 · lip model: ${SS.status().slice(0,60)} · cloud: ${cloudURL()?"on":"off"}`));
     w.appendChild(el("h2",null,"Mouth away, I read live"));
     w.appendChild(el("p",null,"Mouth words one after another, lips only. Each read appears below as it lands. Stop when done."));
     const part=el("p"); part.id="ssPartial"; part.textContent="live shapes: \u2014"; w.appendChild(part);
@@ -1715,6 +1724,7 @@ TESTS.speech = { id:"speech", name:"Silent speech drill", desc:"Silent speech, d
     const ctx=this.avCtx||(this.avCtx=cv.getContext("2d"));
     const W=cv.width, H=cv.height;
     ctx.fillStyle="#0b1020"; ctx.fillRect(0,0,W,H);
+    try{ SS.drawLastCrop&&SS.drawLastCrop(ctx,W,H); }catch(e){}
     const avg=(...v)=>v.reduce((a,x)=>a+(x??0),0)/v.length;
     const jaw=Math.min(1,bs.jawOpen??0), fun=bs.mouthFunnel??0, puk=bs.mouthPucker??0;
     const press=avg(bs.mouthPressLeft,bs.mouthPressRight);
@@ -1975,7 +1985,7 @@ document.querySelector("#start").onclick = async () => {
   document.querySelector("#overlay").style.display = "none";
   loop(); select("face");
 };
-document.querySelector("#labver").textContent = "r29 · cloud-first stream";
+document.querySelector("#labver").textContent = "r30 · cloud-first stream";
 addTests();
 /* SilentSpeak fixture check (?ssfix=1): validates the in-page port against the upstream golden fixture. */
 if (new URLSearchParams(location.search).has("ssfix")){
