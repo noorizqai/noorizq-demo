@@ -6,18 +6,32 @@
 <title>Noorizq plans deck</title>
 <style>
   body{margin:0;background:#0D0F26;color:#EDEBFA;font-family:system-ui,sans-serif}
-  header{padding:20px 28px;display:flex;align-items:center;gap:14px}
+  header{padding:20px 28px;display:flex;align-items:center;gap:14px;position:sticky;top:0;background:#0D0F26;z-index:2;border-bottom:1px solid #2E3260}
   .pill{background:#fff;color:#12142E;border-radius:999px;padding:8px 18px;font-weight:700}
   .dot{width:14px;height:14px;border-radius:50%;background:#8B7CF7;display:inline-block;margin-right:8px;vertical-align:-2px}
-  a{color:#B9A8F5;text-decoration:none;margin-left:auto}
-  iframe{display:block;width:100vw;height:calc(100vh - 72px);border:0;background:#fff}
+  header span.meta{color:#A9A6C8;font-size:14px}
+  header a{color:#B9A8F5;text-decoration:none;margin-left:auto}
+  main{display:flex;flex-direction:column;align-items:center;gap:28px;padding:32px 16px 60px}
+  img{width:min(1100px,94vw);height:auto;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
 <header>
   <span class="pill"><span class="dot"></span>Noorizq</span>
+  <span class="meta">Plans deck · 10 slides</span>
   <a href="noorizq-plans.pdf">Download PDF</a>
 </header>
-<iframe src="noorizq-plans.pdf" title="Noorizq plans deck"></iframe>
+<main>
+  <img src="slides/slide-01.png" alt="Slide 1: Build a self-driving company">
+  <img src="slides/slide-02.png" alt="Slide 2: One companion for every kind of rizq">
+  <img src="slides/slide-03.png" alt="Slide 3: Running a business is a second job">
+  <img src="slides/slide-04.png" alt="Slide 4: You steer. AI does the work.">
+  <img src="slides/slide-05.png" alt="Slide 5: Watch an idea take off">
+  <img src="slides/slide-06.png" alt="Slide 6: Your AI team">
+  <img src="slides/slide-07.png" alt="Slide 7: Answers with real sources">
+  <img src="slides/slide-08.png" alt="Slide 8: Start from an idea. Grow what you have.">
+  <img src="slides/slide-09.png" alt="Slide 9: The plans placeholder">
+  <img src="slides/slide-10.png" alt="Slide 10: Make it real">
+</main>
 </body>
 </html>
