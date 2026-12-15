@@ -8,17 +8,16 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overscroll-behavior:none}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#faf7f2;color:#3b3229;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:#fff;border-bottom:1px solid #eee4d8;z-index:5;flex:0 0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));position:fixed;top:0;left:0;right:0;background:#fff;border-bottom:1px solid #eee4d8;z-index:5}
 .brand{font-weight:700;font-size:15px}
 .brand b{color:#c2410c}
 .actions{display:flex;gap:8px}
 .actions button{border:1px solid #e6dccd;background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;color:#5b4f43;min-height:38px;touch-action:manipulation}
 .actions button:active{background:#f3ece1}
-main{flex:1;position:relative;overflow:hidden}
-canvas{position:absolute;inset:0;touch-action:none;display:block}
-#ed{position:absolute;left:10px;right:10px;bottom:12px;background:#fff;border:1px solid #e6dccd;border-radius:14px;padding:10px;box-shadow:0 8px 30px rgba(60,40,20,.18);z-index:10}
+canvas{position:fixed;inset:0;touch-action:none;display:block;-webkit-touch-callout:none}
+#ed{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));background:#fff;border:1px solid #e6dccd;border-radius:14px;padding:10px;box-shadow:0 8px 30px rgba(60,40,20,.18);z-index:10}
 #ed.hidden{display:none}
-#edText{width:100%;border:1px solid #e6dccd;border-radius:10px;padding:10px;font:14px/1.4 system-ui,sans-serif;resize:vertical;min-height:72px;background:#fffdf9;user-select:text;-webkit-user-select:text}
+#edText{width:100%;border:1px solid #e6dccd;border-radius:10px;padding:10px;font:16px/1.4 system-ui,sans-serif;resize:vertical;min-height:72px;background:#fffdf9;user-select:text;-webkit-user-select:text}
 .edrow{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
 .edrow button{border:0;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;min-height:38px;touch-action:manipulation}
 #edOk{background:#3b3229;color:#fff}
@@ -26,7 +25,7 @@ canvas{position:absolute;inset:0;touch-action:none;display:block}
 #edCancel{background:#f3ece1;color:#5b4f43}
 .sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.12)}
 .sw.on{border-color:#3b3229;box-shadow:0 0 0 2px #fff inset}
-nav{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee4d8;z-index:5;flex:0 0 auto;overflow-x:auto}
+nav{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee4d8;z-index:5;overflow-x:auto}
 nav button{flex:0 0 auto;border:1px solid #e6dccd;background:#fff;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;color:#5b4f43;min-height:44px;touch-action:manipulation;white-space:nowrap}
 nav button.on{background:#3b3229;color:#fff;border-color:#3b3229}
 #swatches{display:flex;gap:7px;align-items:center;margin-left:8px;flex:0 0 auto}
@@ -34,22 +33,21 @@ nav button.on{background:#3b3229;color:#fff;border-color:#3b3229}
 .wdot{width:26px;height:26px;border-radius:50%;border:1px solid #e6dccd;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;touch-action:manipulation}
 .wdot.on{border-color:#3b3229;background:#f3ece1}
 .wdot i{border-radius:50%;background:#3b3229;display:block}
-#toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);background:rgba(59,50,41,.92);color:#fff;padding:9px 14px;border-radius:12px;font-size:13px;opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;z-index:9}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(59,50,41,.92);color:#fff;padding:9px 14px;border-radius:12px;font-size:13px;opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;z-index:9}
 #toast.show{opacity:1}
 .hidden{display:none!important}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">noorizq <b>doodle</b> <span style="font-size:10px;color:#b8ac9d;font-weight:600">v3</span></div>
+  <div class="brand">noorizq <b>doodle</b> <span style="font-size:10px;color:#b8ac9d;font-weight:600">v4</span></div>
   <div class="actions">
     <button id="undoBtn" title="Undo">&#8630;</button>
     <button id="pngBtn">PNG</button>
     <button id="clearBtn">Clear</button>
   </div>
 </header>
-<main>
-  <canvas id="c"></canvas>
+<canvas id="c"></canvas>
   <div id="ed" class="hidden">
     <textarea id="edText" placeholder="Type here..."></textarea>
     <div class="edrow">
@@ -60,8 +58,7 @@ nav button.on{background:#3b3229;color:#fff;border-color:#3b3229}
       <button id="edOk">Save</button>
     </div>
   </div>
-  <div id="toast"></div>
-</main>
+<div id="toast"></div>
 <nav>
   <button data-tool="draw" class="on">Draw</button>
   <button data-tool="note">Note</button>
@@ -85,7 +82,7 @@ var INK=['#1f2937','#dc2626','#2563eb','#16a34a','#ea580c','#7c3aed'];
 
 try{var s0=localStorage.getItem(KEY);if(s0){var d=JSON.parse(s0);if(d&&d.notes){state={strokes:d.strokes||[],notes:d.notes||[],links:d.links||[],view:d.view||state.view};nid=1;d.notes.forEach(function(n){var m=/^n(\d+)$/.exec(n.id||'');if(m)nid=Math.max(nid,+m[1]+1);});}}}catch(e){}
 
-function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=document.querySelector('main').clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);var r=cv.getBoundingClientRect();rectOff.left=r.left;rectOff.top=r.top;dirty=true;}
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);var r=cv.getBoundingClientRect();rectOff.left=r.left;rectOff.top=r.top;dirty=true;}
 function evPt(e){return{x:e.clientX-rectOff.left,y:e.clientY-rectOff.top};}
 addEventListener('resize',resize);
 
@@ -150,7 +147,8 @@ if(live&&live.type==='link'){var fa=noteById(live.from);if(fa){var tmp={x:live.w
 for(i=0;i<state.notes.length;i++)drawNote(c,state.notes[i]);
 for(i=0;i<state.strokes.length;i++)drawStroke(c,state.strokes[i]);
 if(live&&live.type==='stroke')drawStroke(c,{pts:live.pts,color:live.color,width:live.width});
-c.restore();}
+c.restore();
+if(live&&live.type==='stroke'&&live.pts.length){var lp=live.pts[live.pts.length-1],sxl=lp.x*v.s+v.x,syl=lp.y*v.s+v.y;c.strokeStyle='rgba(194,65,12,.5)';c.lineWidth=2;c.beginPath();c.arc(sxl,syl,13,0,6.283);c.stroke();}}
 
 function frame(){if(dirty){dirty=false;ctx.setTransform(DPR,0,0,DPR,0,0);draw(ctx,V(),'#faf7f2',W,H,true);}requestAnimationFrame(frame);}
 
@@ -205,6 +203,9 @@ cv.addEventListener('pointerup',up);
 cv.addEventListener('pointercancel',up);
 cv.addEventListener('contextmenu',function(e){e.preventDefault();});
 document.addEventListener('gesturestart',function(e){e.preventDefault();});
+document.addEventListener('gesturechange',function(e){e.preventDefault();});
+cv.addEventListener('touchstart',function(e){e.preventDefault();},{passive:false});
+cv.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
 
 /* touch fallback for browsers without pointer events */
 if(!('onpointerdown' in window)){
@@ -267,7 +268,7 @@ c2.toBlob(function(blob){var a=document.createElement('a');a.download='noorizq-d
 resize();
 state.notes.forEach(function(n){layoutNote(n);});
 frame();
-if(!state.notes.length&&!state.strokes.length)setTimeout(function(){toast('v3 · draw with one finger, two fingers pan and zoom, Note tab makes cards');},600);
+if(!state.notes.length&&!state.strokes.length)setTimeout(function(){toast('v4 · draw with one finger, two fingers pan and zoom, Note tab makes cards');},600);
 })();
 </script>
 </body>
