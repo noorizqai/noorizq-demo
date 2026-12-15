@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overscroll-behavior:none}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#faf7f2;color:#3b3229;display:flex;flex-direction:column;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#faf7f2;color:#3b3229;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:#fff;border-bottom:1px solid #eee4d8;z-index:5;flex:0 0 auto}
 .brand{font-weight:700;font-size:15px}
 .brand b{color:#c2410c}
@@ -41,7 +41,7 @@ nav button.on{background:#3b3229;color:#fff;border-color:#3b3229}
 </head>
 <body>
 <header>
-  <div class="brand">noorizq <b>doodle</b></div>
+  <div class="brand">noorizq <b>doodle</b> <span style="font-size:10px;color:#b8ac9d;font-weight:600">v3</span></div>
   <div class="actions">
     <button id="undoBtn" title="Undo">&#8630;</button>
     <button id="pngBtn">PNG</button>
@@ -167,7 +167,7 @@ V().x=cx-wx*s;V().y=cy-wy*s;V().s=s;dirty=true;save();}
 function cancelAction(){if(live&&live.type==='move'){var n=noteById(live.id);if(n){n.x=live.sx;n.y=live.sy;}}live=null;dropSnap();dirty=true;}
 
 function startAction(e){downAt=evPt(e);var w=s2w(downAt);
-if(tool==='draw'){live={type:'stroke',pts:[w],color:color,width:width};snap();}
+if(tool==='draw'){live={type:'stroke',pts:[w],color:color,width:width};snap();dirty=true;}
 else if(tool==='note'){var n=noteAt(w);if(n)live={type:'move',id:n.id,ox:w.x-n.x,oy:w.y-n.y,sx:n.x,sy:n.y};else live={type:'maybe',x:w.x,y:w.y};}
 else if(tool==='link'){var n2=noteAt(w);if(n2)live={type:'link',from:n2.id,wx:w.x,wy:w.y};}
 else if(tool==='erase'){live={type:'erase',committed:false};eraseAt(w);}
@@ -205,6 +205,23 @@ cv.addEventListener('pointerup',up);
 cv.addEventListener('pointercancel',up);
 cv.addEventListener('contextmenu',function(e){e.preventDefault();});
 document.addEventListener('gesturestart',function(e){e.preventDefault();});
+
+/* touch fallback for browsers without pointer events */
+if(!('onpointerdown' in window)){
+function tpos(t){return{x:t.clientX-rectOff.left,y:t.clientY-rectOff.top};}
+var tpinch=null;
+cv.addEventListener('touchstart',function(e){e.preventDefault();var r=cv.getBoundingClientRect();rectOff.left=r.left;rectOff.top=r.top;
+if(e.touches.length===2){cancelAction();var p=[tpos(e.touches[0]),tpos(e.touches[1])];tpinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2,v:{x:V().x,y:V().y,s:V().s}};return;}
+if(e.touches.length>2||tpinch)return;
+var t0=e.touches[0];startAction({clientX:t0.clientX,clientY:t0.clientY});},{passive:false});
+cv.addEventListener('touchmove',function(e){e.preventDefault();
+if(tpinch){if(e.touches.length>=2){var p=[tpos(e.touches[0]),tpos(e.touches[1])],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)||1,cx=(p[0].x+p[1].x)/2,cy=(p[0].y+p[1].y)/2,s=Math.max(0.2,Math.min(6,tpinch.v.s*(d/tpinch.d)));var wx=(tpinch.cx-tpinch.v.x)/tpinch.v.s,wy=(tpinch.cy-tpinch.v.y)/tpinch.v.s;V().x=cx-wx*s;V().y=cy-wy*s;V().s=s;dirty=true;save();}return;}
+if(!live||!e.touches.length)return;var t1=e.touches[0];actionMove({clientX:t1.clientX,clientY:t1.clientY});},{passive:false});
+cv.addEventListener('touchend',function(e){e.preventDefault();
+if(tpinch){if(e.touches.length<2)tpinch=null;return;}
+if(!e.touches.length){var t2=e.changedTouches[0];endAction({clientX:t2.clientX,clientY:t2.clientY});}},{passive:false});
+cv.addEventListener('touchcancel',function(e){e.preventDefault();if(tpinch){tpinch=null;return;}cancelAction();},{passive:false});
+}
 
 /* ---------- editor ---------- */
 var ed=document.getElementById('ed'),edText=document.getElementById('edText');
@@ -250,7 +267,7 @@ c2.toBlob(function(blob){var a=document.createElement('a');a.download='noorizq-d
 resize();
 state.notes.forEach(function(n){layoutNote(n);});
 frame();
-if(!state.notes.length&&!state.strokes.length)setTimeout(function(){toast('Draw with one finger. Two fingers pan and zoom. Note tab makes cards');},600);
+if(!state.notes.length&&!state.strokes.length)setTimeout(function(){toast('v3 · draw with one finger, two fingers pan and zoom, Note tab makes cards');},600);
 })();
 </script>
 </body>
