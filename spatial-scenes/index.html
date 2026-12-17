@@ -56,6 +56,7 @@ body.theater #theater{display:block}
 </div></div>
 <div id="dock">
  <button class="chip" id="tOpen" hidden>Theater</button>
+  <button class="chip" id="tFlip" hidden>Flip cam</button>
  <button class="chip" id="envClear" hidden>Clear</button>
  <button class="chip" id="envDim" hidden>Dim</button>
  <button class="chip" id="envBlur" hidden>Blur</button>
@@ -100,12 +101,28 @@ function setReelSize(k){const w={laptop:"38vw",tv:"52vw",cinema:"72vw"}[k];$("th
 function sound(on){const b=$("tSound");if(on){if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();pan=actx.createStereoPanner();const g=actx.createGain();g.gain.value=.05;[[110,.6],[164.8,.35],[220,.2]].forEach(f=>{const o=actx.createOscillator(),og=actx.createGain();o.frequency.value=f[0];og.gain.value=f[1];o.connect(og);og.connect(pan);o.start();osc.push(o)});pan.connect(g);g.connect(actx.destination)}actx.resume();b.textContent="sound on"}else{if(actx)actx.suspend();b.textContent="sound off"}}
 function openSheet(n){$("shT").textContent=n;const box=$("shB");box.textContent="";(DATA[n]||[]).forEach(r=>{const row=document.createElement("div");row.className="row";row.innerHTML=`<span>${r[0]}</span><span>${r[1]}</span>`;box.appendChild(row)});$("sheet").classList.add("open")}
 $("shX").onclick=()=>$("sheet").classList.remove("open");
-$("enter").onclick=async()=>{try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});cam.srcObject=st;body.classList.add("room");stat.textContent="camera on · room live"}catch(e){body.classList.add("void");stat.textContent="camera off · void mode"}startLean();spawnIcons();["tOpen","envClear","envDim","envBlur"].forEach(id=>$(id).hidden=false);$("envDim").classList.add("on")};
+$("enter").onclick=async()=>{try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});cam.srcObject=st;body.classList.add("room");stat.textContent="camera on · room live"}catch(e){body.classList.add("void");stat.textContent="camera off · void mode"}startLean();spawnIcons();["tOpen","tFlip","envClear","envDim","envBlur"].forEach(id=>$(id).hidden=false);$("envDim").classList.add("on")};
 ["envClear","envDim","envBlur"].forEach((id,i)=>{$(id).onclick=()=>{body.classList.remove("env-dim","env-blur");if(i)body.classList.add(i===1?"env-dim":"env-blur");["envClear","envDim","envBlur"].forEach(x=>$(x).classList.toggle("on",x===id))}});
 document.querySelectorAll("#theater .tctl .chip[data-sz]").forEach(c=>c.onclick=()=>setReelSize(c.dataset.sz));
 $("tSound").onclick=()=>sound($("tSound").textContent==="sound off");
 $("tClose").onclick=closeTheater;
 $("tOpen").onclick=openTheater;
+let cams=[],camIdx=0;
+async function flipCam(){
+  try{
+    if(!cams.length){
+      const ds=await navigator.mediaDevices.enumerateDevices();
+      cams=ds.filter(d=>d.kind==="videoinput");
+    }
+    if(cams.length<2){log("flip: only one camera found");return;}
+    camIdx=(camIdx+1)%cams.length;
+    const st=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:cams[camIdx].deviceId},width:{ideal:1280},height:{ideal:720}},audio:false});
+    cam.srcObject.getTracks().forEach(t=>t.stop());
+    cam.srcObject=st; cam.play&&cam.play();
+    log("camera switched → "+(cams[camIdx].label||("cam "+(camIdx+1))));
+  }catch(e){log("flip failed: "+e.message);}
+}
+$("tFlip").onclick=flipCam;
 const th=$("theater");th.addEventListener("pointerdown",e=>{if(e.target.closest(".tctl"))return;drag={x:e.clientX,y:e.clientY,bx:tPos.x,by:tPos.y};th.style.cursor="grabbing";th.setPointerCapture(e.pointerId)});
 th.addEventListener("pointermove",e=>{if(!drag)return;tPos.x=Math.max(22,Math.min(78,drag.bx+(e.clientX-drag.x)/innerWidth*100));tPos.y=Math.max(25,Math.min(70,drag.by+(e.clientY-drag.y)/innerHeight*100))});
 th.addEventListener("pointerup",()=>{drag=null;th.style.cursor="grab"});
