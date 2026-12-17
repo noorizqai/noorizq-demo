@@ -105,6 +105,7 @@ $("enter").onclick=async()=>{try{const st=await navigator.mediaDevices.getUserMe
 document.querySelectorAll("#theater .tctl .chip[data-sz]").forEach(c=>c.onclick=()=>setReelSize(c.dataset.sz));
 $("tSound").onclick=()=>sound($("tSound").textContent==="sound off");
 $("tClose").onclick=closeTheater;
+$("tOpen").onclick=openTheater;
 const th=$("theater");th.addEventListener("pointerdown",e=>{if(e.target.closest(".tctl"))return;drag={x:e.clientX,y:e.clientY,bx:tPos.x,by:tPos.y};th.style.cursor="grabbing";th.setPointerCapture(e.pointerId)});
 th.addEventListener("pointermove",e=>{if(!drag)return;tPos.x=Math.max(22,Math.min(78,drag.bx+(e.clientX-drag.x)/innerWidth*100));tPos.y=Math.max(25,Math.min(70,drag.by+(e.clientY-drag.y)/innerHeight*100))});
 th.addEventListener("pointerup",()=>{drag=null;th.style.cursor="grab"});
