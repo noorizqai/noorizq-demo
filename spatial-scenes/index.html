@@ -41,8 +41,12 @@ body.theater #theater{display:block}
 #sheet .row{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 #sheet .row:last-of-type{border:0}
 #sheet .note{font-size:11px;opacity:.5;margin:10px 0 14px}
+#lightfx{position:fixed;inset:-8%;pointer-events:none;opacity:0;transition:opacity 1.2s ease;mix-blend-mode:screen;background:radial-gradient(42% 34% at 30% 38%,rgba(255,186,92,.34),transparent 62%),radial-gradient(30% 26% at 64% 28%,rgba(126,198,255,.24),transparent 60%),conic-gradient(from 200deg at 40% 36%,rgba(255,122,88,.16) 0 42deg,transparent 42deg 84deg,rgba(255,214,120,.18) 84deg 132deg,transparent 132deg 196deg,rgba(148,255,190,.16) 196deg 250deg,transparent 250deg 302deg,rgba(188,138,255,.17) 302deg 360deg);filter:blur(28px) saturate(1.4);animation:lx 16s ease-in-out infinite}
+body.light #lightfx{opacity:.9}
+@keyframes lx{0%,100%{filter:blur(28px) saturate(1.4) hue-rotate(0deg)}50%{filter:blur(34px) saturate(1.55) hue-rotate(22deg)}}
 </style></head><body>
 <video id="cam" autoplay playsinline muted></video>
+<div id="lightfx"></div>
 <div id="void"></div>
 <div id="env"></div>
 <div id="bar"><span class="dot"></span><span>Noorizq · spatial scenes</span><span class="st" id="stat">camera off</span></div>
@@ -60,6 +64,7 @@ body.theater #theater{display:block}
  <button class="chip" id="envClear" hidden>Clear</button>
  <button class="chip" id="envDim" hidden>Dim</button>
  <button class="chip" id="envBlur" hidden>Blur</button>
+  <button class="chip" id="envLight" hidden>Light</button>
 </div>
 <div id="sheet"><h3 id="shT"></h3><div id="shB"></div><div class="note">demo data · Spatial-1 · noorizq.ai</div><button class="chip" id="shX">Close</button></div>
 <div id="theater">
@@ -93,7 +98,7 @@ function spawnIcons(){ICONS.forEach((ic,i)=>{const d=document.createElement("div
 function startLean(){if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){$("motion").hidden=false;$("motion").onclick=()=>{DeviceOrientationEvent.requestPermission().then(r=>{if(r==="granted"){gyroOn();$("motion").hidden=true}}).catch(()=>{})}}else if("DeviceOrientationEvent" in window){gyroOn()}else{src="pointer";stat.textContent=(body.classList.contains("room")?"camera on":"void mode")+" · pointer lean"}}
 function gyroOn(){src="gyro";window.addEventListener("deviceorientation",e=>{if(e.beta==null)return;if(g0===null)g0={b:e.beta,g:e.gamma};let gx=(e.gamma-g0.g)/25,gy=(e.beta-g0.b)/25;target.x=Math.max(-1,Math.min(1,gx));target.y=Math.max(-1,Math.min(1,gy))});stat.textContent=(body.classList.contains("room")?"camera on":"void mode")+" · motion on"}
 window.addEventListener("pointermove",e=>{if(src!=="gyro"){src="pointer";target.x=((e.clientX/innerWidth)-.5)*2;target.y=((e.clientY/innerHeight)-.5)*2}});
-function frame(t){lean.x+=(target.x-lean.x)*.06;lean.y+=(target.y-lean.y)*.06;document.querySelectorAll(".icon").forEach(n=>{const d=+n.dataset.d,s=+n.dataset.s,ph=+n.dataset.ph;const sx=lean.x*d*46,sy=lean.y*d*30+Math.sin(t/1500+ph)*3;n.style.transform=`translate(${sx}px,${sy}px) scale(${s*(1+d*.08)})`});if(body.classList.contains("theater")){const sh=lean.x*60,sv=lean.y*36;$("theater").style.left=tPos.x+"%";$("theater").style.top=tPos.y+"%";$("theater").style.transform=`translate(calc(-50% + ${sh}px),calc(-50% + ${sv}px))`;if(pan)pan.pan.value=Math.max(-1,Math.min(1,lean.x*.8))}drawReel(t);requestAnimationFrame(frame)}
+function frame(t){lean.x+=(target.x-lean.x)*.06;lean.y+=(target.y-lean.y)*.06;document.querySelectorAll(".icon").forEach(n=>{const d=+n.dataset.d,s=+n.dataset.s,ph=+n.dataset.ph;const sx=lean.x*d*46,sy=lean.y*d*30+Math.sin(t/1500+ph)*3;n.style.transform=`translate(${sx}px,${sy}px) scale(${s*(1+d*.08)})`});if(body.classList.contains("light"))fx.style.transform="translate("+(lean.x*48)+"px,"+(lean.y*32)+"px)";if(body.classList.contains("theater")){const sh=lean.x*60,sv=lean.y*36;$("theater").style.left=tPos.x+"%";$("theater").style.top=tPos.y+"%";$("theater").style.transform=`translate(calc(-50% + ${sh}px),calc(-50% + ${sv}px))`;if(pan)pan.pan.value=Math.max(-1,Math.min(1,lean.x*.8))}drawReel(t);requestAnimationFrame(frame)}
 function drawReel(t){const cv=$("reel");if(!body.classList.contains("theater"))return;const r=cv.getBoundingClientRect();const W=Math.round(r.width),H=Math.round(r.height);if(!W||!H)return;if(cv.width!==W)cv.width=W;if(cv.height!==H)cv.height=H;const x=cv.getContext("2d");const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0b1030");g.addColorStop(.55,"#2a1e55");g.addColorStop(1,"#060714");x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<3;i++){const cx=W*(.3+.2*i+.08*Math.sin(t/3000+i*2)),cy=H*(.45+.1*Math.cos(t/3700+i)),rad=H*(.45-.08*i);const rg=x.createRadialGradient(cx,cy,0,cx,cy,rad);rg.addColorStop(0,["rgba(120,140,255,.28)","rgba(255,120,190,.20)","rgba(90,220,255,.18)"][i]);rg.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=rg;x.beginPath();x.arc(cx,cy,rad,0,7);x.fill()}const sy=H*(.62+.05*Math.sin(t/2600));const sg=x.createLinearGradient(0,sy-H*.2,0,sy+H*.02);sg.addColorStop(0,"rgba(0,0,0,0)");sg.addColorStop(.8,"rgba(255,190,120,.10)");sg.addColorStop(1,"rgba(255,220,160,.5)");x.fillStyle=sg;x.fillRect(W*.1,sy-H*.2,W*.8,H*.22);for(let i=0;i<40;i++){const sxp=(i*97.3)%W,syp=(i*61.7)%(H*.55),tw=.4+.6*Math.abs(Math.sin(t/900+i));x.globalAlpha=.25*tw;x.fillStyle="#fff";x.fillRect(sxp,syp,1.4,1.4)}x.globalAlpha=1}
 function openTheater(){body.classList.add("theater");$("tOpen").classList.add("on");setReelSize("cinema")}
 function closeTheater(){body.classList.remove("theater");$("tOpen").classList.remove("on");sound(false)}
@@ -101,7 +106,7 @@ function setReelSize(k){const w={laptop:"38vw",tv:"52vw",cinema:"72vw"}[k];$("th
 function sound(on){const b=$("tSound");if(on){if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();pan=actx.createStereoPanner();const g=actx.createGain();g.gain.value=.05;[[110,.6],[164.8,.35],[220,.2]].forEach(f=>{const o=actx.createOscillator(),og=actx.createGain();o.frequency.value=f[0];og.gain.value=f[1];o.connect(og);og.connect(pan);o.start();osc.push(o)});pan.connect(g);g.connect(actx.destination)}actx.resume();b.textContent="sound on"}else{if(actx)actx.suspend();b.textContent="sound off"}}
 function openSheet(n){$("shT").textContent=n;const box=$("shB");box.textContent="";(DATA[n]||[]).forEach(r=>{const row=document.createElement("div");row.className="row";row.innerHTML=`<span>${r[0]}</span><span>${r[1]}</span>`;box.appendChild(row)});$("sheet").classList.add("open")}
 $("shX").onclick=()=>$("sheet").classList.remove("open");
-$("enter").onclick=async()=>{try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});cam.srcObject=st;body.classList.add("room");stat.textContent="camera on · room live"}catch(e){body.classList.add("void");stat.textContent="camera off · void mode"}startLean();spawnIcons();["tOpen","tFlip","envClear","envDim","envBlur"].forEach(id=>$(id).hidden=false);$("envDim").classList.add("on")};
+$("enter").onclick=async()=>{try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});cam.srcObject=st;body.classList.add("room");stat.textContent="camera on · room live"}catch(e){body.classList.add("void");stat.textContent="camera off · void mode"}startLean();spawnIcons();["tOpen","tFlip","envClear","envDim","envBlur","envLight"].forEach(id=>$(id).hidden=false);$("envDim").classList.add("on")};
 ["envClear","envDim","envBlur"].forEach((id,i)=>{$(id).onclick=()=>{body.classList.remove("env-dim","env-blur");if(i)body.classList.add(i===1?"env-dim":"env-blur");["envClear","envDim","envBlur"].forEach(x=>$(x).classList.toggle("on",x===id))}});
 document.querySelectorAll("#theater .tctl .chip[data-sz]").forEach(c=>c.onclick=()=>setReelSize(c.dataset.sz));
 $("tSound").onclick=()=>sound($("tSound").textContent==="sound off");
@@ -123,6 +128,8 @@ async function flipCam(){
   }catch(e){log("flip failed: "+e.message);}
 }
 $("tFlip").onclick=flipCam;
+const fx=document.getElementById("lightfx");
+$("envLight").onclick=()=>{const on=body.classList.toggle("light");$("envLight").classList.toggle("on",on);log("light "+(on?"on · glass light falling on your wall":"off"))};
 const th=$("theater");th.addEventListener("pointerdown",e=>{if(e.target.closest(".tctl"))return;drag={x:e.clientX,y:e.clientY,bx:tPos.x,by:tPos.y};th.style.cursor="grabbing";th.setPointerCapture(e.pointerId)});
 th.addEventListener("pointermove",e=>{if(!drag)return;tPos.x=Math.max(22,Math.min(78,drag.bx+(e.clientX-drag.x)/innerWidth*100));tPos.y=Math.max(25,Math.min(70,drag.by+(e.clientY-drag.y)/innerHeight*100))});
 th.addEventListener("pointerup",()=>{drag=null;th.style.cursor="grab"});
