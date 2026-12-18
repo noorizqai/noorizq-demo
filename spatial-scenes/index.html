@@ -140,9 +140,10 @@ const tex=document.createElement("canvas");tex.width=240;tex.height=300;
 (function(){const t=tex.getContext("2d");const g=t.createLinearGradient(0,0,0,300);g.addColorStop(0,"#232a4e");g.addColorStop(1,"#0b0f1e");t.fillStyle=g;t.fillRect(0,0,240,300);t.fillStyle="rgba(255,255,255,.07)";t.fillRect(0,0,240,58);t.font="700 36px Georgia,serif";t.fillStyle="#f4f6ff";t.textAlign="center";t.fillText("Noorizq",120,150);t.font="13px Georgia,serif";t.fillStyle="rgba(244,246,255,.55)";t.fillText("SPATIAL SCENES",120,182);})();
 const CW=13,CH=16,cs=Array.from({length:(CW+1)*(CH+1)},()=>({x:0,y:0,px:0,py:0,pin:false}));
 let clothInit=false,dragN=null,dragX=0,dragY=0,dragVX=0,dragVY=0;
-function clothSetup(){const w=clothCv.width,h=clothCv.height;for(let r=0;r<=CH;r++)for(let c=0;c<=CW;c++){const n=cs[r*(CW+1)+c];n.x=n.px=w*c/CW;n.y=n.py=h*r/CH;n.pin=r===0&&(c===0||c===CW||c===Math.round(CW/2));}}
-function link(a,b){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.001,rest=Math.hypot(clothCv.width/CW,clothCv.height/CH),k=(d-rest)/d*.5;a.x+=dx*k;a.y+=dy*k;b.x-=dx*k;b.y-=dy*k;}
-function clothStep(){const t=performance.now(),wind=.5+Math.abs(lean.x)*2.2;for(const n of cs){if(n.pin)continue;const vx=(n.x-n.px)*.965,vy=(n.y-n.py)*.965;n.px=n.x;n.py=n.y;n.x+=vx;n.y+=vy+.42;n.x+=wind*(.5+.5*Math.sin(t/850+n.y*.021+n.x*.013))*.55;n.y+=Math.sin(t/720+n.x*.03)*.14;}
+function clothSetup(){const w=clothCv.width,h=clothCv.height;for(let r=0;r<=CH;r++)for(let c=0;c<=CW;c++){const n=cs[r*(CW+1)+c];n.x=n.px=w*c/CW;n.y=n.py=h*r/CH;n.pin=r===0&&(c===0||c===CW||c===Math.round(CW/2));n.hx=n.x;n.hy=n.y;}}
+const REST=Math.hypot(clothCv.width/CW,clothCv.height/CH);
+function link(a,b){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.001,k=(d-REST)/d;if(a.pin&&b.pin)return;if(a.pin){b.x-=dx*k;b.y-=dy*k;}else if(b.pin){a.x+=dx*k;a.y+=dy*k;}else{a.x+=dx*k*.5;a.y+=dy*k*.5;b.x-=dx*k*.5;b.y-=dy*k*.5;}}
+function clothStep(){const t=performance.now(),wind=.5+Math.abs(lean.x)*2.2;for(const n of cs){if(n.pin){n.x=n.hx;n.y=n.hy;n.px=n.hx;n.py=n.hy;continue;}const vx=(n.x-n.px)*.965,vy=(n.y-n.py)*.965;n.px=n.x;n.py=n.y;n.x+=vx;n.y+=vy+.42;n.x+=wind*(.5+.5*Math.sin(t/850+n.y*.021+n.x*.013))*.55;n.y+=Math.sin(t/720+n.x*.03)*.14;}
 for(let i=0;i<3;i++)for(let r=0;r<=CH;r++)for(let c=0;c<=CW;c++){if(c<CW)link(cs[r*(CW+1)+c],cs[r*(CW+1)+c+1]);if(r<CH)link(cs[r*(CW+1)+c],cs[(r+1)*(CW+1)+c]);}
 if(dragN){dragN.px=dragN.x-dragVX;dragN.py=dragN.y-dragVY;dragN.x=dragX;dragN.y=dragY;}}
 function clothDraw(){cx2.clearRect(0,0,clothCv.width,clothCv.height);const sh=tex.height/CH;for(let r=0;r<CH;r++){const a=cs[r*(CW+1)],b=cs[r*(CW+1)+CW],a2=cs[(r+1)*(CW+1)],b2=cs[(r+1)*(CW+1)+CW];
