@@ -119,17 +119,17 @@ async function flipCam(){
       const ds=await navigator.mediaDevices.enumerateDevices();
       cams=ds.filter(d=>d.kind==="videoinput");
     }
-    if(cams.length<2){log("flip: only one camera found");return;}
+    if(cams.length<2){console.log("flip: only one camera found");return;}
     camIdx=(camIdx+1)%cams.length;
     const st=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:cams[camIdx].deviceId},width:{ideal:1280},height:{ideal:720}},audio:false});
     cam.srcObject.getTracks().forEach(t=>t.stop());
     cam.srcObject=st; cam.play&&cam.play();
-    log("camera switched → "+(cams[camIdx].label||("cam "+(camIdx+1))));
-  }catch(e){log("flip failed: "+e.message);}
+    console.log("camera switched → "+(cams[camIdx].label||("cam "+(camIdx+1))));
+  }catch(e){console.log("flip failed: "+e.message);}
 }
 $("tFlip").onclick=flipCam;
 const fx=document.getElementById("lightfx");
-$("envLight").onclick=()=>{const on=body.classList.toggle("light");$("envLight").classList.toggle("on",on);log("light "+(on?"on · glass light falling on your wall":"off"))};
+$("envLight").onclick=()=>{const on=body.classList.toggle("light");$("envLight").classList.toggle("on",on);console.log("light "+(on?"on · glass light falling on your wall":"off"))};
 const th=$("theater");th.addEventListener("pointerdown",e=>{if(e.target.closest(".tctl"))return;drag={x:e.clientX,y:e.clientY,bx:tPos.x,by:tPos.y};th.style.cursor="grabbing";th.setPointerCapture(e.pointerId)});
 th.addEventListener("pointermove",e=>{if(!drag)return;tPos.x=Math.max(22,Math.min(78,drag.bx+(e.clientX-drag.x)/innerWidth*100));tPos.y=Math.max(25,Math.min(70,drag.by+(e.clientY-drag.y)/innerHeight*100))});
 th.addEventListener("pointerup",()=>{drag=null;th.style.cursor="grab"});
